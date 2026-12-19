@@ -18,3 +18,6 @@ laravel/work/public_html/storage/
 *.log
 # 手元の確認用サーバー（暗号の鍵が書いてあるので入れない）
 laravel/work/tools/serve.cmd
+# Vercel の見本用に書き出したもの（node laravel/tools/snapshot.mjs preview-site で作り直せる）
+preview-site/
+.vercel/
