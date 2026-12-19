@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>KUKA Email Signature PoC</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;margin:24px;line-height:1.5;color:#111;background:#fff}
+.wrap{max-width:760px;margin:0 auto}
+.note{font-size:14px;margin-bottom:16px}
+#signature{display:inline-block;background:#fff}
+#signature img{display:block;width:640px;max-width:100%;height:auto;border:0}
+button{margin-top:20px;padding:12px 18px;font-size:16px;border-radius:8px;border:1px solid #999;background:#fff}
+#status{margin-top:12px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="note">KUKAメール署名 PoC。下のボタンで、外部画像URLを参照するHTML署名をクリップボードへコピーします。</p>
+<div id="signature" contenteditable="true">
+<img src="https://signature.kukagold.co.jp/signatures/ali/v001/signature.jpg"
+     width="640"
+     alt="KUKA Precious Metals Japan - Ali Karagozlu">
+</div>
+<div><button id="copyBtn" type="button">署名をコピー</button></div>
+<div id="status" aria-live="polite"></div>
+</div>
+<script>
+const signatureHtml = '<img src="https://signature.kukagold.co.jp/signatures/ali/v001/signature.jpg" width="640" alt="KUKA Precious Metals Japan - Ali Karagozlu" style="display:block;max-width:100%;height:auto;border:0;">';
+
+async function modernCopy(){
+  if(!navigator.clipboard || typeof ClipboardItem === 'undefined') throw new Error('Clipboard API unavailable');
+  const htmlBlob = new Blob([signatureHtml], {type:'text/html'});
+  const textBlob = new Blob(['KUKA Precious Metals Japan - Ali Karagozlu'], {type:'text/plain'});
+  await navigator.clipboard.write([new ClipboardItem({'text/html':htmlBlob,'text/plain':textBlob})]);
+}
+
+function fallbackCopy(){
+  const el = document.getElementById('signature');
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const selection = window.getSelection();
+  selection.removeAllRanges();
+  selection.addRange(range);
+  const ok = document.execCommand('copy');
+  selection.removeAllRanges();
+  if(!ok) throw new Error('Fallback copy failed');
+}
+
+document.getElementById('copyBtn').addEventListener('click', async ()=>{
+  const status = document.getElementById('status');
+  try{
+    await modernCopy();
+    status.textContent='コピーしました。iPhoneの「設定 → アプリ → メール → 署名」へ貼り付けてください。';
+  }catch(e){
+    try{
+      fallbackCopy();
+      status.textContent='コピーしました。iPhoneの「設定 → アプリ → メール → 署名」へ貼り付けてください。';
+    }catch(e2){
+      status.textContent='自動コピーに失敗しました。画像部分を長押しして選択・コピーしてください。';
+    }
+  }
+});
+</script>
+</body>
+</html>

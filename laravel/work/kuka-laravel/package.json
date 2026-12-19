@@ -1,0 +1,21 @@
+{
+  "name": "kuka-public-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-public.mjs",
+    "build:public": "node scripts/build-public.mjs",
+    "build:all": "node scripts/build-all.mjs",
+    "test:hero": "node --experimental-strip-types --test tests/frontend/*.test.mjs"
+  },
+  "dependencies": {
+    "axios": "1.20.0",
+    "gsap": "3.15.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.0.3",
+    "vite": "8.1.4"
+  }
+}

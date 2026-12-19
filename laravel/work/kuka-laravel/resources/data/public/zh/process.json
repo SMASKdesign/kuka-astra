@@ -1,0 +1,138 @@
+{
+    "copy": {
+        "hero": {
+            "image": "images/pages/hero-process-001.webp",
+            "alt": "鉴定托盘上的戒指与项链，以及首饰盒和钢笔",
+            "eyebrow": "How it works",
+            "title": "交易流程",
+            "lead": "为初次交易的客户介绍从咨询到付款的流程。",
+            "width": 3840,
+            "height": 2160
+        },
+        "breadcrumb": "交易流程",
+        "assurance_label": "交易说明",
+        "steps_eyebrow": "Six steps",
+        "steps_title": "从鉴定到付款的六个步骤",
+        "documents_eyebrow": "Documents",
+        "documents_title": "需准备的资料",
+        "documents_lead": "交易时需要进行身份确认。",
+        "notes_eyebrow": "Before visiting",
+        "notes_title": "使用注意事项",
+        "unavailable_title": "无法受理的物品",
+        "unavailable_note": "符合限制条件时可能无法受理。",
+        "point": "POINT"
+    },
+    "assurances": [
+        {
+            "mark": "¥0",
+            "title": "鉴定费用",
+            "description": "咨询免费"
+        },
+        {
+            "mark": "DAY",
+            "title": "付款",
+            "description": "本公司对于收购成交金额达到200万日元及以上的交易，不提供现金支付。"
+        },
+        {
+            "mark": "ID",
+            "title": "身份确认",
+            "description": "法务审核中"
+        },
+        {
+            "mark": "LOCK",
+            "title": "隐私",
+            "description": "妥善管理"
+        },
+        {
+            "mark": "PRO",
+            "title": "专业人员",
+            "description": "认真接待"
+        }
+    ],
+    "steps": [
+        {
+            "number": "01",
+            "mark": "SHOP",
+            "title": "到店与咨询",
+            "description": "到店前也可咨询。如对物品或交易有疑问，欢迎联系我们。",
+            "point": "确认咨询内容并细致说明。",
+            "image": "images/pages/process/kuka-consultation.webp",
+            "alt": "窗边的咨询桌椅",
+            "width": 960,
+            "height": 720
+        },
+        {
+            "number": "02",
+            "mark": "FORM",
+            "title": "受理与保管",
+            "description": "接收物品并确认交易所需事项。",
+            "point": "逐件认真确认。",
+            "image": "images/pages/process/flow_02_reception.webp",
+            "alt": "接收物品的场景",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "number": "03",
+            "mark": "LENS",
+            "title": "鉴定",
+            "description": "确认重量、成色及状态，并整理鉴定内容。",
+            "point": "逐件细致评估。",
+            "image": "images/pages/process/flow_03_appraisal.webp",
+            "alt": "评估贵金属的场景",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "number": "04",
+            "mark": "CALC",
+            "title": "提示鉴定金额",
+            "description": "说明评估内容、金额及计算依据。",
+            "point": "也会细致回答您的疑问。",
+            "image": "images/pages/process/flow_04_result.webp",
+            "alt": "说明评估结果的场景",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "number": "05",
+            "mark": "ID",
+            "title": "身份确认",
+            "description": "依据法律规定及本公司标准进行身份确认。",
+            "point": "所有交易均需身份确认。",
+            "image": "images/pages/process/flow_05_identity.webp",
+            "alt": "接收并确认身份证明文件的场景",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "number": "06",
+            "mark": "PAY",
+            "title": "付款",
+            "description": "同意评估内容并完成必要确认后，进入付款手续。",
+            "point": "付款前最终确认内容。",
+            "image": "images/pages/process/flow_06_payment.webp",
+            "alt": "说明付款手续的场景",
+            "width": 1448,
+            "height": 1086
+        }
+    ],
+    "documents": [
+        {
+            "title": "身份确认",
+            "description": "所有交易均需进行身份确认。"
+        }
+    ],
+    "notes": [
+        "不接受鉴定结果时可放弃交易。",
+        "本公司对于收购成交金额达到200万日元及以上的交易，不提供现金支付。将按照规定方式付款。",
+        "安全或材质确认可能需要额外时间。",
+        "部分物品可能需要留存确认。"
+    ],
+    "unavailable": [
+        "无法确认所有权的物品",
+        "依法限制交易的物品",
+        "无法安全处理的物品",
+        "部分无法确认真伪或材质的物品"
+    ]
+}

@@ -1,0 +1,572 @@
+OpenAI Codex v0.179.0
+--------
+workdir: C:\Users\panda\新しいフォルダー\kuka-astra\astra\comps
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2876f-55f2-7b62-a67f-2c008dfbb60c
+--------
+user
+You are the web designer for a redesign of the website of Kuka Precious Metals Japan (KUKA), a precious-metals buyer and jewellery shop in Kanda, Tokyo.
+
+Read ../brief.md first (it is in Japanese). It is the art direction from the art director: the one idea of the site ("見える査定": the price is shown openly as a formula, 品位 x 重さ = 参考額, like the shop's black-steel glass consultation room where everything is visible), the colours, the type and the three things taken from reference sites. Follow it strictly. Look at the shop photos in the ref folder (facade.jpg, glass-1400.png) and the logo (kuka-logo.png).
+
+The top page must keep ALL of these sections, in this order:
+1. Header: logo, nav (トップ / 相場情報 / 買取品目 / お取引の流れ / 会社情報 / お知らせ / お問い合わせ), language switch.
+2. First view: small lead "国内外の貴金属市場を見据え、透明性のある取引を", big headline "金・銀・プラチナ・パラジウムの貴金属取引を、確かな基準で", "Kuka Precious Metals Japan", 4 short facts (査定料・キャンセル料無料 / 公表相場をもとに価格を更新 / LINEで事前相談 / 個人・法人のお取引に対応), two buttons (買取について相談する / LINEで事前相談する), and the live formula calculator: [metal + purity] x [grams] = [reference amount in yen].
+3. 本日の買取参考価格: four metals 金 20,860 / 銀 241 / プラチナ 7,328 / パラジウム 4,765 円/g with change vs yesterday and a 7-day line; switch between 事業者様向け買取価格 / 一般買取価格 / 販売価格; purity table (K24 ... K8).
+4. 安心してご相談いただける理由 (4 reasons).
+5. 買取の流れ (6 steps: ご来店・ご相談 / 受付 / 査定 / 金額のご提示 / 本人確認 / お支払い).
+6. 買取できるもの (地金・インゴット / コイン・メダル / ジュエリー・アクセサリー / 貴金属製品 / スクラップ・工業用素材).
+7. 店舗のご案内 (real shop photos).
+8. お知らせ (one item: 2026.09.25 店舗開店のお知らせ).
+9. Closing call to action "まずはお気軽にご相談ください。" with the two buttons.
+10. Footer with the site map, address, phone 03-6281-7231, hours 10:00-17:00.
+
+Do this:
+A. Write design-notes.md (in Japanese) describing, section by section, your layout for desktop (1440 px wide) and phone (375 px wide): grid and columns, where the big headings and the giant thin Latin words go, which background pattern taken from the shop materials each section uses (faceted amber wall, hexagon carved wood, herringbone floor, white wainscot moulding frames, black steel mullions), how sections change into each other without visible seams or colour bands, and type sizes in px. Be concrete and decisive; no options.
+B. With your built-in image generation tool, generate two design comp images of the top page that match your notes:
+   - images/comp-pc.png : the whole desktop top page as one tall image (portrait, about 1:3 if possible, otherwise 9:16).
+   - images/comp-sp.png : the first view and price section on a phone, portrait 9:16.
+   In the comps, render Japanese body text as neat grey lines; only the big Latin words and the price numbers need to be legible. Use the real shop look (black steel glass room, amber faceted wall) for photo areas.
+C. Write images/log.txt with one line per image: file name, a TAB, pixel size.
+
+Do not create any other files. Do not edit brief.md.
+
+codex
+まずアートディレクターのブリーフを読み、店舗写真とロゴを確認します。その後、レイアウトを設計ノートにまとめ、画像生成スキルでPC版とスマートフォン版のカンプを作成します。
+exec
+"C:\\Users\\panda\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe" -Command 'Get-Content -Raw -Encoding UTF8 ../brief.md' in C:\Users\panda\新しいフォルダー\kuka-astra\astra\comps
+ succeeded in 1483ms:
+# KUKA リデザイン　アートディレクション（Claude が決めたもの）
+
+## 依頼
+kukagold.co.jp（Kuka Precious Metals Japan 株式会社、東京・神田錦町の貴金属買取と宝飾品の店）を、情報はそのままに見た目を根本から作り直す。
+
+## 趣旨（ひとつだけ）
+「見える査定」。この店の価格は、公表相場 → 品位（純度）→ 重さ、で決まる。
+店には黒い鉄枠のガラスの相談室があり、中が全部見える。サイトもそれと同じに、価格の出し方を隠さず式で見せる。
+トップの一番上に「品位 × 重さ ＝ 参考額」の式を大きく置き、今日の KUKA 基準価格で実際に計算できる。
+
+## 店の実物（写真あり）から取る素材
+- 黒い鉄枠とガラスの相談室（縦の細い桟が等間隔に並ぶ）
+- 琥珀色に光る、切子のように折れた立体の壁（三角の面が放射状に集まる）
+- 六角に彫った木の柱
+- ヘリンボーンの床と、濃い灰色の大判タイル
+- 白い腰壁の額縁（モールディング）、白いブークレの椅子、黒いベルベットのトレイ
+- 外観: 黒い鉄のサッシ、金の欧文の切り文字（セリフ体）
+
+## 色
+- 地は無彩色: 生成りの白 #F4F1EA / 石の黒 #1B1A18 / 灰 #2A2926
+- 色相は金ひとつ: #B8863B（濃）/ #E2C38A（淡）。差し色は役割だけ（ボタン・選択中・数字の強調）
+- 紺はロゴの中だけ。紫・水色・パステルは使わない
+
+## 文字
+- 見出し: 太い明朝（Shippori Mincho B1 の 700〜800）。和文が主役
+- 欧文: 細いセリフ（Cormorant Garamond 300）を巨大に、地と同系色の濃淡で（K24・K18・GOLD など）
+- 本文と数字: Zen Kaku Gothic New
+
+## SANKOU! から抜き出した「見た目の作り方」（そのままは真似しない）
+1. AHKAH（2026 Holiday）: 色相ひとつで頁を包む／区画名を 100px 以上の細い欧文で、地と同系色の濃淡で置く → KUKA では品位の「K24 K18 Pt950」を巨大な細い欧文で、金の濃淡で置く
+2. 月岡温泉 いま井: 縦書きの見出しを、大きな写真1枚の脇に立てる／字間を広く／余白を多く → 店舗と流れの区画で、縦書きの明朝見出し＋大きな実写1枚
+3. JAFCO: 暗い地に、球の縁が光る地平線の弧／英字の見出し＋小さな和文の札 → KUKA では金貨の縁が光る弧を一番上の背景に、英字の見出し＋和文の札
+
+## やめるもの
+回る判子・流れる帯・丸に入れたアイコンの3列・角丸カードの並び・パステル・ホバーで浮く動き・斜体の飾り英字。区画を色の帯や罫で切らない（境目は形と柄の切り替えで）。
+
+
+exec
+"C:\\Users\\panda\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe" -Command 'Get-ChildItem -Force; Get-ChildItem ../ref,./ref -ErrorAction SilentlyContinue; Get-Content -Raw C:/Users/panda/.codex/skills/.system/imagegen/SKILL.md' in C:\Users\panda\新しいフォルダー\kuka-astra\astra\comps
+ succeeded in 1019ms:
+
+
+    ディレクトリ: C:\Users\panda\新しいフォルダー\kuka-astra\astra\comps
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        2026/12/18     13:35                images                                                               
+d-----        2026/12/18     13:35                ref                                                                  
+-a----        2026/12/18     13:36           7152 err.txt                                                              
+-a----        2026/12/18     13:35              0 last.txt                                                             
+-a----        2026/12/18     13:35              0 run.log                                                              
+-a----        2026/12/18     13:35           3519 task.txt                                                             
+
+
+    ディレクトリ: C:\Users\panda\新しいフォルダー\kuka-astra\astra\comps\ref
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----        2026/11/27     10:16         410094 facade.jpg                                                           
+-a----        2026/12/05     12:07         807222 glass-1400.png                                                       
+-a----        2026/12/05     12:07          47361 kuka-logo.png                                                        
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural 窶・candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup 窶・product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup 窶・app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram 窶・diagrams/infographics with structured layout and text.
+- scientific-educational 窶・classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing 窶・campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual 窶・slide, chart, workflow, and data-heavy business visuals.
+- logo-brand 窶・logo/mark exploration, vector-friendly.
+- illustration-story 窶・comics, children窶冱 book art, narrative scenes.
+- stylized-concept 窶・style-driven concept art, 3D/stylized renders.
+- historical-scene 窶・period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization 窶・translate/replace in-image text, preserve layout.
+- identity-preserve 窶・try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit 窶・remove/replace a specific element (including interior swaps).
+- lighting-weather 窶・time-of-day/season/atmosphere changes only.
+- background-extraction 窶・transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer 窶・apply reference style while changing subject/scene.
+- compositing 窶・multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render 窶・drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+
+
+
+exec
+"C:\\Users\\panda\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe" -Command 'Get-ChildItem images -Force; Get-ChildItem .. -Name; rg "神田錦町" .. -g "*.md" | Select-Object -First 6' in C:\Users\panda\新しいフォルダー\kuka-astra\astra\comps
+ exited 1 in 6110ms:
+comps
+photos
+brief.md
+make-photos.mjs
+rg : 用語 'rg' は、コマンドレット、関数、スクリプト ファイル、または操作可能なプログラムの名前として認識されません。名前が正しく記述されていることを確認し、パスが含まれている場合はそのパスが正しいことを確認してから、再試行して
+ください。
+発生場所 行:2 文字:54
++ Get-ChildItem images -Force; Get-ChildItem .. -Name; rg "神田錦町" .. -g  ...
++                                                      ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+web search: 
+web search: "03-6281-7231" 神田錦町 kuka 所在地
+web search: 
+web search: "Kuka Precious Metals Japan" 神田錦町 所在地
+codex
+外観写真の下部には白い挨拶文が重なっているので、看板と入口が残る範囲を使います。住所は公式の会社情報で確認しました。営業時間は公式ページの閉店時刻が18時ですが、今回はご指定どおり17時で設計します。
+codex
+PC版は全10区画が1枚に収まり、スマートフォン版も品位表まで入っています。初稿では価格タブの文言が指定と異なり、未提供の数値も描かれたため、該当箇所を修正します。
+codex
+両版で4金属の単価と「金 K24 × 10 g ＝ 208,600 円」を確認しました。未提供の前日比と品位別単価は「—」で示し、7日間の折れ線は配置見本として設計ノートに明記します。
+exec
+"C:\\Users\\panda\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe" -Command "Copy-Item -LiteralPath 'C:/Users/panda/.codex/generated_images/01a2876f-55f2-7b62-a67f-2c008dfbb60c/exec-7f109633-905f-453c-9a52-f336a5624ce8.png' -Destination images/comp-pc.png
+Copy-Item -LiteralPath 'C:/Users/panda/.codex/generated_images/01a2876f-55f2-7b62-a67f-2c008dfbb60c/exec-4507526a-4192-48d1-9be3-5d020ef26bba.png' -Destination images/comp-sp.png
+Add-Type -AssemblyName System.Drawing
+"'$lines=foreach($file in Get-ChildItem images/comp-*.png){$img=[System.Drawing.Image]::FromFile($file.FullName); "$($file.Name)`t$($img.Width)x$($img.Height)";$img.Dispose()}
+[IO.File]::WriteAllLines((Join-Path (Get-Location) '"'images/log.txt'),[string[]]"'$lines)
+Get-Content images/log.txt' in C:\Users\panda\新しいフォルダー\kuka-astra\astra\comps
+ succeeded in 1001ms:
+comp-pc.png	724x2172
+comp-sp.png	941x1672
+
+apply patch
+patch: completed
+C:\Users\panda\新しいフォルダー\kuka-astra\astra\comps\design-notes.md
+diff --git a/design-notes.md b/design-notes.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..fceebf898fa8f5d6efde4cf62bc3265571bb4053
+--- /dev/null
++++ b/design-notes.md
+@@ -0,0 +1,64 @@
++# KUKA｜見える査定
++
++ガラス越しに相談室の中が見えるように、金額に至る計算を一行で見せる。式で選んだ品位と、すぐ下の表の同じ品位を照合できる配置にする。
++
++## 共通設計
++
++- PC は幅1440px、左右48px、内容幅1344px。90pxの12列を24px間隔で組む。スマートフォン（SP）は幅375px、左右18px、内容幅339px。75pxの4列を13px間隔で組む。以下の寸法はすべてCSS px。併記はPC／SPの順。カンプは全体の構成を確認する縮小図で、SPは価格表の末尾までを収録する。
++- 和文大見出しは Shippori Mincho B1 800、区画見出しは同700。横組みの行高1.4、縦組みは字間0.16em。欧文は Cormorant Garamond 300 の正体。本文と価格・計算式の数字は Zen Kaku Gothic New、本文16／14、行高1.8、数字は700で桁幅をそろえる。画像内の灰色の短線は本文の位置を示す。
++- 地は生成り #F4F1EA、文字は石の黒 #1B1A18 と灰 #2A2926。濃金 #B8863B を操作部と選択状態に、淡金 #E2C38A を暗部の金額と品位の大文字に使う。紺はロゴ内だけ。品位の背景文字は淡金を生成りに35%で重ね、読み上げ対象から外す。
++- 区画ごとに背景色を塗り分けず、上下96／48の範囲で次の素材と重ねる。面の頂点、床板の先端、額縁の陰で柄を消す。細い桟は列の内側だけに置く。区画を横断する罫線、角丸カード、丸アイコン、流れる帯、回転や浮き上がりの演出は使わない。
++
++## 01　ヘッダー
++
++PCは高さ112。左3列に ref/kuka-logo.png の余白を除いたロゴ幅248、中央8列に「トップ / 相場情報 / 買取品目 / お取引の流れ / 会社情報 / お知らせ / お問い合わせ」を16で一列、右1列にJP / ENを16で置く。SPは高さ56、ロゴ幅106、右端に言語切替13と44角のメニュー。開くと同じ7項目を縦一列に並べる。言語とメニューの間に黒い鉄桟を1本立てる。生成りの下端を金貨上方の反射光に溶かす。
++
++## 02　ファーストビュー
++
++PCは左8列にリード「国内外の貴金属市場を見据え、透明性のある取引を」20、続いて「金・銀・プラチナ・パラジウムの貴金属取引を、確かな基準で」54を「の」の直後で改行。下に「Kuka Precious Metals Japan」を26、字間0.22emで置く。右上から中央へ金貨の刻みのある縁を大きく弧状に入れる。石の黒に沈む金貨の面を計算結果の背景にする。
++
++SPはリード12を読点で改行。見出し23は「金・銀・プラチナ・」「パラジウムの」「貴金属取引を、」「確かな基準で」の4行。右端から金貨の弧を入れ、文字に光を重ねない。社名は12。式から下は全幅を使う。
++
++「品位 × 重さ ＝ 参考額」は金属・品位の選択、グラム入力、円表示を左から並べる。PCは4・3・5列、SPは演算子込みで100・87・152。入力値56／18、結果88／26、項目名16／11。入力箇所にだけ下線を引く。初期表示は「金 K24 × 10 g ＝ 208,600 円」。実装時は選択中の価格区分・品位の当日単価に重さを掛け、入力と同時に更新。単価がない場合は「—」とし、品位比から補完しない。
++
++式の下に「査定料・キャンセル料無料」「公表相場をもとに価格を更新」「LINEで事前相談」「個人・法人のお取引に対応」を16／12で置く。PCは桟で分けた4列、SPは2列2段。中央に「買取について相談する」「LINEで事前相談する」を横並び。左は濃金の面、右は金の輪郭。各幅460／163、高さ72／48、文字22／12。下端に琥珀壁の放射状の三角面を重ね、折り目ごとに黒から生成りへ抜く。
++
++## 03　本日の買取参考価格
++
++左端の薄い「K24」176／56の右に見出し58／20を置く。PCは中央8列、SPは全幅に「事業者様向け買取価格 / 一般買取価格 / 販売価格」の3タブを20／11で配置。初期選択は事業者様向け。切替時は式、4金属、品位表を同じ区分にそろえる。
++
++金 20,860、銀 241、プラチナ 7,328、パラジウム 4,765 円/g。PCは各3列、SPは左上から右へ2列2段。金属名32／16、単価72／26、単位と前日比18／12。各単価の下に7日間の推移を高さ96／34の細い金線で描く。相談室の縦桟を列間に1pxで入れる。前日比は未提供のため「—」、折れ線は配置見本で実績を示さない。
++
++品位表は見出し24／14、品位20／13、単価32／16。PCはK24・K22・K20・K18・K14・K10・K9・K8の8列、SPはK18の後で折り返して4列ずつ。K24以外の未提供単価は「—」。表の右下の余白から六角の木彫りを浮かび上がらせる。
++
++## 04　安心してご相談いただける理由
++
++PCは左8列に見出し54、右4列に「K18」176。下は各3列に01〜04を52、各小見出し22、本文16。順に「公表相場に基づく価格」「品位と重さが見える査定」「査定料・キャンセル料無料」「個人・法人ともにLINEで事前相談」を説明する。SPは見出し26を「安心して」で改行し、右上にK18を72で置く。2列2段、番号32、小見出し16、本文14。右端の六角彫りは下へ行くほど浅くし、次の写真の木柱へ視線を導く。
++
++## 05　買取の流れ
++
++PCは左1列に縦書き56、中央7列に ref/glass-1400.png を2対1で大きく1枚、右4列に6段。相談室の黒い角柱と左の琥珀壁を残す。番号40、項目22、説明16。SPは左1列に縦書き26、右3列に高さ196の写真を置き、下の全幅に番号26、項目17、説明14で6段を並べる。
++
++01 ご来店・ご相談 → 02 受付 → 03 査定 → 04 金額のご提示 → 05 本人確認 → 06 お支払い。写真下端のヘリンボーンを床板の向きに沿って余白へ延ばし、品目の見出し前で消す。
++
++## 06　買取できるもの
++
++左に見出し54／26、右に細い「Pt950」164／60。PCは全幅を5等分し、地金・インゴット、コイン・メダル、ジュエリー・アクセサリー、貴金属製品、スクラップ・工業用素材の順に現物写真を並べる。写真の接地位置をそろえ、品名18を中央に置く。SPは2列、最後の素材だけ全幅で中央、品名14。床柄が消えた生成りに品物の接地影だけを残し、下の余白から白い腰壁の額縁を出す。
++
++## 07　店舗のご案内
++
++PCは左1列に縦書き54、次の4列に白いモールディングと店名32、住所・電話・営業時間16、右7列に ref/facade.jpg を1枚。下部の挨拶文を除き、金の切り文字、入口、左の陳列窓を残す。SPは左1列に縦書き25、右3列に高さ224の外観、下の全幅に店名24と店舗情報14。サッシの縦線を額縁の縦辺に合わせ、額縁の下辺の影をお知らせの余白で消す。
++
++## 08　お知らせ
++
++PCは「NEWS」72に左2列、小さな和文札「お知らせ」24に2列、日付と記事名18に8列。SPはNEWS 44と和文札16を上段、記事14を下段に置く。「2026.09.25　店舗開店のお知らせ」の1件。札の脇に短い鉄桟を置く。記事下の両端から淡い三角面を入れる。
++
++## 09　相談への導線
++
++「まずはお気軽にご相談ください。」を中央に44／20で一行。PCは中央10列、SPは全幅に、冒頭と同じ2ボタンを同じ順・寸法で置く。琥珀壁の折り目は両端に寄せ、ボタン下で生成りに透かす。
++
++## 10　フッター
++
++PCは左3列にロゴ幅236、中央6列にヘッダーと同じ7項目を3列・文字16で配置。右3列に電話32、時間18、住所14。SPはロゴ幅126、電話24、時間と住所14、続いて2列のサイトマップ14。短い黒い桟を情報群の間に立て、白い腰壁の薄い陰影をページ下端で消す。
++
++〒101-0054 東京都千代田区神田錦町1丁目14-13　電話 03-6281-7231　営業時間 10:00-17:00。住所は[公式会社情報](https://kukagold.co.jp/company)に準拠。営業時間は依頼指定を採用。
+
+codex
+設計ノートに全10区画の寸法、書体、背景のつなぎ方をまとめました。最後に、保存したPNGの実寸とログを照合します。
+exec
+"C:\\Users\\panda\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe" -Command "Get-Item design-notes.md,images/* | Select-Object Name,Length
+(Get-Content -Encoding UTF8 design-notes.md | Select-String '"'^## [0-9]'"').Count
+Add-Type -AssemblyName System.Drawing
+foreach("'$line in Get-Content images/log.txt){$name,$size=$line.Split("`t");$img=[System.Drawing.Image]::FromFile((Resolve-Path "images/$name").Path);"$name $($size -eq "$($img.Width)x$($img.Height)")";$img.Dispose()}' in C:\Users\panda\新しいフォルダー\kuka-astra\astra\comps
+ succeeded in 1525ms:
+
+Name             Length
+----             ------
+design-notes.md    8404
+comp-pc.png     2004991
+comp-sp.png     1715607
+log.txt              44
+10
+comp-pc.png True
+comp-sp.png True
+
+
+
+codex
+指定の4ファイルを作成しました。
+
+- [design-notes.md](./design-notes.md) — 全10区画のPC・スマートフォン設計
+- [comp-pc.png](./images/comp-pc.png) — PC版全ページ（724 × 2172px）
+- [comp-sp.png](./images/comp-sp.png) — スマートフォン版のファーストビュー・価格表（941 × 1672px）
+- [log.txt](./images/log.txt) — 画像サイズの記録
+
+内蔵画像生成ツールで制作し、画像の実寸とログを照合済みです。
+
+未提供の前日比と品位別単価は「—」、7日間のグラフは配置見本としています。営業時間はご指定の17時閉店を採用しました。
+
+`brief.md` は変更していません。
+tokens used
+65,518

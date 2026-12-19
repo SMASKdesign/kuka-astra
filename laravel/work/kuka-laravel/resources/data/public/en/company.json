@@ -1,0 +1,124 @@
+{
+    "copy": {
+        "hero": {
+            "image": "images/pages/hero-company.png",
+            "alt": "Concept image of a store with a consultation counter",
+            "eyebrow": "Company",
+            "title": "Company Information",
+            "lead": "As a point of contact for precious-metal purchases, we aim to offer transparent guidance and a comfortable place to consult."
+        },
+        "breadcrumb": "Company Information",
+        "assurance_label": "Store and transaction assurances",
+        "profile_title": "Company Overview",
+        "access_title": "Access",
+        "store_label": "Store",
+        "address_label": "Address",
+        "access_label": "Access",
+        "map_aria": "Map will be shown after official access information is supplied",
+        "map_title": "MAP / ACCESS",
+        "map_text": "Pending approved official information",
+        "features_title": "Store information",
+        "image_note": "* Images show a concept of the completed store and equipment.",
+        "licenses_title": "Licences and affiliations",
+        "licenses_lead": "Licence numbers, certificates and affiliations will be listed only after accurate information is provided.",
+        "nearby_stations": "Nearby stations: Shin-ochanomizu, Ogawamachi, Ochanomizu and Kanda."
+    },
+    "meta": {
+        "notice": "Further official company and store information will be listed when provided."
+    },
+    "assurances": [
+        {
+            "mark": "CLEAR",
+            "title": "Transparent guidance",
+            "description": "Clear explanations"
+        },
+        {
+            "mark": "SHOP",
+            "title": "Physical store",
+            "description": "Convenient access"
+        },
+        {
+            "mark": "PAY",
+            "title": "Payment terms",
+            "description": "Under review"
+        },
+        {
+            "mark": "LOCK",
+            "title": "Privacy",
+            "description": "Responsible handling"
+        },
+        {
+            "mark": "PRO",
+            "title": "Specialist support",
+            "description": "Careful service"
+        }
+    ],
+    "store": {
+        "access": "Station and parking information pending",
+        "map": null,
+        "image": "images/pages/hero-company.png",
+        "alt": "Concept image of the completed store"
+    },
+    "features": [],
+    "licenses": [],
+    "profile_labels": [
+        {
+            "key": "company_name",
+            "label": "Official company name"
+        },
+        {
+            "key": "representative",
+            "label": "Representative Director"
+        },
+        {
+            "key": "founded_on",
+            "label": "Established"
+        },
+        {
+            "key": "capital_yen",
+            "label": "Capital"
+        },
+        {
+            "key": "corporate_number",
+            "label": "Corporate number"
+        },
+        {
+            "key": "business_description",
+            "label": "Business activities"
+        },
+        {
+            "key": "address",
+            "label": "Address"
+        },
+        {
+            "key": "phone",
+            "label": "Telephone"
+        },
+        {
+            "key": "business_hours",
+            "label": "Business hours"
+        },
+        {
+            "key": "holiday",
+            "label": "Closed days"
+        },
+        {
+            "key": "antique_license",
+            "label": "Secondhand dealer permit"
+        },
+        {
+            "key": "invoice_registration_number",
+            "label": "Invoice registration number"
+        }
+    ],
+    "about": {
+        "eyebrow": "",
+        "title": "About Kuka Precious Metals Japan",
+        "lead": "Building trust, one relationship at a time — from Japan and beyond.",
+        "paragraphs": [
+            "Kuka Precious Metals Japan values clear and thoughtful guidance through purchases of gold, silver, platinum, palladium and other precious metals, so customers can make informed decisions about items important to them.",
+            "We check each item's purity, weight and condition and explain the appraisal and transaction process as clearly as possible. Creating a setting where first-time sellers can feel comfortable seeking advice is part of Kuka Precious Metals Japan's approach.",
+            "Looking ahead, Kuka Precious Metals Japan aims to connect the trust and transparency built in Japan with wider markets. Wherever we serve customers, we will continue to value attentive, understandable guidance."
+        ]
+    }
+}

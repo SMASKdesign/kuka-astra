@@ -1,0 +1,86 @@
+{
+  "_http-DIeJPuFg.js": {
+    "file": "assets/http-DIeJPuFg.js",
+    "name": "http",
+    "imports": [
+      "_jsx-runtime-DO7C0e1m.js"
+    ]
+  },
+  "_jsx-runtime-DO7C0e1m.js": {
+    "file": "assets/jsx-runtime-DO7C0e1m.js",
+    "name": "jsx-runtime"
+  },
+  "_signage-CIZbt0FM.js": {
+    "file": "assets/signage-CIZbt0FM.js",
+    "name": "signage",
+    "imports": [
+      "_jsx-runtime-DO7C0e1m.js"
+    ],
+    "css": [
+      "assets/signage-Cg1Twvax.css"
+    ]
+  },
+  "_signage-Cg1Twvax.css": {
+    "file": "assets/signage-Cg1Twvax.css",
+    "src": "_signage-Cg1Twvax.css"
+  },
+  "resources/js/admin.tsx": {
+    "file": "assets/admin-YxXc5JiR.js",
+    "name": "admin",
+    "src": "resources/js/admin.tsx",
+    "isEntry": true,
+    "imports": [
+      "_jsx-runtime-DO7C0e1m.js",
+      "_http-DIeJPuFg.js",
+      "_signage-CIZbt0FM.js"
+    ],
+    "css": [
+      "assets/admin-CWN6clvh.css"
+    ]
+  },
+  "resources/js/public.tsx": {
+    "file": "assets/public-BcIy3Pzq.js",
+    "name": "public",
+    "src": "resources/js/public.tsx",
+    "isEntry": true,
+    "imports": [
+      "_jsx-runtime-DO7C0e1m.js",
+      "_http-DIeJPuFg.js"
+    ],
+    "dynamicImports": [
+      "resources/js/public/motion.ts",
+      "resources/js/public/globe.ts"
+    ],
+    "css": [
+      "assets/public-Dyl-0vVY.css"
+    ]
+  },
+  "resources/js/public/globe.ts": {
+    "file": "assets/globe-BlwGb2KI.js",
+    "name": "globe",
+    "src": "resources/js/public/globe.ts",
+    "isDynamicEntry": true
+  },
+  "resources/js/public/motion.ts": {
+    "file": "assets/motion-D7IEC_9X.js",
+    "name": "motion",
+    "src": "resources/js/public/motion.ts",
+    "isDynamicEntry": true
+  },
+  "resources/js/public/phoneModal.ts": {
+    "file": "assets/phoneModal-CVKRYKcB.js",
+    "name": "phoneModal",
+    "src": "resources/js/public/phoneModal.ts",
+    "isEntry": true
+  },
+  "resources/js/signageDevice.tsx": {
+    "file": "assets/signageDevice-BPAjw1eH.js",
+    "name": "signageDevice",
+    "src": "resources/js/signageDevice.tsx",
+    "isEntry": true,
+    "imports": [
+      "_jsx-runtime-DO7C0e1m.js",
+      "_signage-CIZbt0FM.js"
+    ]
+  }
+}

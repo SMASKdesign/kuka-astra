@@ -1,0 +1,124 @@
+{
+    "copy": {
+        "hero": {
+            "image": "images/pages/hero-company.png",
+            "alt": "상담 카운터가 있는 매장 완성 이미지",
+            "eyebrow": "Company",
+            "title": "회사 정보",
+            "lead": "귀금속 매입 상담 창구로서 투명한 안내와 안심하고 상담할 수 있는 환경을 지향합니다."
+        },
+        "breadcrumb": "회사 정보",
+        "assurance_label": "매장 및 거래 안심 정보",
+        "profile_title": "회사 개요",
+        "access_title": "오시는 길",
+        "store_label": "매장",
+        "address_label": "주소",
+        "access_label": "교통",
+        "map_aria": "공식 접근 정보 제공 후 지도를 게시",
+        "map_title": "MAP / ACCESS",
+        "map_text": "공식 정보 제공 후 게시",
+        "features_title": "매장 정보",
+        "image_note": "※ 게재된 이미지는 매장과 설비의 완성 이미지입니다.",
+        "licenses_title": "허가 및 소속 단체",
+        "licenses_lead": "허가 번호, 증서 및 소속 단체는 정확한 정보를 제공받은 후 게시합니다.",
+        "nearby_stations": "가까운 역: 신오차노미즈역, 오가와마치역, 오차노미즈역, 간다역."
+    },
+    "meta": {
+        "notice": "회사와 매장의 추가 공식 정보는 제공받은 후 게시합니다."
+    },
+    "assurances": [
+        {
+            "mark": "CLEAR",
+            "title": "투명한 안내",
+            "description": "상세한 설명"
+        },
+        {
+            "mark": "SHOP",
+            "title": "오프라인 매장",
+            "description": "편리한 접근성"
+        },
+        {
+            "mark": "PAY",
+            "title": "지급 조건",
+            "description": "검토 중"
+        },
+        {
+            "mark": "LOCK",
+            "title": "개인정보 보호",
+            "description": "적절한 관리"
+        },
+        {
+            "mark": "PRO",
+            "title": "전문 상담",
+            "description": "세심한 응대"
+        }
+    ],
+    "store": {
+        "access": "가까운 역 및 주차장 정보 제공 후 게시",
+        "map": null,
+        "image": "images/pages/hero-company.png",
+        "alt": "매장 완성 이미지"
+    },
+    "features": [],
+    "licenses": [],
+    "profile_labels": [
+        {
+            "key": "company_name",
+            "label": "정식 회사명"
+        },
+        {
+            "key": "representative",
+            "label": "대표이사"
+        },
+        {
+            "key": "founded_on",
+            "label": "설립일"
+        },
+        {
+            "key": "capital_yen",
+            "label": "자본금"
+        },
+        {
+            "key": "corporate_number",
+            "label": "법인번호"
+        },
+        {
+            "key": "business_description",
+            "label": "사업 내용"
+        },
+        {
+            "key": "address",
+            "label": "소재지"
+        },
+        {
+            "key": "phone",
+            "label": "전화번호"
+        },
+        {
+            "key": "business_hours",
+            "label": "영업시간"
+        },
+        {
+            "key": "holiday",
+            "label": "휴무일"
+        },
+        {
+            "key": "antique_license",
+            "label": "고물상 허가"
+        },
+        {
+            "key": "invoice_registration_number",
+            "label": "인보이스 등록번호"
+        }
+    ],
+    "about": {
+        "eyebrow": "",
+        "title": "Kuka Precious Metals Japan 소개",
+        "lead": "하나하나의 신뢰를, 일본에서 그 너머로.",
+        "paragraphs": [
+            "Kuka Precious Metals Japan은 금·은·백금·팔라듐 등 귀금속 매입을 통해 고객님께서 소중한 물품에 대해 납득하고 판단하실 수 있도록 알기 쉽고 정중한 안내를 소중히 여깁니다.",
+            "물품의 품위·중량·상태를 하나하나 확인하고 감정 내용과 거래 절차를 최대한 명확하게 안내하며, 처음 귀금속을 매각하시는 분도 안심하고 상담하실 수 있는 환경을 갖추는 것이 Kuka Precious Metals Japan의 기본자세입니다.",
+            "Kuka Precious Metals Japan은 일본에서 쌓아 갈 신뢰와 투명한 서비스를 장차 더 넓은 시장으로 이어 가고자 합니다. 지역과 시장이 달라져도 정중하고 알기 쉬운 안내를 소중히 하겠습니다."
+        ]
+    }
+}

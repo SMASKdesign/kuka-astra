@@ -1,0 +1,172 @@
+{
+    "disabled_label": "",
+    "brand": {
+        "description": "大切なお品物を、わかりやすく丁寧に査定する",
+        "specialty": "金・銀・プラチナ・パラジウムの買取を専門とする企業です。"
+    },
+    "groups": [
+        {
+            "key": "prices",
+            "title": "相場情報",
+            "page_key": "prices",
+            "links": [
+                {
+                    "label": "本日の買取参考価格",
+                    "page_key": "prices",
+                    "enabled": true
+                }
+            ]
+        },
+        {
+            "key": "items",
+            "title": "買取品目",
+            "page_key": "items",
+            "links": [
+                {
+                    "label": "地金・インゴット",
+                    "page_key": "items",
+                    "enabled": true
+                },
+                {
+                    "label": "コイン・メダル",
+                    "page_key": "items",
+                    "enabled": true
+                },
+                {
+                    "label": "ジュエリー・アクセサリー",
+                    "page_key": "items",
+                    "enabled": true
+                },
+                {
+                    "label": "銀製品・貴金属製品",
+                    "page_key": "items",
+                    "enabled": true
+                },
+                {
+                    "label": "壊れた貴金属・スクラップ",
+                    "page_key": "items",
+                    "enabled": true
+                },
+                {
+                    "label": "工業用素材",
+                    "page_key": "items",
+                    "enabled": true
+                }
+            ]
+        },
+        {
+            "key": "process",
+            "title": "お取引の流れ",
+            "page_key": "process",
+            "links": [
+                {
+                    "label": "はじめての方へ",
+                    "page_key": "process",
+                    "enabled": true
+                },
+                {
+                    "label": "お取引の流れ",
+                    "page_key": "process",
+                    "enabled": true
+                }
+            ]
+        },
+        {
+            "key": "company",
+            "title": "会社情報",
+            "page_key": "company",
+            "links": [
+                {
+                    "label": "会社概要",
+                    "page_key": "company",
+                    "enabled": true
+                },
+                {
+                    "label": "アクセス・地図",
+                    "page_key": "company",
+                    "enabled": true
+                },
+                {
+                    "label": "営業時間",
+                    "page_key": "company",
+                    "enabled": false
+                }
+            ]
+        },
+        {
+            "key": "news",
+            "title": "お知らせ",
+            "page_key": "news",
+            "links": [
+                {
+                    "label": "お知らせ一覧",
+                    "page_key": "news",
+                    "enabled": true
+                },
+                {
+                    "label": "営業カレンダー",
+                    "page_key": "news",
+                    "enabled": true
+                }
+            ]
+        },
+        {
+            "key": "documents",
+            "title": "各種書類・規約",
+            "page_key": "documents",
+            "links": [
+                {
+                    "label": "書類一覧",
+                    "page_key": "documents",
+                    "enabled": true
+                },
+                {
+                    "label": "プライバシーポリシー",
+                    "page_key": "privacy",
+                    "enabled": true
+                },
+                {
+                    "label": "買取規約",
+                    "page_key": "terms",
+                    "enabled": true
+                }
+            ]
+        }
+    ],
+    "contact": {
+        "title": "お問い合わせ",
+        "lead": "ご相談・お問い合わせ方法をご案内します。",
+        "confirmed_address": "〒101-0054 東京都千代田区神田錦町1丁目14-13",
+        "hide_phone": true,
+        "links": [
+            {
+                "label": "LINEで相談する",
+                "page_key": null,
+                "enabled": false,
+                "contact_key": "line"
+            },
+            {
+                "label": "所在地・アクセス",
+                "page_key": "company",
+                "enabled": false,
+                "contact_key": "store"
+            },
+            {
+                "label": "電話で相談する",
+                "page_key": null,
+                "enabled": false,
+                "contact_key": "phone"
+            },
+            {
+                "label": "お問い合わせフォーム",
+                "page_key": "contact",
+                "enabled": false,
+                "contact_key": "contact"
+            }
+        ]
+    },
+    "legal": {
+        "copyright": "© 2026 Kuka Precious Metals Japan. All rights reserved.",
+        "release_note": ""
+    }
+}

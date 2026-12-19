@@ -1,0 +1,10 @@
+/* Keep the price section balanced without changing card or heading spacing. */
+body[data-page="home"][data-locale="ja"] .home-visual-prices {
+    padding-block: clamp(40px, 4.15vw, 60px);
+}
+
+@media (max-width: 820px) {
+    body[data-page="home"][data-locale="ja"] .home-visual-prices {
+        padding-block: 76px;
+    }
+}

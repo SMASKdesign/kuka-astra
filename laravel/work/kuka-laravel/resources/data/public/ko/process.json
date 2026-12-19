@@ -1,0 +1,138 @@
+{
+    "copy": {
+        "hero": {
+            "image": "images/pages/hero-process-001.webp",
+            "alt": "감정 트레이에 놓인 반지와 목걸이, 보석함과 펜",
+            "eyebrow": "How it works",
+            "title": "거래 절차",
+            "lead": "처음 이용하시는 분도 안심할 수 있도록 상담부터 지급까지의 절차를 안내합니다.",
+            "width": 3840,
+            "height": 2160
+        },
+        "breadcrumb": "거래 절차",
+        "assurance_label": "거래 안내",
+        "steps_eyebrow": "Six steps",
+        "steps_title": "감정부터 지급까지 6단계",
+        "documents_eyebrow": "Documents",
+        "documents_title": "준비할 것",
+        "documents_lead": "거래 시 본인 확인이 필요합니다.",
+        "notes_eyebrow": "Before visiting",
+        "notes_title": "이용 시 안내",
+        "unavailable_title": "취급할 수 없는 품목",
+        "unavailable_note": "제한 사항에 해당하면 거래를 거절할 수 있습니다.",
+        "point": "POINT"
+    },
+    "assurances": [
+        {
+            "mark": "¥0",
+            "title": "감정 비용",
+            "description": "상담 무료"
+        },
+        {
+            "mark": "DAY",
+            "title": "지급",
+            "description": "당사에서는 매입 성립 금액이 200만 엔 이상인 경우 현금으로 지급하지 않습니다."
+        },
+        {
+            "mark": "ID",
+            "title": "본인 확인",
+            "description": "법무 검토 중"
+        },
+        {
+            "mark": "LOCK",
+            "title": "프라이버시",
+            "description": "적절히 관리"
+        },
+        {
+            "mark": "PRO",
+            "title": "전문 담당",
+            "description": "세심한 안내"
+        }
+    ],
+    "steps": [
+        {
+            "number": "01",
+            "mark": "SHOP",
+            "title": "방문·상담",
+            "description": "방문 전에도 상담할 수 있습니다. 물품이나 거래에 대해 궁금한 점이 있으면 문의해 주세요.",
+            "point": "상담 내용을 확인하고 세심하게 안내합니다.",
+            "image": "images/pages/process/kuka-consultation.webp",
+            "alt": "창가의 상담 테이블과 의자",
+            "width": 960,
+            "height": 720
+        },
+        {
+            "number": "02",
+            "mark": "FORM",
+            "title": "접수·보관",
+            "description": "물품을 접수하고 거래에 필요한 사항을 확인합니다.",
+            "point": "한 점씩 세심하게 확인.",
+            "image": "images/pages/process/flow_02_reception.webp",
+            "alt": "물품을 접수하는 모습",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "number": "03",
+            "mark": "LENS",
+            "title": "감정",
+            "description": "중량, 품위와 상태를 확인하고 감정 내용을 정리합니다.",
+            "point": "한 점씩 세심하게 감정합니다.",
+            "image": "images/pages/process/flow_03_appraisal.webp",
+            "alt": "귀금속을 감정하는 모습",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "number": "04",
+            "mark": "CALC",
+            "title": "감정액 제시",
+            "description": "감정 내용과 금액, 계산 방식을 설명합니다.",
+            "point": "궁금한 점에도 세심하게 답변합니다.",
+            "image": "images/pages/process/flow_04_result.webp",
+            "alt": "감정 결과를 설명하는 모습",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "number": "05",
+            "mark": "ID",
+            "title": "본인 확인",
+            "description": "법령과 당사 기준에 따라 본인을 확인합니다.",
+            "point": "모든 거래에서 본인 확인을 요청합니다.",
+            "image": "images/pages/process/flow_05_identity.webp",
+            "alt": "본인 확인 서류를 접수하고 확인하는 모습",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "number": "06",
+            "mark": "PAY",
+            "title": "지급",
+            "description": "감정 내용에 동의하고 필요한 확인이 끝나면 지급 절차를 진행합니다.",
+            "point": "지급 전에 내용을 최종 확인합니다.",
+            "image": "images/pages/process/flow_06_payment.webp",
+            "alt": "지급 절차를 안내하는 모습",
+            "width": 1448,
+            "height": 1086
+        }
+    ],
+    "documents": [
+        {
+            "title": "본인 확인",
+            "description": "모든 거래에서 본인 확인을 실시합니다."
+        }
+    ],
+    "notes": [
+        "감정 결과에 동의하지 않으면 거래를 중단할 수 있습니다.",
+        "당사에서는 매입 성립 금액이 200만 엔 이상인 경우 현금으로 지급하지 않습니다. 소정의 방법으로 지급합니다.",
+        "안전·재질 확인에 추가 시간이 필요할 수 있습니다.",
+        "일부 품목은 보관 확인이 필요할 수 있습니다."
+    ],
+    "unavailable": [
+        "소유 관계를 확인할 수 없는 품목",
+        "법률로 거래가 제한되는 품목",
+        "안전하게 취급할 수 없는 품목",
+        "일부 진위·재질 확인 불가 품목"
+    ]
+}

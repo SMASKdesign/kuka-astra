@@ -1,0 +1,124 @@
+{
+    "copy": {
+        "hero": {
+            "image": "images/pages/hero-company.png",
+            "alt": "设有咨询柜台的门店完成效果图",
+            "eyebrow": "Company",
+            "title": "公司信息",
+            "lead": "作为贵金属收购咨询窗口，我们致力于提供透明的说明和安心咨询的环境。"
+        },
+        "breadcrumb": "公司信息",
+        "assurance_label": "门店与交易保障",
+        "profile_title": "公司概况",
+        "access_title": "交通信息",
+        "store_label": "门店",
+        "address_label": "地址",
+        "access_label": "交通",
+        "map_aria": "正式交通信息提供后显示地图",
+        "map_title": "MAP / ACCESS",
+        "map_text": "正式信息提供后刊登",
+        "features_title": "门店信息",
+        "image_note": "※所示图片为门店及设备的完成效果图。",
+        "licenses_title": "许可与所属团体",
+        "licenses_lead": "许可证号、证书及所属团体等信息将在获得准确资料后刊登。",
+        "nearby_stations": "附近车站：新御茶之水站、小川町站、御茶之水站、神田站。"
+    },
+    "meta": {
+        "notice": "其他公司及门店正式信息将在提供后刊登。"
+    },
+    "assurances": [
+        {
+            "mark": "CLEAR",
+            "title": "透明说明",
+            "description": "细致说明"
+        },
+        {
+            "mark": "SHOP",
+            "title": "实体门店",
+            "description": "交通便利"
+        },
+        {
+            "mark": "PAY",
+            "title": "付款条件",
+            "description": "审核中"
+        },
+        {
+            "mark": "LOCK",
+            "title": "隐私保护",
+            "description": "妥善管理"
+        },
+        {
+            "mark": "PRO",
+            "title": "专业人员",
+            "description": "细致接待"
+        }
+    ],
+    "store": {
+        "access": "最近车站及停车场信息提供后刊登",
+        "map": null,
+        "image": "images/pages/hero-company.png",
+        "alt": "门店完成效果图"
+    },
+    "features": [],
+    "licenses": [],
+    "profile_labels": [
+        {
+            "key": "company_name",
+            "label": "正式公司名称"
+        },
+        {
+            "key": "representative",
+            "label": "代表董事"
+        },
+        {
+            "key": "founded_on",
+            "label": "成立日期"
+        },
+        {
+            "key": "capital_yen",
+            "label": "注册资本"
+        },
+        {
+            "key": "corporate_number",
+            "label": "法人编号"
+        },
+        {
+            "key": "business_description",
+            "label": "业务内容"
+        },
+        {
+            "key": "address",
+            "label": "所在地"
+        },
+        {
+            "key": "phone",
+            "label": "电话号码"
+        },
+        {
+            "key": "business_hours",
+            "label": "营业时间"
+        },
+        {
+            "key": "holiday",
+            "label": "休息日"
+        },
+        {
+            "key": "antique_license",
+            "label": "古物商许可"
+        },
+        {
+            "key": "invoice_registration_number",
+            "label": "发票登记编号"
+        }
+    ],
+    "about": {
+        "eyebrow": "",
+        "title": "关于Kuka Precious Metals Japan",
+        "lead": "以每一份信任为起点，从日本走向更广阔的世界。",
+        "paragraphs": [
+            "Kuka Precious Metals Japan通过金、银、铂金、钯金等贵金属的收购服务，重视清晰而细致的说明，帮助客户对珍视的物品作出有依据的判断。",
+            "逐件确认物品的成色、重量与状态，尽可能明确地说明评估内容与交易流程，并为初次出售贵金属的客户营造安心咨询的环境。这是Kuka Precious Metals Japan的基本姿态。",
+            "Kuka Precious Metals Japan着眼于将以日本为起点建立的信任与透明服务，在未来延伸至更广阔的市场。无论地区或市场如何变化，我们都将重视细致易懂的沟通。"
+        ]
+    }
+}

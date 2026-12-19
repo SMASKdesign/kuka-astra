@@ -1,0 +1,184 @@
+{
+    "copy": {
+        "hero": {
+            "image": "images/pages/hero-contact-001.webp",
+            "alt": "스마트폰을 손에 들고, 책상에 수첩과 펜을 둔 사진",
+            "eyebrow": "Contact",
+            "title": "문의",
+            "lead": "상담, 질문 또는 감정 요청은 아래 양식을 이용해 편하게 문의해 주세요.",
+            "width": 3840,
+            "height": 2160
+        },
+        "breadcrumb": "문의",
+        "notice_title": "문의 안내",
+        "notice_suffix": "내용에 따라 답변까지 시간이 걸릴 수 있습니다.",
+        "phone_title": "전화 접수",
+        "phone_text": "전화 상담도 받고 있습니다.",
+        "line_title": "LINE 접수",
+        "line_text": "LINE으로 사진만 보내주셔도 상담하실 수 있습니다.",
+        "aside_aria": "문의 관련 추가 정보",
+        "aside_title": "기타 상담 방법",
+        "precheck_title": "문의 전 확인 사항",
+        "precheck_faq": "자주 묻는 질문 보기",
+        "assurance_label": "문의 안심 정보",
+        "noscript": "문의 입력 및 확인 화면에는 JavaScript가 필요합니다."
+    },
+    "meta": {
+        "notice": "보내주신 내용을 확인한 뒤 순차적으로 연락드립니다."
+    },
+    "methods": [
+        {
+            "key": "line",
+            "mark": "LINE",
+            "title": "LINE 상담",
+            "description": "공식 LINE 상담 창구",
+            "detail": ""
+        },
+        {
+            "key": "phone",
+            "mark": "TEL",
+            "title": "전화 상담",
+            "description": "바로 상담하실 수 있습니다",
+            "detail": ""
+        },
+        {
+            "key": "store",
+            "mark": "SHOP",
+            "title": "소재지·오시는 길",
+            "description": "소재지와 지도를 확인하실 수 있습니다.",
+            "detail": ""
+        }
+    ],
+    "precheck": [
+        "거래 시 본인 확인이 필요합니다.",
+        "소재지와 지도는 회사 정보 페이지에서 확인해 주세요."
+    ],
+    "assurances": [
+        {
+            "mark": "LOCK",
+            "title": "개인정보 보호",
+            "description": "입력 내용은 문의 대응에만 사용"
+        },
+        {
+            "mark": "SHOP",
+            "title": "처음에도 안심",
+            "description": "세심한 안내를 지향합니다"
+        }
+    ],
+    "customerTypes": [
+        {
+            "code": "individual",
+            "label": "개인"
+        },
+        {
+            "code": "corporate",
+            "label": "법인"
+        }
+    ],
+    "categories": [
+        {
+            "code": "items",
+            "label": "매입 품목 문의"
+        },
+        {
+            "code": "visit",
+            "label": "방문 문의"
+        },
+        {
+            "code": "business",
+            "label": "법인·대량 거래 문의"
+        },
+        {
+            "code": "privacy",
+            "label": "개인정보 및 공개 청구 문의"
+        },
+        {
+            "code": "other",
+            "label": "기타"
+        }
+    ],
+    "fields": {
+        "customerType": {
+            "label": "고객 구분",
+            "required": true
+        },
+        "category": {
+            "label": "문의 유형",
+            "required": true
+        },
+        "name": {
+            "label": "이름",
+            "required": true
+        },
+        "company": {
+            "label": "회사명",
+            "required": false
+        },
+        "email": {
+            "label": "이메일",
+            "required": true
+        },
+        "phone": {
+            "label": "전화번호",
+            "required": true
+        },
+        "message": {
+            "label": "문의 내용",
+            "required": true
+        }
+    },
+    "privacySummary": "입력하신 내용은 이번 문의 대응에만 사용합니다.",
+    "ui": {
+        "steps": {
+            "input": "입력",
+            "confirm": "확인",
+            "complete": "완료",
+            "aria": "문의 진행 상황"
+        },
+        "required": "필수",
+        "optional": "선택",
+        "no_connection": "※ * 표시는 필수 항목입니다",
+        "input_title": "문의 내용 입력",
+        "error_title": "입력 내용을 확인해 주세요",
+        "select": "선택해 주세요",
+        "message_hint": "10자 이상 입력해 주세요.",
+        "privacy_label": "입력 내용의 취급에 동의합니다",
+        "confirm_button": "입력 내용 확인",
+        "not_sent": "아직 전송되지 않았습니다",
+        "confirm_title": "입력 내용 확인",
+        "category_short": "유형",
+        "email_short": "이메일",
+        "phone_short": "전화",
+        "message_short": "내용",
+        "none": "—",
+        "confirm_notice": "내용을 확인하신 후 전송해 주세요.",
+        "edit": "수정",
+        "complete_title": "문의가 접수되었습니다",
+        "complete_text": "문의해 주셔서 감사합니다.\n담당자가 순차적으로 연락드립니다.",
+        "complete_notice": "급하신 경우 전화 또는 LINE으로도 상담하실 수 있습니다.",
+        "restart": "다시 문의하기",
+        "current_screen": "현재 화면: {step}",
+        "errors": {
+            "customerType": "고객 구분을 선택해 주세요.",
+            "category": "문의 유형을 선택해 주세요.",
+            "name": "이름을 입력해 주세요.",
+            "email": "이메일을 입력해 주세요.",
+            "email_format": "이메일 형식을 확인해 주세요.",
+            "phone": "전화번호를 입력해 주세요.",
+            "phone_format": "전화번호 형식을 확인해 주세요.",
+            "message": "문의 내용을 입력해 주세요.",
+            "message_length": "문의 내용을 10자 이상 입력해 주세요.",
+            "privacy": "입력 내용의 취급에 동의해 주세요."
+        },
+        "send_button": "이 내용으로 전송",
+        "sending": "전송 중…",
+        "send_failed": "전송하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+        "send_throttled": "전송이 반복되고 있습니다. 잠시 후 다시 시도해 주세요.",
+        "send_disabled_notice": "현재 이 양식은 제출을 접수하지 않습니다.",
+        "privacy_link": "",
+        "privacy_consent_after": "",
+        "privacy_review_helper": ""
+    },
+    "confirmed_address": "〒101-0054 東京都千代田区神田錦町1丁目14-13",
+    "hide_phone": true
+}

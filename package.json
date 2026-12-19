@@ -1,0 +1,23 @@
+{
+  "name": "kuka-astra",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 5760",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 5761",
+    "photos": "node tools/photos.mjs"
+  },
+  "dependencies": {
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "sharp": "^0.34.0",
+    "typescript": "^5.8.0"
+  }
+}

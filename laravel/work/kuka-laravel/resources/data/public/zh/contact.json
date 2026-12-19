@@ -1,0 +1,184 @@
+{
+    "copy": {
+        "hero": {
+            "image": "images/pages/hero-contact-001.webp",
+            "alt": "手持智能手机，桌上放着记事本与钢笔",
+            "eyebrow": "Contact",
+            "title": "联系我们",
+            "lead": "如有咨询、问题或评估需求，欢迎使用下列表单联系我们。",
+            "width": 3840,
+            "height": 2160
+        },
+        "breadcrumb": "联系我们",
+        "notice_title": "关于咨询",
+        "notice_suffix": "视内容而定，回复可能需要一些时间。",
+        "phone_title": "电话受理",
+        "phone_text": "也可通过电话咨询。",
+        "line_title": "LINE受理",
+        "line_text": "也可通过LINE发送照片进行咨询。",
+        "aside_aria": "联系补充信息",
+        "aside_title": "其他联系方式",
+        "precheck_title": "联系前请确认",
+        "precheck_faq": "查看常见问题",
+        "assurance_label": "联系保障信息",
+        "noscript": "联系输入及确认界面需要JavaScript。"
+    },
+    "meta": {
+        "notice": "我们会确认您的咨询内容并依次回复。"
+    },
+    "methods": [
+        {
+            "key": "line",
+            "mark": "LINE",
+            "title": "通过LINE咨询",
+            "description": "官方LINE咨询窗口",
+            "detail": ""
+        },
+        {
+            "key": "phone",
+            "mark": "TEL",
+            "title": "电话咨询",
+            "description": "可直接进行咨询",
+            "detail": ""
+        },
+        {
+            "key": "store",
+            "mark": "SHOP",
+            "title": "地址与交通",
+            "description": "查看地址和地图。",
+            "detail": ""
+        }
+    ],
+    "precheck": [
+        "交易时需要进行身份确认。",
+        "所在地与地图请在公司信息页面确认。"
+    ],
+    "assurances": [
+        {
+            "mark": "LOCK",
+            "title": "重视隐私",
+            "description": "输入内容仅用于回复咨询"
+        },
+        {
+            "mark": "SHOP",
+            "title": "初次咨询也可安心",
+            "description": "我们致力于提供细致说明"
+        }
+    ],
+    "customerTypes": [
+        {
+            "code": "individual",
+            "label": "个人"
+        },
+        {
+            "code": "corporate",
+            "label": "企业"
+        }
+    ],
+    "categories": [
+        {
+            "code": "items",
+            "label": "关于收购品类"
+        },
+        {
+            "code": "visit",
+            "label": "关于到店"
+        },
+        {
+            "code": "business",
+            "label": "企业及大批量交易"
+        },
+        {
+            "code": "privacy",
+            "label": "个人信息及公开请求"
+        },
+        {
+            "code": "other",
+            "label": "其他"
+        }
+    ],
+    "fields": {
+        "customerType": {
+            "label": "客户类型",
+            "required": true
+        },
+        "category": {
+            "label": "联系分类",
+            "required": true
+        },
+        "name": {
+            "label": "姓名",
+            "required": true
+        },
+        "company": {
+            "label": "公司名称",
+            "required": false
+        },
+        "email": {
+            "label": "电子邮箱",
+            "required": true
+        },
+        "phone": {
+            "label": "电话号码",
+            "required": true
+        },
+        "message": {
+            "label": "咨询内容",
+            "required": true
+        }
+    },
+    "privacySummary": "填写内容仅用于处理本次咨询。",
+    "ui": {
+        "steps": {
+            "input": "输入",
+            "confirm": "确认",
+            "complete": "完成",
+            "aria": "联系进度"
+        },
+        "required": "必填",
+        "optional": "选填",
+        "no_connection": "※ 标有＊的是必填项",
+        "input_title": "输入咨询内容",
+        "error_title": "请确认输入内容",
+        "select": "请选择",
+        "message_hint": "请输入至少10个字符。",
+        "privacy_label": "同意上述信息的处理方式",
+        "confirm_button": "确认输入内容",
+        "not_sent": "尚未发送",
+        "confirm_title": "确认输入内容",
+        "category_short": "分类",
+        "email_short": "邮箱",
+        "phone_short": "电话",
+        "message_short": "内容",
+        "none": "—",
+        "confirm_notice": "请确认内容后发送。",
+        "edit": "修改",
+        "complete_title": "已收到您的咨询",
+        "complete_text": "感谢您的咨询。\n工作人员将依次与您联系。",
+        "complete_notice": "如有急事，也可通过电话或LINE咨询。",
+        "restart": "再次咨询",
+        "current_screen": "当前界面：{step}",
+        "errors": {
+            "customerType": "请选择客户类型。",
+            "category": "请选择联系分类。",
+            "name": "请输入姓名。",
+            "email": "请输入电子邮箱。",
+            "email_format": "请确认邮箱格式。",
+            "phone": "请输入电话号码。",
+            "phone_format": "请确认电话号码格式。",
+            "message": "请输入咨询内容。",
+            "message_length": "请输入至少10个字符。",
+            "privacy": "请同意信息的处理方式。"
+        },
+        "send_button": "按此内容发送",
+        "sending": "正在发送…",
+        "send_failed": "发送失败。请稍后再试。",
+        "send_throttled": "发送过于频繁。请稍后再试。",
+        "send_disabled_notice": "此表单目前不接受提交。",
+        "privacy_link": "",
+        "privacy_consent_after": "",
+        "privacy_review_helper": ""
+    },
+    "confirmed_address": "〒101-0054 東京都千代田区神田錦町1丁目14-13",
+    "hide_phone": true
+}

@@ -1,0 +1,138 @@
+{
+    "copy": {
+        "hero": {
+            "image": "images/pages/hero-process-001.webp",
+            "alt": "Rings and necklaces on an appraisal tray, with a jewellery box and a pen",
+            "eyebrow": "How it works",
+            "title": "Purchase Process",
+            "lead": "For first-time customers, we explain the process from consultation through payment.",
+            "width": 3840,
+            "height": 2160
+        },
+        "breadcrumb": "Purchase Process",
+        "assurance_label": "Transaction information",
+        "steps_eyebrow": "Six steps",
+        "steps_title": "Six steps from consultation to payment",
+        "documents_eyebrow": "Documents",
+        "documents_title": "What to prepare",
+        "documents_lead": "Identity verification is required for transactions.",
+        "notes_eyebrow": "Before visiting",
+        "notes_title": "Important information",
+        "unavailable_title": "Items we cannot accept",
+        "unavailable_note": "A transaction may be declined when any restriction applies.",
+        "point": "POINT"
+    },
+    "assurances": [
+        {
+            "mark": "¥0",
+            "title": "Appraisal fees",
+            "description": "No consultation fee"
+        },
+        {
+            "mark": "DAY",
+            "title": "Payment",
+            "description": "We do not make cash payments for transactions with a purchase value of JPY 2,000,000 or more."
+        },
+        {
+            "mark": "ID",
+            "title": "Identity check",
+            "description": "Legal review pending"
+        },
+        {
+            "mark": "LOCK",
+            "title": "Privacy",
+            "description": "Handled appropriately"
+        },
+        {
+            "mark": "PRO",
+            "title": "Specialist support",
+            "description": "Careful assistance"
+        }
+    ],
+    "steps": [
+        {
+            "number": "01",
+            "mark": "SHOP",
+            "title": "Visit or consultation",
+            "description": "We welcome enquiries before your visit. Please ask about your items or the transaction if anything is unclear.",
+            "point": "We listen to your enquiry and provide careful guidance.",
+            "image": "images/pages/process/kuka-consultation.webp",
+            "alt": "Consultation table and chairs by the window",
+            "width": 960,
+            "height": 720
+        },
+        {
+            "number": "02",
+            "mark": "FORM",
+            "title": "Reception and custody",
+            "description": "We receive your items and check the information needed for the transaction.",
+            "point": "We carefully check each item.",
+            "image": "images/pages/process/flow_02_reception.webp",
+            "alt": "Receiving an item at reception",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "number": "03",
+            "mark": "LENS",
+            "title": "Appraisal",
+            "description": "Weight, purity and condition are checked and the appraisal details are prepared.",
+            "point": "We appraise each item carefully.",
+            "image": "images/pages/process/flow_03_appraisal.webp",
+            "alt": "Appraising precious metals",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "number": "04",
+            "mark": "CALC",
+            "title": "Appraisal amount",
+            "description": "We explain the appraisal details, proposed amount and how it was calculated.",
+            "point": "We carefully answer any questions.",
+            "image": "images/pages/process/flow_04_result.webp",
+            "alt": "Explaining the appraisal result",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "number": "05",
+            "mark": "ID",
+            "title": "Identity check",
+            "description": "We verify identity in accordance with the law and our standards.",
+            "point": "We request identity verification for every transaction.",
+            "image": "images/pages/process/flow_05_identity.webp",
+            "alt": "Receiving and checking an identity document",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "number": "06",
+            "mark": "PAY",
+            "title": "Payment",
+            "description": "After you agree to the appraisal and the required checks are complete, we proceed with payment.",
+            "point": "We confirm the details before payment.",
+            "image": "images/pages/process/flow_06_payment.webp",
+            "alt": "Guiding a customer through payment",
+            "width": 1448,
+            "height": 1086
+        }
+    ],
+    "documents": [
+        {
+            "title": "Identity verification",
+            "description": "Identity verification is required for every transaction."
+        }
+    ],
+    "notes": [
+        "You may decline the transaction if you do not accept the appraisal.",
+        "We do not make cash payments for transactions with a purchase value of JPY 2,000,000 or more. Payment will be made using the prescribed method.",
+        "Safety or material checks may require additional time.",
+        "Some items may require extended confirmation."
+    ],
+    "unavailable": [
+        "Items whose ownership cannot be confirmed",
+        "Items restricted by law",
+        "Items that cannot be handled safely",
+        "Some items whose authenticity or material cannot be confirmed"
+    ]
+}

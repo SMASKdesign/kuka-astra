@@ -1,0 +1,57 @@
+/* Actual store photographs in the public page headers. */
+.store-photo-header {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background: #faf6ee;
+}
+.store-photo-header > img {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 72%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--photo-position);
+    mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 15%) 21%, black 57%);
+}
+.store-photo-header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #faf6ee, transparent 10%);
+}
+[data-page="company"] .store-photo-header { --photo-position: 50% 58%; }
+[data-page="news"] .store-photo-header { --photo-position: 48% 26%; }
+[data-page="contact"] .store-photo-header { --photo-position: 70% 65%; }
+[data-page="items"] .store-photo-header { --photo-position: 50% 69%; }
+[data-page="process"] .store-photo-header { --photo-position: 46% 55%; }
+body[data-page][data-locale] .store-photo-header + .page-hero__inner {
+    position: relative;
+    z-index: 2;
+}
+@media (max-width: 600px) {
+    .store-photo-header > img {
+        inset: 0 0 auto;
+        width: 100%;
+        height: 47vw;
+        mask-image: linear-gradient(to bottom, black 70%, transparent);
+    }
+    .store-photo-header::after { display: none; }
+}
+
+/* The prices artwork fills the full width. Align its fade with the 72%-wide store photos. */
+@media screen {
+    [data-page="prices"][data-locale] .prices-intro__media {
+        mask-image: linear-gradient(90deg, transparent 28%, rgb(0 0 0 / 15%) 43%, black 69%);
+    }
+}
+@media screen and (max-width: 600px) {
+    [data-page="prices"][data-locale] .prices-intro__media {
+        mask-image: linear-gradient(to bottom, black 70%, transparent);
+    }
+}
+/* Match the framing of the window-side consultation table in step 01. */
+body[data-page="process"] .process-rebuild-step img[data-step="01"] {
+    object-position: center 38%;
+}

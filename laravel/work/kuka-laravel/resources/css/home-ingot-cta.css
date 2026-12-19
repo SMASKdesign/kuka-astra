@@ -1,0 +1,89 @@
+/* Keep the existing link box and keyboard outline rectangular; clip only the metal. */
+body[data-page=home] .home-visual-price-card > a.home-ingot-cta {
+    --ingot-light: #f4f7f9;
+    --ingot-face: #d4dce2;
+    --ingot-shine: #fbfcfd;
+    --ingot-mid: #bbc6cf;
+    --ingot-edge: #8b98a3;
+    --ingot-base: #63737f;
+    position: relative;
+    isolation: isolate;
+    padding: 0;
+    border-color: transparent;
+    border-radius: 0;
+    background: transparent;
+    color: #102c43;
+    text-decoration: none;
+    overflow: visible;
+}
+body[data-page=home] .home-visual-price-card > a.home-ingot-cta--gold {
+    --ingot-light: #fff0bb;
+    --ingot-face: #edcc7c;
+    --ingot-shine: #fff0bd;
+    --ingot-mid: #d4ac58;
+    --ingot-edge: #ab7c2d;
+    --ingot-base: #825a20;
+}
+body[data-page=home] .home-visual-price-card > a.home-ingot-cta--platinum {
+    --ingot-light: #fcfaf3;
+    --ingot-face: #e1dfd5;
+    --ingot-shine: #fffdf5;
+    --ingot-mid: #cbc9bc;
+    --ingot-edge: #a7a596;
+    --ingot-base: #7c7d70;
+}
+body[data-page=home] .home-visual-price-card > a.home-ingot-cta--palladium {
+    --ingot-light: #edf5f5;
+    --ingot-face: #c7d8da;
+    --ingot-shine: #f2f9f8;
+    --ingot-mid: #abc1c5;
+    --ingot-edge: #819ca2;
+    --ingot-base: #5c777e;
+}
+.home-ingot-cta::before,
+.home-ingot-cta::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+    transition: filter 160ms ease;
+}
+.home-ingot-cta::before {
+    z-index: 0;
+    inset: 0;
+    background: linear-gradient(180deg, var(--ingot-light), var(--ingot-mid) 35%, var(--ingot-edge) 86%, var(--ingot-base));
+    box-shadow: inset 0 -1px 0 #102c432e;
+}
+.home-ingot-cta::after {
+    z-index: 1;
+    inset: 1px 2.3% 6px;
+    background: linear-gradient(115deg, var(--ingot-light), var(--ingot-face) 28%, var(--ingot-shine) 47%, var(--ingot-face) 68%, var(--ingot-mid));
+    box-shadow: inset 0 1px 1px #ffffffd9, inset 0 -1px 1px #102c4326;
+}
+.home-ingot-cta__label {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-3px);
+}
+@media (hover: hover) and (pointer: fine) {
+    .home-ingot-cta:hover::before,
+    .home-ingot-cta:hover::after { filter: brightness(1.045); }
+}
+body[data-page=home] .home-visual-price-card > a.home-ingot-cta:focus-visible {
+    outline: 2px solid #102c43;
+    outline-offset: 3px;
+}
+.home-ingot-cta:active::before,
+.home-ingot-cta:active::after { filter: brightness(.97); }
+@media (prefers-reduced-motion: reduce) {
+    .home-ingot-cta::before,
+    .home-ingot-cta::after { transition: none; }
+}
+@media (forced-colors: active) {
+    body[data-page=home] .home-visual-price-card > a.home-ingot-cta { border-color: LinkText; color: LinkText; }
+    .home-ingot-cta::before,
+    .home-ingot-cta::after { display: none; }
+}

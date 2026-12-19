@@ -1,0 +1,607 @@
+{
+    "photo_alts": {
+        "window": "窓辺の相談テーブルと椅子",
+        "necklace": "ネックレスに一列に並ぶ石のカットと留め具の接写",
+        "glass": "黒い枠のガラスで仕切られた相談室",
+        "company": "映り込みを整えた店舗入口",
+        "news": "金色の壁とペンダント照明",
+        "contact": "窓辺の相談席",
+        "items": "実物のネックレス",
+        "process": "ガラスで仕切られた相談室"
+    },
+    "locale": {
+        "label": "日本語",
+        "short_label": "日本語",
+        "review_label": ""
+    },
+    "meta": {
+        "notice": "",
+        "review_banner": ""
+    },
+    "publication": {
+        "translation_status": "approved",
+        "pages": {
+            "home": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "prices": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "items": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "process": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "company": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "news": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "news_show": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "contact": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "privacy": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "terms": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "documents": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "faq": {
+                "page_status": "published",
+                "is_indexable": true
+            }
+        }
+    },
+    "brand": {
+        "name": "Kuka Precious Metals Japan",
+        "tagline": "貴金属買取サービス",
+        "description": "大切なお品物を、わかりやすく丁寧に査定する貴金属買取サービスの公開サイトです。"
+    },
+    "navigation": [
+        {
+            "page_key": "home",
+            "label": "ホーム",
+            "home_label": "トップページ"
+        },
+        {
+            "page_key": "prices",
+            "label": "相場情報"
+        },
+        {
+            "page_key": "items",
+            "label": "買取品目"
+        },
+        {
+            "page_key": "process",
+            "label": "お取引の流れ"
+        },
+        {
+            "page_key": "company",
+            "label": "会社情報"
+        },
+        {
+            "page_key": "news",
+            "label": "お知らせ"
+        },
+        {
+            "page_key": "contact",
+            "label": "お問い合わせ"
+        }
+    ],
+    "assurances": [
+        {
+            "title": "本人確認",
+            "description": "お取引時に本人確認を行います。"
+        },
+        {
+            "title": "明瞭なご案内",
+            "description": "査定の考え方をわかりやすくお伝えします。"
+        },
+        {
+            "title": "プライバシー配慮",
+            "description": "落ち着いて相談できる環境を大切にします。"
+        }
+    ],
+    "seo": {
+        "home": {
+            "title": "Kuka｜金・貴金属・ジュエリー買取のご相談",
+            "description": "Kuka Precious Metals Japanは、東京都千代田区神田錦町を拠点に、金・銀・プラチナ・パラジウムなどの貴金属買取・取引に対応しています。公表相場を参考に、品位・重量・状態を丁寧に確認し、個人・法人のお取引をご案内します。"
+        },
+        "prices": {
+            "title": "本日の金・プラチナ・銀・パラジウム買取価格・相場｜Kuka Precious Metals Japan",
+            "description": "金・銀・プラチナ・パラジウムの本日の相場情報と買取参考価格をご案内します。Kuka Precious Metals Japanでは、公表相場を参考に、事業者様向け買取価格・一般買取価格・販売価格の区分で価格情報を確認いただけます。"
+        },
+        "items": {
+            "title": "金・プラチナ・貴金属の買取品目｜インゴット・コイン・ジュエリー｜Kuka Precious Metals Japan",
+            "description": "Kuka Precious Metals Japanでは、金・銀・プラチナ・パラジウムのインゴット、コイン・メダル、ジュエリー、銀・貴金属製品、破損品・スクラップ、工業用材料など幅広い貴金属の買取に対応しています。品位・重量・状態を確認し、適切にご案内します。"
+        },
+        "process": {
+            "title": "金・プラチナ・貴金属買取のお取引の流れ｜Kuka Precious Metals Japan",
+            "description": "Kuka Precious Metals Japanの貴金属買取のお取引の流れをご案内します。ご来店・ご相談、受付・お預かり、査定、査定額のご提示、本人確認、お支払いまで、6つのステップをわかりやすくご確認いただけます。"
+        },
+        "company": {
+            "title": "会社情報・アクセス｜東京・千代田区の貴金属買取・取引｜Kuka Precious Metals Japan",
+            "description": "Kuka Precious Metals Japanの会社情報・アクセスをご案内します。東京都千代田区神田錦町を拠点に、金・銀・プラチナ・パラジウムなどの貴金属買取・取引に対応しています。所在地やアクセス情報はGoogle Mapでもご確認いただけます。"
+        },
+        "news": {
+            "title": "お知らせ・最新情報｜Kuka Precious Metals Japan",
+            "description": "Kuka Precious Metals Japanからのお知らせ・最新情報をご案内します。営業情報、貴金属取引に関するご案内、相場・サービスに関する更新情報などを掲載します。"
+        },
+        "contact": {
+            "title": "貴金属買取・取引のご相談・お問い合わせ｜Kuka Precious Metals Japan",
+            "description": "Kuka Precious Metals Japanの貴金属買取・取引に関するご案内と、東京都千代田区神田錦町の店舗情報をご確認いただけます。"
+        },
+        "faq": {
+            "title": "よくあるご質問｜金・プラチナ・貴金属買取の査定・本人確認・お支払い｜Kuka Precious Metals Japan",
+            "description": "金・銀・プラチナ・パラジウムの買取について、よくいただくご質問をまとめました。刻印のない品や壊れたアクセサリーの査定、表示価格と実際の買取価格の違い、本人確認と必要書類、お支払い方法、法人・事業者のお取引についてご案内します。"
+        }
+    },
+    "ui": {
+        "skip_link": "本文へ移動",
+        "state_label": "サイトの状態",
+        "utility_secondary": "",
+        "main_navigation": "メインナビゲーション",
+        "footer_navigation": "フッターナビゲーション",
+        "footer_preview": "",
+        "footer_indexing": "",
+        "mobile_fixed_navigation": "スマートフォン固定メニュー",
+        "line_unavailable": "LINE\n未接続",
+        "line_unavailable_aria": "LINEは未接続です",
+        "line_modal_title": "LINEでお問い合わせ",
+        "line_modal_lead": "スマートフォンでQRコードを読み取ってください。",
+        "line_modal_qr_alt": "公式LINEのQRコード",
+        "line_modal_close": "閉じる",
+        "access": "アクセス",
+        "contact": "お問い合わせ",
+        "language_navigation": "言語を選択",
+        "translation_unavailable": "対応翻訳なし",
+        "home": "ホーム",
+        "not_found": {
+            "title": "ページが見つかりません",
+            "description": "お探しのページは、移動または削除された可能性があります。URLをご確認いただくか、トップページから目的のページをお探しください。",
+            "home_action": "トップページへ戻る",
+            "links_label": "関連ページ"
+        },
+        "cta": {
+            "eyebrow": "Contact",
+            "title": "まずはお品物について\nお聞かせください。",
+            "lead": "ご来店方法とお取引の流れをご案内します。",
+            "contact": "お問い合わせへ",
+            "process": "お取引の流れ"
+        },
+        "mobile": {
+            "open": "メニューを開く",
+            "close": "メニューを閉じる",
+            "dialog": "メインメニュー",
+            "navigation": "スマートフォンメニュー"
+        },
+        "common": {
+            "important": "重要",
+            "back_to_news": "お知らせ一覧へ戻る",
+            "tax_included": "税込表記",
+            "change": "前日比"
+        },
+        "line_available": "LINE\n相談",
+        "mobile_fixed_line": "LINEで相談",
+        "mobile_fixed_prices": "相場情報"
+    },
+    "home": {
+        "utility": {
+            "text": "金・銀・プラチナ・パラジウムの買取"
+        },
+        "hero": {
+            "image": "images/brand/fv-background-global.png",
+            "alt": "",
+            "eyebrow": {
+                "text": "国内外の貴金属市場を見据え、透明性のある取引を",
+                "desktop_lines": []
+            },
+            "title": {
+                "text": "金・銀・プラチナ・パラジウムの貴金属取引を、確かな基準で",
+                "desktop_lines": [
+                    "金・銀・プラチナ・パラジウムの",
+                    "貴金属取引を、確かな基準で"
+                ]
+            },
+            "lead": {
+                "text": "公表相場を参考に、品位・重量・状態を丁寧に確認。",
+                "desktop_lines": []
+            },
+            "assurances": [
+                {
+                    "icon": "free-appraisal",
+                    "title": "査定料・キャンセル料",
+                    "description": "無料"
+                },
+                {
+                    "icon": "market-price",
+                    "title": "公表相場をもとに",
+                    "description": "価格を更新"
+                },
+                {
+                    "icon": "line",
+                    "title": "LINEで",
+                    "description": "事前相談"
+                },
+                {
+                    "icon": "individual-corporate",
+                    "title": "個人・法人の",
+                    "description": "お取引に対応"
+                }
+            ],
+            "actions": [
+                {
+                    "key": "contact",
+                    "label": "買取について相談する",
+                    "description": "店舗情報・アクセスをご案内"
+                },
+                {
+                    "key": "line",
+                    "label": "LINEで事前相談する",
+                    "description": "写真を送るだけ・価格相談"
+                }
+            ],
+            "brand": "Kuka Precious Metals Japan",
+            "note": {
+                "text": "個人のお客様から事業者様まで、幅広い貴金属の査定・買取に対応します。",
+                "desktop_lines": []
+            }
+        },
+        "prices": {
+            "eyebrow": "",
+            "title": {
+                "text": "本日の買取参考価格",
+                "desktop_lines": []
+            },
+            "lead": {
+                "text": "公表相場を参考に、品位・重量・状態を確認して査定いたします。",
+                "desktop_lines": [
+                    "公表相場を参考に、",
+                    "品位・重量・状態を確認して",
+                    "査定いたします。"
+                ]
+            },
+            "link": "相場情報を詳しく見る",
+            "card_link": "詳細を見る",
+            "note": {
+                "text": "※買取価格は相場・品位・重量・状態・お取引条件により変動します。最新の価格は相場情報ページをご確認ください。",
+                "desktop_lines": []
+            }
+        },
+        "reasons": {
+            "eyebrow": "",
+            "title": {
+                "text": "安心してご相談いただける理由",
+                "desktop_lines": []
+            },
+            "items": [
+                {
+                    "title": "買取参考価格をわかりやすく掲載",
+                    "description": {
+                        "text": "公表相場を参考に、買取参考価格をご確認いただけます。",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "title": "品位・重量・状態を丁寧に確認",
+                    "description": {
+                        "text": "お品物を一つひとつ確認し、丁寧に査定いたします。",
+                        "desktop_lines": [
+                            "お品物を一つひとつ確認し、",
+                            "丁寧に査定いたします。"
+                        ]
+                    }
+                },
+                {
+                    "title": "初めてでも相談しやすい店舗",
+                    "description": {
+                        "text": "落ち着いた環境で、査定についてご相談いただけます。",
+                        "desktop_lines": [
+                            "落ち着いた環境で、",
+                            "査定についてご相談いただけます。"
+                        ]
+                    }
+                },
+                {
+                    "title": "安心できるお支払い",
+                    "description": {
+                        "text": "ご成約内容をご確認いただいたうえで、お支払いまで丁寧にご案内いたします。",
+                        "desktop_lines": []
+                    }
+                }
+            ]
+        },
+        "process": {
+            "eyebrow": "",
+            "title": {
+                "text": "初めての方でも安心　買取の流れ",
+                "desktop_lines": []
+            },
+            "steps": [
+                {
+                    "number": "01",
+                    "title": "ご来店・ご相談",
+                    "description": {
+                        "text": "ご来店・お取引に関するご案内は、お問い合わせページをご確認ください。",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "number": "02",
+                    "title": "受付",
+                    "description": {
+                        "text": "お品物と必要書類を確認いたします。",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "number": "03",
+                    "title": "査定",
+                    "description": {
+                        "text": "品位・重量・状態などを専門の機器で確認します。",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "number": "04",
+                    "title": "金額のご提示",
+                    "description": {
+                        "text": "査定結果をご説明し、金額をご提示します。",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "number": "05",
+                    "title": "本人確認",
+                    "description": {
+                        "text": "法令に基づき、本人確認を行わせていただきます。",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "number": "06",
+                    "title": "お支払い",
+                    "description": {
+                        "text": "査定内容と本人確認後、所定の方法でお支払いします。",
+                        "desktop_lines": []
+                    }
+                }
+            ],
+            "link": "お取引の流れを詳しく見る"
+        },
+        "items": {
+            "eyebrow": "",
+            "title": {
+                "text": "買取できるもの",
+                "desktop_lines": []
+            },
+            "lead": {
+                "text": "貴金属・地金・コイン・スクラップなど幅広くお取り扱いしています。",
+                "desktop_lines": [
+                    "貴金属・地金・コイン・スクラップなど",
+                    "幅広くお取り扱いしています。"
+                ]
+            },
+            "link": "買取品目をすべて見る",
+            "cards": [
+                {
+                    "item_id": "ingot",
+                    "label": "地金・インゴット"
+                },
+                {
+                    "item_id": "coin-medal",
+                    "label": "コイン・メダル"
+                },
+                {
+                    "item_id": "jewelry",
+                    "label": "ジュエリー・アクセサリー"
+                },
+                {
+                    "item_id": "silver-precious-products",
+                    "label": "貴金属製品"
+                },
+                {
+                    "item_id": "broken-scrap",
+                    "label": "スクラップ・工業用素材"
+                }
+            ]
+        },
+        "store": {
+            "eyebrow": "",
+            "title": {
+                "text": "店舗のご案内",
+                "desktop_lines": []
+            },
+            "lead": {
+                "text": "明るく清潔な店内で、安心してご相談いただけます。",
+                "desktop_lines": [
+                    "明るく清潔な店内で、",
+                    "安心してご相談いただけます。"
+                ]
+            },
+            "link": "アクセス・地図を見る"
+        },
+        "news": {
+            "eyebrow": "",
+            "title": {
+                "text": "お知らせ",
+                "desktop_lines": []
+            },
+            "link": "一覧を見る"
+        },
+        "final_cta": {
+            "eyebrow": "",
+            "title": {
+                "text": "まずはお気軽にご相談ください。",
+                "desktop_lines": []
+            },
+            "lead": {
+                "text": "ご来店方法とお取引の流れをご案内します。",
+                "desktop_lines": []
+            },
+            "actions": [
+                {
+                    "key": "line",
+                    "label": "LINEで事前相談する",
+                    "description": "写真を送るだけ・価格相談"
+                },
+                {
+                    "key": "contact",
+                    "label": "買取について相談する",
+                    "description": "店舗情報・アクセスをご案内"
+                }
+            ]
+        },
+        "footer": {
+            "description": {
+                "text": "金・銀・プラチナ・パラジウムの買取専門店。公表相場を参考に、適正な価格で買取いたします。",
+                "desktop_lines": []
+            },
+            "groups": [
+                {
+                    "page_key": "prices",
+                    "label": "相場情報",
+                    "links": [
+                        {
+                            "label": "本日の買取参考価格",
+                            "enabled": true
+                        },
+                        {
+                            "label": "相場の詳細",
+                            "enabled": true
+                        },
+                        {
+                            "label": "価格表PDF",
+                            "enabled": false
+                        }
+                    ]
+                },
+                {
+                    "page_key": "items",
+                    "label": "買取品目",
+                    "links": [
+                        {
+                            "label": "インゴット・地金",
+                            "enabled": true
+                        },
+                        {
+                            "label": "コイン・メダル",
+                            "enabled": true
+                        },
+                        {
+                            "label": "アクセサリー",
+                            "enabled": true
+                        },
+                        {
+                            "label": "スクラップ・素材",
+                            "enabled": true
+                        },
+                        {
+                            "label": "買取品目一覧",
+                            "enabled": true
+                        }
+                    ]
+                },
+                {
+                    "page_key": "process",
+                    "label": "お取引の流れ",
+                    "links": [
+                        {
+                            "label": "はじめての方へ",
+                            "enabled": true
+                        },
+                        {
+                            "label": "査定・買取の流れ",
+                            "enabled": true
+                        },
+                        {
+                            "label": "必要書類",
+                            "enabled": true
+                        },
+                        {
+                            "label": "よくあるご質問",
+                            "enabled": true
+                        }
+                    ]
+                },
+                {
+                    "page_key": "company",
+                    "label": "会社情報",
+                    "links": [
+                        {
+                            "label": "会社概要",
+                            "enabled": true
+                        },
+                        {
+                            "label": "アクセス・地図",
+                            "enabled": true
+                        },
+                        {
+                            "label": "営業時間",
+                            "enabled": true
+                        },
+                        {
+                            "label": "古物商許可",
+                            "enabled": false
+                        }
+                    ]
+                },
+                {
+                    "page_key": "news",
+                    "label": "お知らせ",
+                    "links": [
+                        {
+                            "label": "お知らせ一覧",
+                            "enabled": true
+                        },
+                        {
+                            "label": "営業カレンダー",
+                            "enabled": true
+                        }
+                    ]
+                },
+                {
+                    "page_key": "contact",
+                    "label": "お問い合わせ",
+                    "links": [
+                        {
+                            "label": "お問い合わせ一覧",
+                            "enabled": true
+                        },
+                        {
+                            "label": "お問い合わせフォーム",
+                            "enabled": true
+                        }
+                    ]
+                }
+            ],
+            "legal_links": [
+                "各種書類・規約",
+                "プライバシーポリシー",
+                "取引規約",
+                "サイトマップ"
+            ],
+            "contact_label": "お問い合わせ",
+            "preview_note": ""
+        }
+    }
+}

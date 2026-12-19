@@ -1,0 +1,138 @@
+{
+    "copy": {
+        "hero": {
+            "image": "images/pages/hero-process-001.webp",
+            "alt": "査定トレーに並べた指輪とネックレス、宝石箱とペンを配した写真",
+            "eyebrow": "How it works",
+            "title": "お取引の流れ",
+            "lead": "初めての方にも安心してご利用いただけるよう、ご相談からお支払いまでの流れをご案内します。",
+            "width": 3840,
+            "height": 2160
+        },
+        "breadcrumb": "お取引の流れ",
+        "assurance_label": "お取引の安心情報",
+        "steps_eyebrow": "Six steps",
+        "steps_title": "ご相談からお支払いまでの6ステップ",
+        "documents_eyebrow": "Documents",
+        "documents_title": "ご用意いただくもの",
+        "documents_lead": "お取引の際は本人確認が必要です。",
+        "notes_eyebrow": "Before visiting",
+        "notes_title": "ご利用にあたってのお願い",
+        "unavailable_title": "買取できないもの",
+        "unavailable_note": "該当する場合は、買取をお断りすることがあります。",
+        "point": "POINT"
+    },
+    "assurances": [
+        {
+            "mark": "ID",
+            "title": "本人確認",
+            "description": "お取引時に実施"
+        },
+        {
+            "mark": "DAY",
+            "title": "お支払い方法",
+            "description": "当社では、買取成立額が200万円以上の場合、現金によるお支払いは行っておりません。"
+        },
+        {
+            "mark": "ID",
+            "title": "本人確認",
+            "description": "お取引時に必要"
+        },
+        {
+            "mark": "LOCK",
+            "title": "プライバシー",
+            "description": "適切に管理"
+        },
+        {
+            "mark": "PRO",
+            "title": "専門スタッフ",
+            "description": "丁寧に対応"
+        }
+    ],
+    "steps": [
+        {
+            "number": "01",
+            "mark": "SHOP",
+            "title": "ご来店・ご相談",
+            "description": "ご来店・お取引に関するご案内は、お問い合わせページをご確認ください。",
+            "point": "ご相談内容を確認し、丁寧にご案内します。",
+            "image": "images/pages/process/kuka-consultation.webp",
+            "alt": "窓辺の相談テーブル",
+            "width": 960,
+            "height": 720
+        },
+        {
+            "number": "02",
+            "mark": "FORM",
+            "title": "受付・お預かり",
+            "description": "お品物をお預かりし、取引に必要な事項を確認します。",
+            "point": "お品物を一点ずつ丁寧に確認します。",
+            "image": "images/pages/process/flow_02_reception.webp",
+            "alt": "品物をお預かりする受付の様子",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "number": "03",
+            "mark": "LENS",
+            "title": "査定",
+            "description": "重量・品位・状態などを確認し、査定内容を整理します。",
+            "point": "一点ずつ丁寧に査定します。",
+            "image": "images/pages/process/flow_03_appraisal.webp",
+            "alt": "貴金属を査定している様子",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "number": "04",
+            "mark": "CALC",
+            "title": "査定額のご提示",
+            "description": "査定内容と査定額、計算の考え方をご説明します。",
+            "point": "ご不明な点にも丁寧にお答えします。",
+            "image": "images/pages/process/flow_04_result.webp",
+            "alt": "査定結果をご説明している様子",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "number": "05",
+            "mark": "ID",
+            "title": "本人確認",
+            "description": "法令および当社基準に基づき、本人確認を行います。",
+            "point": "当社では、すべてのお取引で本人確認をお願いしています。",
+            "image": "images/pages/process/flow_05_identity.webp",
+            "alt": "本人確認書類を受け取り確認している様子",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "number": "06",
+            "mark": "PAY",
+            "title": "お支払い",
+            "description": "査定内容にご同意いただき、必要な確認が完了した後、お支払い手続きを進めます。",
+            "point": "お支払い前に内容を最終確認します。",
+            "image": "images/pages/process/flow_06_payment.webp",
+            "alt": "お支払い手続きをご案内している様子",
+            "width": 1448,
+            "height": 1086
+        }
+    ],
+    "documents": [
+        {
+            "title": "本人確認",
+            "description": "すべてのお取引で本人確認を行います。"
+        }
+    ],
+    "notes": [
+        "査定内容にご納得いただけない場合は取引を見送れます。",
+        "当社では、買取成立額が200万円以上の場合、現金によるお支払いは行っておりません。お支払いは所定の方法で行います。",
+        "安全確認や材質確認のため、お時間をいただく場合があります。",
+        "品物の種類や状態により、お預かり確認となる場合があります。"
+    ],
+    "unavailable": [
+        "所有関係を確認できない品",
+        "法令で取引が制限される品",
+        "安全に取り扱えない品",
+        "真贋・材質を確認できない一部の品"
+    ]
+}

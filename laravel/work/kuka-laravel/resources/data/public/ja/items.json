@@ -1,0 +1,169 @@
+{
+    "copy": {
+        "hero": {
+            "image": "images/pages/hero-items-001.webp",
+            "alt": "指輪・ネックレス・ピアス・ブレスレットなどのジュエリーを並べた写真",
+            "eyebrow": "Purchase categories",
+            "title": "買取品目",
+            "lead": "さまざまな貴金属を丁寧に確認し、品位・重量・状態に応じて査定いたします。",
+            "width": 3840,
+            "height": 2160
+        },
+        "breadcrumb": "買取品目",
+        "assurance_label": "買取サービスのご案内",
+        "categories_eyebrow": "Categories",
+        "categories_title": "買取対象の貴金属",
+        "categories_lead": "地金・コイン・ジュエリー・貴金属製品・スクラップ・工業用素材など、素材・状態・刻印を確認し、一点ずつ査定いたします。",
+        "unavailable_eyebrow": "Unavailable",
+        "unavailable_title": "買取できないもの",
+        "review_eyebrow": "Needs review",
+        "review_title": "事前確認が必要な品",
+        "faq_eyebrow": "FAQ",
+        "faq_title": "買取品目についてよくあるご質問",
+        "bottom_title": "安心してご利用いただけます"
+    },
+    "assurances": [
+        {
+            "mark": "INFO",
+            "title": "本人確認",
+            "description": "お取引時に実施"
+        },
+        {
+            "mark": "UP",
+            "title": "価格情報を更新",
+            "description": "相場に応じて更新"
+        },
+        {
+            "mark": "DAY",
+            "title": "お支払い方法",
+            "description": "当社では、買取成立額が200万円以上の場合、現金によるお支払いは行っておりません。"
+        },
+        {
+            "mark": "MIX",
+            "title": "細かい品も",
+            "description": "まとめて確認"
+        }
+    ],
+    "categories": [
+        {
+            "id": "ingot",
+            "name": "地金・インゴット",
+            "mark": "01",
+            "description": "金・銀・プラチナ・パラジウムなどの地金・インゴットを確認します。",
+            "note": "ブランド・刻印を確認",
+            "image": "images/pages/items/01_ingot.png",
+            "alt": "地金・インゴット",
+            "icon": "ingot",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "id": "coin-medal",
+            "name": "コイン・メダル",
+            "mark": "02",
+            "description": "金貨・銀貨・記念コイン・海外コイン・メダルなどを一点ずつ確認します。",
+            "note": "1点からご相談可能",
+            "image": "images/pages/items/02_coin_medal.png",
+            "alt": "コイン・メダル",
+            "icon": "coin",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "id": "jewelry",
+            "name": "ジュエリー・アクセサリー",
+            "mark": "03",
+            "description": "指輪・ネックレス・ピアス・ブレスレットなどのジュエリーを一点ずつ確認します。",
+            "note": "素材・品位を確認",
+            "image": "images/pages/items/kuka-necklace-macro.webp",
+            "alt": "ネックレスに一列に並ぶ石のカットと留め具の接写",
+            "icon": "jewelry",
+            "width": 1280,
+            "height": 960
+        },
+        {
+            "id": "silver-precious-products",
+            "name": "銀製品・貴金属製品",
+            "mark": "04",
+            "description": "銀器・カトラリー・置物など、さまざまな貴金属製品を確認します。",
+            "note": "素材・品位を確認",
+            "image": "images/pages/items/04_silver_precious_products.png",
+            "alt": "銀製品・貴金属製品",
+            "icon": "tableware",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "id": "broken-scrap",
+            "name": "壊れた貴金属・スクラップ",
+            "mark": "05",
+            "description": "切れたチェーン・変形したリング・片方だけのピアス・部品・端材なども確認します。",
+            "note": "壊れたものもご相談ください",
+            "image": "images/pages/items/05_broken_scrap.png",
+            "alt": "壊れた貴金属・スクラップ",
+            "icon": "scrap",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "id": "industrial-materials",
+            "name": "工業用素材",
+            "mark": "06",
+            "description": "板材・線材・部品・加工残材など、貴金属を含む工業用素材をご相談いただけます。",
+            "note": "法人・大量は事前相談",
+            "image": "images/pages/items/06_industrial_materials.png",
+            "alt": "工業用素材",
+            "icon": "scrap",
+            "width": 1448,
+            "height": 1086
+        }
+    ],
+    "unavailable": [
+        "所有関係を確認できない品",
+        "法令で取引が制限される品",
+        "安全に確認・保管できない品",
+        "真贋・材質を確認できない一部の品"
+    ],
+    "needsReview": [
+        "刻印のないお品物",
+        "付属品や異素材を含むお品物",
+        "大型または特殊形状のお品物",
+        "法人・大量のお持ち込み"
+    ],
+    "faq": [
+        {
+            "question": "刻印がない商品は買取できますか？",
+            "answer": "刻印がない場合も材質を確認できることがあります。状態によりお預かり確認となる場合があります。"
+        },
+        {
+            "question": "壊れていたり、切れているアクセサリーでも大丈夫ですか？",
+            "answer": "切れたチェーンや片方だけのピアスなども、素材を確認できる場合があります。"
+        },
+        {
+            "question": "どのような状態でも見てもらえますか？",
+            "answer": "安全に確認できる品は一点から相談できます。法令や保管上の理由で受付できない場合があります。"
+        }
+    ],
+    "bottomAssurances": [
+        {
+            "mark": "INFO",
+            "title": "本人確認",
+            "description": "お取引時に本人確認を行います"
+        },
+        {
+            "mark": "DAY",
+            "title": "お支払い条件",
+            "description": "当社では、買取成立額が200万円以上の場合、現金によるお支払いは行っておりません。"
+        },
+        {
+            "mark": "INFO",
+            "title": "わかりやすい説明",
+            "description": "確認内容を丁寧にご案内します"
+        },
+        {
+            "mark": "LOCK",
+            "title": "プライバシーに配慮",
+            "description": "個人情報を適切に管理します"
+        }
+    ]
+}

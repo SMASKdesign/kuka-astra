@@ -1,0 +1,172 @@
+{
+    "disabled_label": "Available after official details or links are supplied",
+    "brand": {
+        "description": "We appraise your valued items clearly and carefully.",
+        "specialty": "Specialists in purchasing gold, silver, platinum and palladium."
+    },
+    "groups": [
+        {
+            "key": "prices",
+            "title": "Market Prices",
+            "page_key": "prices",
+            "links": [
+                {
+                    "label": "Today's indicative purchase prices",
+                    "page_key": "prices",
+                    "enabled": true
+                }
+            ]
+        },
+        {
+            "key": "items",
+            "title": "Items",
+            "page_key": "items",
+            "links": [
+                {
+                    "label": "Bullion and ingots",
+                    "page_key": "items",
+                    "enabled": true
+                },
+                {
+                    "label": "Coins and medals",
+                    "page_key": "items",
+                    "enabled": true
+                },
+                {
+                    "label": "Jewellery and accessories",
+                    "page_key": "items",
+                    "enabled": true
+                },
+                {
+                    "label": "Silver and precious-metal products",
+                    "page_key": "items",
+                    "enabled": true
+                },
+                {
+                    "label": "Damaged precious metals and scrap",
+                    "page_key": "items",
+                    "enabled": true
+                },
+                {
+                    "label": "Industrial materials",
+                    "page_key": "items",
+                    "enabled": true
+                }
+            ]
+        },
+        {
+            "key": "process",
+            "title": "Purchase Process",
+            "page_key": "process",
+            "links": [
+                {
+                    "label": "For first-time customers",
+                    "page_key": "process",
+                    "enabled": true
+                },
+                {
+                    "label": "Purchase process",
+                    "page_key": "process",
+                    "enabled": true
+                }
+            ]
+        },
+        {
+            "key": "company",
+            "title": "Company",
+            "page_key": "company",
+            "links": [
+                {
+                    "label": "Company Overview",
+                    "page_key": "company",
+                    "enabled": true
+                },
+                {
+                    "label": "Access and map",
+                    "page_key": "company",
+                    "enabled": true
+                },
+                {
+                    "label": "Business hours",
+                    "page_key": "company",
+                    "enabled": false
+                }
+            ]
+        },
+        {
+            "key": "news",
+            "title": "News",
+            "page_key": "news",
+            "links": [
+                {
+                    "label": "News list",
+                    "page_key": "news",
+                    "enabled": true
+                },
+                {
+                    "label": "Business calendar",
+                    "page_key": "news",
+                    "enabled": true
+                }
+            ]
+        },
+        {
+            "key": "documents",
+            "title": "Documents & Terms",
+            "page_key": "documents",
+            "links": [
+                {
+                    "label": "Documents (Japanese)",
+                    "page_key": "documents",
+                    "enabled": true
+                },
+                {
+                    "label": "Privacy Policy (Japanese)",
+                    "page_key": "privacy",
+                    "enabled": true
+                },
+                {
+                    "label": "Terms of Use (Japanese)",
+                    "page_key": "terms",
+                    "enabled": true
+                }
+            ]
+        }
+    ],
+    "contact": {
+        "title": "Contact",
+        "lead": "Information about consultation and contact options.",
+        "links": [
+            {
+                "label": "Consult via LINE",
+                "page_key": null,
+                "enabled": false,
+                "contact_key": "line"
+            },
+            {
+                "label": "Location & access",
+                "page_key": "company",
+                "enabled": false,
+                "contact_key": "store"
+            },
+            {
+                "label": "Consult by telephone",
+                "page_key": null,
+                "enabled": false,
+                "contact_key": "phone"
+            },
+            {
+                "label": "Contact form",
+                "page_key": "contact",
+                "enabled": false,
+                "contact_key": "contact"
+            }
+        ],
+        "confirmed_address": "〒101-0054 東京都千代田区神田錦町1丁目14-13",
+        "hide_phone": true
+    },
+    "legal": {
+        "copyright": "© 2026 Kuka Precious Metals Japan. All rights reserved.",
+        "release_note": ""
+    }
+}

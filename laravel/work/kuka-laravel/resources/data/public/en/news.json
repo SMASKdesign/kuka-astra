@@ -1,0 +1,101 @@
+{
+    "copy": {
+        "hero": {
+            "image": "images/pages/hero-news-001.webp",
+            "alt": "A navy leather folder with a pen and a sprig of foliage in a glass",
+            "eyebrow": "News & updates",
+            "title": "News",
+            "lead": "Read our latest updates, business-day notices and other information.",
+            "width": 3840,
+            "height": 2160
+        },
+        "breadcrumb": "News",
+        "notice_title": "Business day information",
+        "notice_suffix": "Please check the calendar below for closing days.",
+        "list_title": "News list",
+        "filters_label": "News categories",
+        "result_empty": "No announcements match this filter.",
+        "ja_only_notice": "Latest news is currently available in Japanese.",
+        "ja_news_link": "View Japanese news",
+        "pagination": "Pagination",
+        "page_label": "Page {page}",
+        "important": "Important",
+        "calendar_title": "Business calendar",
+        "calendar_aria": "Business calendar for {month}",
+        "market_title": "Market-price notices",
+        "market_text": "Reference purchase prices are updated on business days. See the market page for the latest figures.",
+        "market_link": "View market prices",
+        "related_title": "Related pages",
+        "detail_eyebrow": "News detail",
+        "back": "Back to news",
+        "all_category": "All",
+        "calendar_unconfigured": "No business calendar information is currently published.",
+        "calendar_empty": "No closing days are registered for this month.",
+        "calendar_month_format": "{month}/{year}",
+        "calendar_closed": "Closed"
+    },
+    "meta": {},
+    "categories": [
+        {
+            "code": "important",
+            "label": "Important",
+            "mark": "INFO"
+        },
+        {
+            "code": "business",
+            "label": "Business days",
+            "mark": "CAL"
+        },
+        {
+            "code": "market",
+            "label": "Market prices",
+            "mark": "CHART"
+        },
+        {
+            "code": "documents",
+            "label": "Documents",
+            "mark": "DOC"
+        },
+        {
+            "code": "service",
+            "label": "Systems & services",
+            "mark": "TOOL"
+        },
+        {
+            "code": "other",
+            "label": "Other notices",
+            "mark": "ETC"
+        }
+    ],
+    "related": [
+        {
+            "key": "prices",
+            "label": "Market prices"
+        },
+        {
+            "key": "items",
+            "label": "Items"
+        },
+        {
+            "key": "process",
+            "label": "Process"
+        },
+        {
+            "key": "company",
+            "label": "Company"
+        },
+        {
+            "key": "contact",
+            "label": "Contact"
+        }
+    ],
+    "calendar_weekdays": [
+        "Sun",
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+    ]
+}

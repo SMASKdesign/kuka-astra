@@ -1,0 +1,172 @@
+{
+    "disabled_label": "正式信息或链接提供后启用",
+    "brand": {
+        "description": "以清晰、细致的方式评估您的珍贵物品。",
+        "specialty": "专业收购金、银、铂金及钯金。"
+    },
+    "groups": [
+        {
+            "key": "prices",
+            "title": "行情信息",
+            "page_key": "prices",
+            "links": [
+                {
+                    "label": "今日收购参考价格",
+                    "page_key": "prices",
+                    "enabled": true
+                }
+            ]
+        },
+        {
+            "key": "items",
+            "title": "收购品类",
+            "page_key": "items",
+            "links": [
+                {
+                    "label": "贵金属条块与金属锭",
+                    "page_key": "items",
+                    "enabled": true
+                },
+                {
+                    "label": "硬币与纪念章",
+                    "page_key": "items",
+                    "enabled": true
+                },
+                {
+                    "label": "珠宝与饰品",
+                    "page_key": "items",
+                    "enabled": true
+                },
+                {
+                    "label": "银制品与贵金属制品",
+                    "page_key": "items",
+                    "enabled": true
+                },
+                {
+                    "label": "破损贵金属与废料",
+                    "page_key": "items",
+                    "enabled": true
+                },
+                {
+                    "label": "工业用材料",
+                    "page_key": "items",
+                    "enabled": true
+                }
+            ]
+        },
+        {
+            "key": "process",
+            "title": "交易流程",
+            "page_key": "process",
+            "links": [
+                {
+                    "label": "初次使用指南",
+                    "page_key": "process",
+                    "enabled": true
+                },
+                {
+                    "label": "交易流程",
+                    "page_key": "process",
+                    "enabled": true
+                }
+            ]
+        },
+        {
+            "key": "company",
+            "title": "公司信息",
+            "page_key": "company",
+            "links": [
+                {
+                    "label": "公司概况",
+                    "page_key": "company",
+                    "enabled": true
+                },
+                {
+                    "label": "交通与地图",
+                    "page_key": "company",
+                    "enabled": true
+                },
+                {
+                    "label": "营业时间",
+                    "page_key": "company",
+                    "enabled": false
+                }
+            ]
+        },
+        {
+            "key": "news",
+            "title": "通知",
+            "page_key": "news",
+            "links": [
+                {
+                    "label": "通知一览",
+                    "page_key": "news",
+                    "enabled": true
+                },
+                {
+                    "label": "营业日历",
+                    "page_key": "news",
+                    "enabled": true
+                }
+            ]
+        },
+        {
+            "key": "documents",
+            "title": "各类文件与条款",
+            "page_key": "documents",
+            "links": [
+                {
+                    "label": "相关文件（日文）",
+                    "page_key": "documents",
+                    "enabled": true
+                },
+                {
+                    "label": "隐私政策（日文）",
+                    "page_key": "privacy",
+                    "enabled": true
+                },
+                {
+                    "label": "使用条款（日文）",
+                    "page_key": "terms",
+                    "enabled": true
+                }
+            ]
+        }
+    ],
+    "contact": {
+        "title": "联系我们",
+        "lead": "介绍咨询与联系方法。",
+        "links": [
+            {
+                "label": "通过LINE咨询",
+                "page_key": null,
+                "enabled": false,
+                "contact_key": "line"
+            },
+            {
+                "label": "地址与交通",
+                "page_key": "company",
+                "enabled": false,
+                "contact_key": "store"
+            },
+            {
+                "label": "电话咨询",
+                "page_key": null,
+                "enabled": false,
+                "contact_key": "phone"
+            },
+            {
+                "label": "联系表单",
+                "page_key": "contact",
+                "enabled": false,
+                "contact_key": "contact"
+            }
+        ],
+        "confirmed_address": "〒101-0054 東京都千代田区神田錦町1丁目14-13",
+        "hide_phone": true
+    },
+    "legal": {
+        "copyright": "© 2026 Kuka Precious Metals Japan. All rights reserved.",
+        "release_note": ""
+    }
+}

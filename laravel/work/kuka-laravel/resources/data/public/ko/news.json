@@ -1,0 +1,101 @@
+{
+    "copy": {
+        "hero": {
+            "image": "images/pages/hero-news-001.webp",
+            "alt": "남색 가죽 폴더와 펜, 유리잔에 꽂은 잎사귀",
+            "eyebrow": "News & updates",
+            "title": "공지사항",
+            "lead": "매장의 최신 소식과 영업일 안내 및 각종 공지사항을 게시합니다.",
+            "width": 3840,
+            "height": 2160
+        },
+        "breadcrumb": "공지사항",
+        "notice_title": "영업일 안내",
+        "notice_suffix": "휴무일은 아래 캘린더를 확인해 주세요.",
+        "list_title": "공지 목록",
+        "filters_label": "공지 카테고리",
+        "result_empty": "해당하는 공지사항이 없습니다.",
+        "ja_only_notice": "최신 공지는 현재 일본어로만 제공됩니다.",
+        "ja_news_link": "일본어 공지 보기",
+        "pagination": "페이지",
+        "page_label": "{page}페이지",
+        "important": "중요",
+        "calendar_title": "영업 캘린더",
+        "calendar_aria": "{month} 영업 캘린더",
+        "market_title": "시세 변동 안내",
+        "market_text": "매입 참고 가격은 영업일마다 갱신됩니다. 최신 가격은 시세 정보 페이지에서 확인해 주세요.",
+        "market_link": "시세 정보 보기",
+        "related_title": "관련 페이지",
+        "detail_eyebrow": "News detail",
+        "back": "공지 목록으로",
+        "all_category": "전체",
+        "calendar_unconfigured": "현재 공개 중인 영업 캘린더 정보가 없습니다.",
+        "calendar_empty": "이번 달 휴무일은 등록되어 있지 않습니다.",
+        "calendar_month_format": "{year}년 {month}월",
+        "calendar_closed": "휴무일"
+    },
+    "meta": {},
+    "categories": [
+        {
+            "code": "important",
+            "label": "중요 공지",
+            "mark": "INFO"
+        },
+        {
+            "code": "business",
+            "label": "영업일・휴무일",
+            "mark": "CAL"
+        },
+        {
+            "code": "market",
+            "label": "시세 관련",
+            "mark": "CHART"
+        },
+        {
+            "code": "documents",
+            "label": "서류・절차",
+            "mark": "DOC"
+        },
+        {
+            "code": "service",
+            "label": "시스템・서비스",
+            "mark": "TOOL"
+        },
+        {
+            "code": "other",
+            "label": "기타 공지",
+            "mark": "ETC"
+        }
+    ],
+    "related": [
+        {
+            "key": "prices",
+            "label": "시세 정보"
+        },
+        {
+            "key": "items",
+            "label": "매입 품목"
+        },
+        {
+            "key": "process",
+            "label": "거래 절차"
+        },
+        {
+            "key": "company",
+            "label": "회사 정보"
+        },
+        {
+            "key": "contact",
+            "label": "문의"
+        }
+    ],
+    "calendar_weekdays": [
+        "일",
+        "월",
+        "화",
+        "수",
+        "목",
+        "금",
+        "토"
+    ]
+}

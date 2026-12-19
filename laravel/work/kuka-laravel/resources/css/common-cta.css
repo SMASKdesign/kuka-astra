@@ -1,0 +1,190 @@
+/* Shared consultation CTA geometry and visual hierarchy. */
+:root {
+    --kuka-cta-gold-base: #b97828;
+    --kuka-cta-gold-dark: #9f661f;
+    --kuka-cta-gold-light: #d69a47;
+    --kuka-cta-gold-border: #c58a3c;
+    --kuka-line-green: #06c755;
+    --kuka-line-green-deep: #0a9f48;
+    --kuka-line-green-light: #33d16f;
+}
+
+.consultation-cta {
+    min-width: 0;
+    min-height: clamp(54px, 6.49vw, 94px);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-content: stretch;
+    align-items: center;
+    gap: clamp(9px, 1.04vw, 15px);
+    padding: clamp(6px, 1.04vw, 15px) clamp(12px, 1.39vw, 20px);
+    overflow: hidden;
+    border-radius: 14px;
+    font-size: clamp(13px, 1.16vw, 17px);
+    line-height: 1.35;
+    white-space: normal;
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 30%),
+        0 6px 16px rgb(20 32 45 / 14%);
+    transition: background .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+
+.consultation-cta:not(:disabled):not(.is-disabled):hover {
+    transform: none;
+}
+
+.consultation-cta:disabled {
+    opacity: 1;
+}
+
+.consultation-cta:focus-visible {
+    outline: 2px solid #082b55;
+    outline-offset: 3px;
+}
+
+.consultation-cta__icon {
+    width: clamp(28px, 3.25vw, 47px);
+    height: clamp(34px, 3.94vw, 57px);
+    display: grid;
+    place-items: center;
+    padding-right: clamp(8px, .92vw, 13px);
+    border-right: 1px solid rgb(255 255 255 / 42%);
+}
+
+.consultation-cta__icon .home-dev-icon {
+    width: 100%;
+    height: auto;
+    max-width: none;
+}
+
+.consultation-cta .home-visual-action__copy {
+    min-width: 0;
+    text-align: left;
+}
+
+.consultation-cta .home-visual-action__copy strong,
+.consultation-cta .home-visual-action__copy small {
+    display: block;
+}
+
+.consultation-cta .home-visual-action__copy strong {
+    font-size: 1em;
+    line-height: 1.35;
+}
+
+.consultation-cta .home-visual-action__copy small {
+    margin-top: .22em;
+    font-size: .72em;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.consultation-cta--primary {
+    color: #fff;
+    background: linear-gradient(
+        180deg,
+        var(--kuka-cta-gold-light) 0%,
+        var(--kuka-cta-gold-base) 48%,
+        var(--kuka-cta-gold-dark) 100%
+    );
+    border: 1px solid var(--kuka-cta-gold-border);
+}
+
+.consultation-cta--primary .home-visual-action__copy small {
+    color: rgb(255 255 255 / 84%);
+}
+
+.consultation-cta--primary:not(:disabled):not(.is-disabled):hover {
+    color: #fff;
+    background: linear-gradient(180deg, #cb8e3f 0%, #ae7025 48%, #955f1d 100%);
+    border-color: #b77c32;
+}
+
+.consultation-cta--line {
+    color: #fff;
+    background: linear-gradient(
+        180deg,
+        var(--kuka-line-green-light) 0%,
+        var(--kuka-line-green) 48%,
+        var(--kuka-line-green-deep) 100%
+    );
+    border: 1px solid var(--kuka-line-green-deep);
+}
+
+.consultation-cta--line .consultation-cta__icon {
+    background: transparent;
+    border-right-color: rgb(255 255 255 / 42%);
+}
+
+.consultation-cta--line .home-visual-action__copy small {
+    color: rgb(255 255 255 / 84%);
+}
+
+body .button.consultation-cta--line:disabled,
+body .button.consultation-cta--line.is-disabled {
+    color: #fff;
+    background: linear-gradient(
+        180deg,
+        var(--kuka-line-green-light) 0%,
+        var(--kuka-line-green) 48%,
+        var(--kuka-line-green-deep) 100%
+    );
+    border-color: var(--kuka-line-green-deep);
+    transform: none;
+}
+
+.consultation-cta--line:not(:disabled):not(.is-disabled):hover {
+    color: #fff;
+    background: linear-gradient(180deg, #27c965 0%, #05b74d 48%, #088f41 100%);
+    border-color: #088f41;
+}
+
+body .cta-footer-scene .common-consultation .cta-band__actions,
+body .reference-consultation .common-consultation .cta-band__actions {
+    width: 660px;
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 2.08vw, 30px);
+    justify-self: end;
+}
+
+body .home-visual-hero__actions .button.consultation-cta,
+body .cta-footer-scene .common-consultation .button.consultation-cta,
+body .reference-consultation .common-consultation .button.consultation-cta {
+    min-height: clamp(54px, 6.49vw, 94px);
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(9px, 1.04vw, 15px);
+    padding: clamp(6px, 1.04vw, 15px) clamp(12px, 1.39vw, 20px);
+    border-radius: 14px;
+    font-size: clamp(13px, 1.16vw, 17px);
+}
+
+body .reference-consultation .common-consultation .consultation-cta strong {
+    font-size: 1em;
+}
+
+body .reference-consultation .common-consultation .consultation-cta small {
+    font-size: .72em;
+}
+
+@media (max-width: 600px) {
+    .consultation-cta {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+
+    body .cta-footer-scene .common-consultation .cta-band__actions,
+    body .reference-consultation .common-consultation .cta-band__actions {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    body .home-visual-hero__actions .button.consultation-cta,
+    body .cta-footer-scene .common-consultation .button.consultation-cta,
+    body .reference-consultation .common-consultation .button.consultation-cta {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+}

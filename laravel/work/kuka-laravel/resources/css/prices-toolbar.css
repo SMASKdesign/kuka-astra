@@ -1,0 +1,50 @@
+/* Price selection and document actions share a header outside the FV. */
+@media screen {
+    body[data-page=prices] .prices-market-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 16px 24px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--public-stone-300);
+    }
+
+    body[data-page=prices] .prices-market-header .prices-typeTabs {
+        min-width: 0;
+        margin: 0;
+        border: 0;
+    }
+
+    body[data-page=prices] .prices-market-actions {
+        min-width: 0;
+        grid-column: 2;
+        justify-self: end;
+    }
+
+    body[data-page=prices] .prices-market-actions .prices-document-actions {
+        display: flex;
+        gap: 12px;
+    }
+
+    body[data-page=prices] .prices-action-status:empty { display: none; }
+}
+
+@media screen and (max-width: 1100px) {
+    body[data-page=prices] .prices-market-header { grid-template-columns: minmax(0, 1fr); }
+    body[data-page=prices] .prices-market-actions { grid-column: 1; }
+}
+
+@media screen and (max-width: 600px) {
+    body[data-page=prices] .prices-market-actions { width: 100%; }
+    body[data-page=prices] .prices-market-actions .prices-document-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    body[data-page=prices] .prices-market-actions .prices-print-orientation { grid-column: 1 / -1; }
+    body[data-page=prices] .prices-market-actions .prices-document-button { min-width: 0; }
+}
+
+@media print {
+    body[data-page=prices] .prices-market-actions { display: none !important; }
+}

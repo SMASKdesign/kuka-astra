@@ -1,0 +1,3 @@
+item_ingot	item_ingot.png	1536x1024
+item_coin	item_coin.png	1536x1024
+item_silver	item_silver.png	1536x1024

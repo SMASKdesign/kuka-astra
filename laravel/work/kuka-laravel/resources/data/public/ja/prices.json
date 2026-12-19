@@ -1,0 +1,182 @@
+{
+    "copy": {
+        "updated": "更新日時",
+        "hero": {
+            "image": "images/pages/hero-prices-001.webp",
+            "alt": "金・銀のインゴットと精密天秤・ルーペのイメージ",
+            "title": "相場情報",
+            "lead": "金・銀・プラチナ・パラジウムの参考価格を、品位別にご確認いただけます。",
+            "width": 3840,
+            "height": 2160
+        },
+        "breadcrumb": "相場情報",
+        "actions": {
+            "updated": "更新日時",
+            "print": "印刷する",
+            "pdf": "PDF保存",
+            "pdf_title": "印刷ダイアログからPDFとして保存できます",
+            "pdf_notice": "印刷ダイアログの保存先で「PDFに保存」を選択してください。",
+            "orientation_label": "用紙方向",
+            "portrait": "A4縦",
+            "landscape": "A4横",
+            "print_date": "印刷日",
+            "line": "LINEで事前相談する",
+            "line_description": "写真を送るだけ・価格相談",
+            "contact": "買取について相談する",
+            "contact_description": "店舗情報・アクセスをご案内"
+        },
+        "cards": {
+      "baseline_label": "KUKA基準価格",
+      "detail_link": "{metal}の詳細価格表を見る",
+            "group_label": "金属別の代表価格",
+            "reference_suffix": "の参考価格",
+            "change": "前日比",
+            "chart_title": "{metal}の価格推移",
+            "chart_description": "公開した買取参考価格の推移です。",
+            "trend_table": "{metal}の推移データ",
+            "point": "時点",
+            "value": "参考価格",
+            "today": "当日",
+            "days_ago": "{count}日前",
+            "empty": "現在表示できる価格はありません"
+        },
+        "table": {
+            "caption": "{metal}の品位別買取参考価格",
+            "heading": "{metal}の参考価格",
+            "grade": "品位",
+            "reference_price": "参考価格",
+            "change": "前日比",
+            "note": "備考",
+            "unavailable": "—",
+            "currency": "円",
+            "section_title": "品位別の参考価格",
+            "section_lead": "各金属の品位ごとの参考価格をご確認いただけます。"
+        },
+        "notes": {
+            "title": "ご確認ください"
+        },
+        "related": {
+            "title": "関連情報・ご案内",
+            "items": [
+                {
+                    "key": "items",
+                    "route": "items",
+                    "image": "images/pages/hero-items.png",
+                    "alt": "買取品目のイメージ",
+                    "title": "買取品目を見る",
+                    "description": "地金・コイン・ジュエリーなど幅広く掲載しています。"
+                },
+                {
+                    "key": "process",
+                    "route": "process",
+                    "image": "images/pages/hero-process.png",
+                    "alt": "お取引の流れのイメージ",
+                    "title": "お取引の流れを見る",
+                    "description": "初めての方でも安心の6ステップをご案内します。"
+                },
+                {
+                    "key": "documents",
+                    "route": "process",
+                    "image": "images/pages/hero-contact.png",
+                    "alt": "必要書類のイメージ",
+                    "title": "必要書類を確認する",
+                    "description": "ご来店時に必要な本人確認書類などをご案内します。"
+                },
+                {
+                    "key": "company",
+                    "route": "company",
+                    "image": "images/pages/kuka-storefront.webp",
+                    "alt": "映り込みを整えた実店舗の入口",
+                    "title": "会社情報を見る",
+                    "description": "店舗情報・アクセス・許可情報などをご案内します。"
+                }
+            ]
+        },
+        "noscript": "金属カードの切替にはJavaScriptが必要です。価格と品位表は下記の初期表示で確認できます。",
+        "type_group_label": "価格の種類",
+        "type_pending": "この区分の公開価格はありません。"
+    },
+    "meta": {
+        "label": "買取参考価格",
+        "disclaimer": "表示価格は相場・品位・重量・状態・お取引条件により変動します。"
+    },
+    "notes": [
+        "表示価格は参考価格です。実際の買取価格は、相場・品位・重量・状態・お取引条件等により変動する場合があります。",
+        "正式な査定金額は、現物を確認したうえでご案内いたします。",
+        "当社では、買取成立額が200万円以上の場合、現金によるお支払いは行っておりません。お支払いは所定の方法で行います。",
+        "過去の価格推移はグラフでご確認いただけます。表示内容は印刷・PDF保存にも対応しています。"
+    ],
+    "customs_guidance": {
+        "text": "当社では、法令遵守および適正な取引のため、不正な流通が疑われる金地金等の買取をお断りする場合があります。判断にあたっては、税関が公開する「金密輸図鑑」の掲載例や、品物の形状・入手経路等を確認します。",
+        "link_label": "税関「金密輸図鑑」を確認する",
+        "url": "https://www.customs.go.jp/mizugiwa/gold/gold_photo.pdf"
+    },
+    "labels": {
+        "metals": {
+            "GOLD": {
+                "name": "金",
+                "unit": "円/g"
+            },
+            "SILVER": {
+                "name": "銀",
+                "unit": "円/g"
+            },
+            "PLATINUM": {
+                "name": "プラチナ",
+                "unit": "円/g"
+            },
+            "PALLADIUM": {
+                "name": "パラジウム",
+                "unit": "円/g"
+            }
+        },
+        "grades": {
+            "K24": "K24",
+            "K22": "K22",
+            "K21.6": "K21.6",
+            "K20": "K20",
+            "K18": "K18",
+            "K14": "K14",
+            "K10": "K10",
+            "K9": "K9",
+            "SV1000": "Sv1000",
+            "SV970": "Sv970",
+            "SV950": "Sv950",
+            "SV925": "Sv925",
+            "SV900": "SV900",
+            "SV800": "SV800",
+            "Pt1000": "Pt1000",
+            "Pt950": "Pt950",
+            "Pt900": "Pt900",
+            "Pt850": "Pt850",
+            "PD1000": "Pd1000",
+            "PD950": "Pd950",
+            "PD900": "Pd900",
+            "PD850": "Pd850",
+            "Pd1000": "純パラジウム",
+            "Pd950": "Pd950",
+            "Pd900": "Pd900",
+            "Pd500": "Pd500"
+        }
+    },
+    "price_types": [
+        {
+            "code": "trade",
+            "label": "事業者様向け買取価格",
+            "description": "事業者様からお買い取りする際の参考価格です。",
+            "has_data": false
+        },
+        {
+            "code": "retail",
+            "label": "販売価格",
+            "description": "当社が販売する際の参考価格です。",
+            "has_data": false
+        },
+        {
+            "code": "consumer",
+            "label": "一般買取価格",
+            "description": "個人のお客様からお買い取りする際の参考価格です。",
+            "has_data": true
+        }
+    ]
+}

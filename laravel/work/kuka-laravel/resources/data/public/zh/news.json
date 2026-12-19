@@ -1,0 +1,101 @@
+{
+    "copy": {
+        "hero": {
+            "image": "images/pages/hero-news-001.webp",
+            "alt": "深蓝色皮革文件夹与钢笔，以及玻璃杯中的枝叶",
+            "eyebrow": "News & updates",
+            "title": "通知",
+            "lead": "刊登本店最新信息、营业日通知及各类公告。",
+            "width": 3840,
+            "height": 2160
+        },
+        "breadcrumb": "通知",
+        "notice_title": "营业日通知",
+        "notice_suffix": "休息日请查看下方日历。",
+        "list_title": "通知列表",
+        "filters_label": "通知分类",
+        "result_empty": "没有符合条件的通知。",
+        "ja_only_notice": "最新公告目前仅提供日文内容。",
+        "ja_news_link": "查看日文公告",
+        "pagination": "分页",
+        "page_label": "第{page}页",
+        "important": "重要",
+        "calendar_title": "营业日历",
+        "calendar_aria": "{month}的营业日历",
+        "market_title": "行情变动通知",
+        "market_text": "收购参考价格于营业日更新。最新价格请查看行情页面。",
+        "market_link": "查看行情信息",
+        "related_title": "相关页面",
+        "detail_eyebrow": "News detail",
+        "back": "返回通知列表",
+        "all_category": "全部",
+        "calendar_unconfigured": "目前没有已发布的营业日历信息。",
+        "calendar_empty": "本月未登记休息日。",
+        "calendar_month_format": "{year}年{month}月",
+        "calendar_closed": "休息日"
+    },
+    "meta": {},
+    "categories": [
+        {
+            "code": "important",
+            "label": "重要通知",
+            "mark": "INFO"
+        },
+        {
+            "code": "business",
+            "label": "营业日・休息日",
+            "mark": "CAL"
+        },
+        {
+            "code": "market",
+            "label": "价格相关通知",
+            "mark": "CHART"
+        },
+        {
+            "code": "documents",
+            "label": "文件・手续",
+            "mark": "DOC"
+        },
+        {
+            "code": "service",
+            "label": "系统・服务",
+            "mark": "TOOL"
+        },
+        {
+            "code": "other",
+            "label": "其他通知",
+            "mark": "ETC"
+        }
+    ],
+    "related": [
+        {
+            "key": "prices",
+            "label": "行情信息"
+        },
+        {
+            "key": "items",
+            "label": "收购品目"
+        },
+        {
+            "key": "process",
+            "label": "交易流程"
+        },
+        {
+            "key": "company",
+            "label": "公司信息"
+        },
+        {
+            "key": "contact",
+            "label": "联系我们"
+        }
+    ],
+    "calendar_weekdays": [
+        "日",
+        "一",
+        "二",
+        "三",
+        "四",
+        "五",
+        "六"
+    ]
+}

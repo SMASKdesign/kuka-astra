@@ -1,0 +1,9 @@
+Generated and saved all 3 images at their original **1536 × 1024** resolution.
+
+- `images/item_ingot.png`
+- `images/item_coin.png`
+- `images/item_silver.png`
+
+Verified all files and completed `images/log.txt`. No retries were needed. The coin faces are partially visible, with abstract patterns only.
+
+`batch.json` remains unchanged.

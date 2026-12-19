@@ -1,0 +1,59 @@
+/* Background-only extension plates. The foreground stays the original asset. */
+@media screen {
+    body[data-page][data-locale] .page-hero,
+    body[data-page="prices"][data-locale] .prices-intro__media {
+        background: #f5f2eb url('/images/pages/hero-stone-extension.webp') center / cover no-repeat;
+    }
+
+    body[data-page="company"][data-locale] .page-hero {
+        background-image: url('/images/pages/hero-wall-extension.webp');
+    }
+
+    body[data-page][data-locale] .page-hero__image,
+    body[data-page="prices"][data-locale] .prices-intro__media img {
+        inset: 0 0 auto auto;
+        width: auto;
+        max-width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: right center;
+        /* Feather only the quiet left edge, outside the subject area. */
+        mask-image: linear-gradient(to right, transparent, #000 12%);
+    }
+
+    body[data-page][data-locale] .page-hero::after {
+        background: linear-gradient(90deg, #fffdf8 0%, rgb(255 253 248 / 88%) 26%, transparent 60%);
+    }
+}
+
+@media screen and (min-width: 768px) {
+    /* Anchor the image to the HERO, not the capped text container. */
+    body[data-page="prices"][data-locale] .prices-intro__inner {
+        position: static;
+    }
+
+    body[data-page="prices"][data-locale] .prices-intro__media {
+        inset: 0;
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    body[data-page="prices"][data-locale] .prices-intro__media::before {
+        height: 12px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    body[data-page][data-locale] .page-hero__image {
+        width: 100%;
+        height: auto;
+        max-height: 100%;
+        object-position: right top;
+        mask-image: linear-gradient(to bottom, #000 calc(100% - 12px), transparent);
+    }
+
+    body[data-page][data-locale] .page-hero::after {
+        background: linear-gradient(to bottom, transparent max(0px, calc(56.25vw - 28px)), #fffdf8 calc(56.25vw + 20px));
+    }
+}

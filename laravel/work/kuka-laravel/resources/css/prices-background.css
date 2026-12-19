@@ -1,0 +1,102 @@
+/* Supplied references are unedited. The lower layer clips off their products. */
+@media screen {
+    body[data-page="prices"] .reference-scene {
+        --reference-background: url('/images/pages/prices-background-hq-2x-20260917.webp');
+        --reference-crop: -38.878843%;
+    }
+    body[data-page="items"] .reference-scene {
+        --reference-background: url('/images/pages/items-background-hq-2x-20260917.webp');
+        --reference-crop: -32.407407%;
+    }
+    body:is([data-page="prices"], [data-page="items"]) .reference-scene {
+        background: #faf6ee;
+    }
+    body:is([data-page="prices"], [data-page="items"]) .reference-body {
+        position: relative;
+        isolation: isolate;
+        background: #faf6ee;
+    }
+    body:is([data-page="prices"], [data-page="items"]) .reference-body__image {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        z-index: -1;
+        pointer-events: none;
+    }
+    body:is([data-page="prices"], [data-page="items"]) .reference-body__image::before {
+        content: '';
+        position: absolute;
+        inset: var(--reference-crop) 0 0;
+        background: var(--reference-background) center bottom / cover no-repeat;
+    }
+    body:is([data-page="prices"], [data-page="items"]) .reference-body__image::after {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 40px;
+        background: linear-gradient(#faf6ee, transparent);
+    }
+    body[data-page="prices"][data-locale] .prices-intro,
+    body[data-page="items"][data-locale] .page-hero {
+        background: #faf6ee;
+        border: 0;
+    }
+    body[data-page="prices"][data-locale] .prices-intro__media {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background: none;
+    }
+    body[data-page="prices"][data-locale] .prices-intro__media img,
+    body[data-page="items"][data-locale] .page-hero__image {
+        position: absolute;
+        inset: 0 0 auto;
+        width: 100%;
+        max-width: none;
+        height: auto;
+        max-height: none;
+        object-fit: contain;
+        object-position: top right;
+        filter: none;
+        mask-image: none;
+    }
+    body[data-page="prices"][data-locale] .prices-intro__media::before,
+    body[data-page="items"][data-locale] .page-hero::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0;
+        height: 40px;
+        background: linear-gradient(transparent, #faf6ee);
+        pointer-events: none;
+    }
+    body[data-page="prices"] :is(.prices-market, .prices-notes, .prices-related),
+    body[data-page="items"] :is(.items-rebuild-categories, .items-rebuild-unavailable, .items-rebuild-faq, .items-rebuild-bottom) {
+        background: transparent;
+    }
+}
+@media screen and (max-width: 600px) {
+    body[data-page="prices"][data-locale] .prices-intro__media {
+        position: relative;
+        height: 42vw;
+        overflow: hidden;
+        margin: 0;
+    }
+    body[data-page="items"][data-locale] .page-hero__image { position: absolute; }
+    body[data-page="items"][data-locale] .page-hero::after {
+        top: calc(42vw - 32px);
+        bottom: auto;
+        height: 32px;
+    }
+}
+@media print {
+    body[data-page="prices"] :is(.reference-scene, .reference-body) { display: contents; }
+    body[data-page="prices"] :is(.reference-body__image, .reference-consultation) { display: none !important; }
+}
+
+/* The hero picture and lower background use the same supported resource. */
+@supports (background-image: image-set(url('/images/pages/prices-background-hq-2x-20260917.avif') type('image/avif'), url('/images/pages/prices-background-hq-2x-20260917.webp') type('image/webp'))) {
+    @media screen {
+        body[data-page="prices"] .reference-scene { --reference-background: image-set(url('/images/pages/prices-background-hq-2x-20260917.avif') type('image/avif'), url('/images/pages/prices-background-hq-2x-20260917.webp') type('image/webp')); }
+        body[data-page="items"] .reference-scene { --reference-background: image-set(url('/images/pages/items-background-hq-2x-20260917.avif') type('image/avif'), url('/images/pages/items-background-hq-2x-20260917.webp') type('image/webp')); }
+    }
+}

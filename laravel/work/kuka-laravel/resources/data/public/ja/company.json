@@ -1,0 +1,124 @@
+{
+    "copy": {
+        "hero": {
+            "image": "images/pages/hero-company.png",
+            "alt": "相談カウンターのある店舗イメージ",
+            "eyebrow": "Company",
+            "title": "会社情報",
+            "lead": "貴金属買取の窓口として、透明性のあるご案内と、安心して相談できる環境づくりを目指します。"
+        },
+        "breadcrumb": "会社情報",
+        "assurance_label": "店舗とお取引の安心情報",
+        "profile_title": "会社概要",
+        "access_title": "アクセス",
+        "store_label": "店舗",
+        "address_label": "所在地",
+        "access_label": "アクセス",
+        "map_aria": "所在地を示す地図",
+        "map_title": "MAP / ACCESS",
+        "map_text": "",
+        "features_title": "店舗情報",
+        "image_note": "※掲載画像は店舗・設備の完成イメージです。",
+        "licenses_title": "許認可・所属団体",
+        "licenses_lead": "確認済みの許認可情報を掲載します。",
+        "nearby_stations": "最寄り駅：新御茶ノ水駅・小川町駅・御茶ノ水駅・神田駅。"
+    },
+    "meta": {
+        "notice": ""
+    },
+    "assurances": [
+        {
+            "mark": "CLEAR",
+            "title": "公正・透明な査定",
+            "description": "丁寧にご説明"
+        },
+        {
+            "mark": "SHOP",
+            "title": "実店舗で安心取引",
+            "description": "アクセス良好"
+        },
+        {
+            "mark": "PAY",
+            "title": "お支払い条件",
+            "description": "正式情報確認中"
+        },
+        {
+            "mark": "LOCK",
+            "title": "プライバシーに配慮",
+            "description": "安心の取扱い"
+        },
+        {
+            "mark": "PRO",
+            "title": "専門スタッフ",
+            "description": "丁寧に対応"
+        }
+    ],
+    "store": {
+        "access": "",
+        "map": null,
+        "image": "images/pages/hero-company.png",
+        "alt": "店舗の完成イメージ"
+    },
+    "features": [],
+    "licenses": [],
+    "profile_labels": [
+        {
+            "key": "company_name",
+            "label": "正式会社名"
+        },
+        {
+            "key": "representative",
+            "label": "代表取締役"
+        },
+        {
+            "key": "founded_on",
+            "label": "設立"
+        },
+        {
+            "key": "capital_yen",
+            "label": "資本金"
+        },
+        {
+            "key": "corporate_number",
+            "label": "法人番号"
+        },
+        {
+            "key": "business_description",
+            "label": "事業内容"
+        },
+        {
+            "key": "address",
+            "label": "所在地"
+        },
+        {
+            "key": "phone",
+            "label": "電話番号"
+        },
+        {
+            "key": "business_hours",
+            "label": "営業時間"
+        },
+        {
+            "key": "holiday",
+            "label": "定休日"
+        },
+        {
+            "key": "antique_license",
+            "label": "古物商許可"
+        },
+        {
+            "key": "invoice_registration_number",
+            "label": "インボイス登録番号"
+        }
+    ],
+    "about": {
+        "eyebrow": "",
+        "title": "Kuka Precious Metals Japanについて",
+        "lead": "一つひとつの信頼を、日本から、その先へ。",
+        "paragraphs": [
+            "Kuka Precious Metals Japan（クカ）は、金・銀・プラチナ・パラジウムなどの貴金属の買取を通じて、お客様が大切なお品物について納得して判断できるよう、わかりやすく丁寧なご案内を大切にしています。",
+            "お品物の品位・重量・状態を一つひとつ確認し、査定の内容やお取引の流れをできる限り明確にお伝えすること。初めて貴金属を売却される方にも、安心してご相談いただける環境を整えること。そうした一つひとつの積み重ねを、Kuka Precious Metals Japanの基本姿勢としています。",
+            "そしてKuka Precious Metals Japanは、日本を起点に築いていく信頼と透明性のあるサービスを、将来的にはより広い市場へつなげていくことを見据えています。地域や市場が変わっても、丁寧でわかりやすい対応を大切にしながら、国内外のお客様から信頼される貴金属サービスを目指してまいります。"
+        ]
+    }
+}

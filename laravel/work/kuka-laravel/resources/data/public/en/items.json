@@ -1,0 +1,156 @@
+{
+    "copy": {
+        "hero": {
+            "image": "images/pages/hero-items-001.webp",
+            "alt": "Rings, a necklace, earrings and a bracelet laid out together",
+            "eyebrow": "Purchase categories",
+            "title": "Items",
+            "lead": "We carefully review each precious-metal item according to its purity, weight and condition.",
+            "width": 3840,
+            "height": 2160
+        },
+        "breadcrumb": "Items",
+        "assurance_label": "Purchase service information",
+        "categories_eyebrow": "Categories",
+        "categories_title": "Precious metals we review",
+        "categories_lead": "Bullion, coins, jewellery, products, scrap and industrial materials are checked individually.",
+        "unavailable_eyebrow": "Unavailable",
+        "unavailable_title": "Items we cannot accept",
+        "review_eyebrow": "Needs review",
+        "review_title": "Advance confirmation required",
+        "faq_eyebrow": "FAQ",
+        "faq_title": "Frequently asked questions about items",
+        "bottom_title": "Designed for a careful consultation"
+    },
+    "assurances": [
+        {
+            "mark": "¥0",
+            "title": "Appraisal and cancellation",
+            "description": "No consultation fee"
+        },
+        {
+            "mark": "UP",
+            "title": "Price information",
+            "description": "Updated with the market"
+        },
+        {
+            "mark": "DAY",
+            "title": "Payment method",
+            "description": "We do not make cash payments for transactions with a purchase value of JPY 2,000,000 or more."
+        },
+        {
+            "mark": "MIX",
+            "title": "Small mixed items",
+            "description": "Reviewed together"
+        }
+    ],
+    "categories": [
+        {
+            "id": "ingot",
+            "name": "Bullion and ingots",
+            "mark": "01",
+            "description": "We review gold, silver, platinum and palladium bullion and ingots.",
+            "note": "Brand and hallmarks checked",
+            "image": "images/pages/items/01_ingot.png",
+            "alt": "Bullion and ingots",
+            "icon": "ingot",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "id": "coin-medal",
+            "name": "Coins and medals",
+            "mark": "02",
+            "description": "We review gold and silver coins, commemorative and overseas coins, and medals individually.",
+            "note": "Consultation from one item",
+            "image": "images/pages/items/02_coin_medal.png",
+            "alt": "Coins and medals",
+            "icon": "coin",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "id": "jewelry",
+            "name": "Jewellery and accessories",
+            "mark": "03",
+            "description": "We review rings, necklaces, earrings and bracelets individually.",
+            "note": "Material and purity checked",
+            "image": "images/pages/items/kuka-necklace-macro.webp",
+            "alt": "Close-up of the cut stones and their settings on a necklace",
+            "icon": "jewelry",
+            "width": 1280,
+            "height": 960
+        },
+        {
+            "id": "silver-precious-products",
+            "name": "Silver and precious-metal products",
+            "mark": "04",
+            "description": "We review silverware, cutlery, ornaments and other precious-metal products.",
+            "note": "Material and purity checked",
+            "image": "images/pages/items/04_silver_precious_products.png",
+            "alt": "Silver and precious-metal products",
+            "icon": "tableware",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "id": "broken-scrap",
+            "name": "Damaged precious metals and scrap",
+            "mark": "05",
+            "description": "We also review broken chains, bent rings, single earrings, parts and offcuts.",
+            "note": "Please consult us about damaged items",
+            "image": "images/pages/items/05_broken_scrap.png",
+            "alt": "Damaged precious metals and scrap",
+            "icon": "scrap",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "id": "industrial-materials",
+            "name": "Industrial materials",
+            "mark": "06",
+            "description": "Please consult us about sheet, wire, components and processing remnants containing precious metals.",
+            "note": "Businesses and large volumes: consult in advance",
+            "image": "images/pages/items/06_industrial_materials.png",
+            "alt": "Industrial materials",
+            "icon": "scrap",
+            "width": 1448,
+            "height": 1086
+        }
+    ],
+    "unavailable": [
+        "Items whose ownership cannot be confirmed",
+        "Items restricted by law",
+        "Items that cannot be checked or stored safely",
+        "Some items whose authenticity or material cannot be confirmed"
+    ],
+    "needsReview": [
+        "Items without hallmarks",
+        "Items with accessories or mixed materials",
+        "Large or unusually shaped items",
+        "Corporate or high-volume visits"
+    ],
+    "faq": [],
+    "bottomAssurances": [
+        {
+            "mark": "¥0",
+            "title": "Consultation fees",
+            "description": "There is no fee for a consultation"
+        },
+        {
+            "mark": "DAY",
+            "title": "Payment terms",
+            "description": "We do not make cash payments for transactions with a purchase value of JPY 2,000,000 or more."
+        },
+        {
+            "mark": "INFO",
+            "title": "Clear explanation",
+            "description": "Review details are explained carefully"
+        },
+        {
+            "mark": "LOCK",
+            "title": "Privacy considered",
+            "description": "Personal data is handled appropriately"
+        }
+    ]
+}

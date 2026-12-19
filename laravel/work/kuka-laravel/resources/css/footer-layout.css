@@ -1,0 +1,86 @@
+/* Keep navigation and contact together to the right of the existing brand. */
+.kuka-footer__main {
+    grid-template-columns: minmax(190px, 1.05fr) minmax(0, 5.45fr);
+    align-items: start;
+}
+
+.kuka-footer__information { min-width: 0; }
+
+.kuka-footer__navigation {
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.55fr) minmax(0, 1.1fr) minmax(0, .95fr) minmax(0, .95fr) minmax(0, 1.05fr);
+}
+
+.kuka-footer__contact {
+    display: block;
+    grid-column: auto;
+    margin-top: 32px;
+    padding: 24px 0 0;
+    border-left: 0;
+    border-top: 1px solid rgb(255 255 255 / 18%);
+}
+
+.kuka-footer__contact-links {
+    grid-row: auto;
+    grid-column: auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 12px;
+    margin-top: 0;
+}
+
+.kuka-footer__contact-primary,
+.kuka-footer__contact-disabled {
+    min-width: 0;
+    min-height: 48px;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.kuka-footer__contact-primary--secondary {
+    border-color: rgb(255 255 255 / 24%);
+    font-weight: 600;
+}
+
+.kuka-footer__contact-disabled {
+    color: rgb(255 255 255 / 78%);
+    background: transparent;
+    cursor: default;
+    opacity: 1;
+    appearance: none;
+}
+
+.kuka-footer__contact-disabled:hover {
+    color: rgb(255 255 255 / 78%);
+    border-color: rgb(255 255 255 / 32%);
+    background: transparent;
+}
+
+a.kuka-footer__contact-primary:hover,
+a.kuka-footer__contact-primary:focus-visible {
+    color: var(--public-navy-950) !important;
+    border-color: var(--public-gold-300);
+    background: var(--public-gold-300);
+}
+
+.kuka-footer__bottom { grid-template-columns: minmax(0, 1fr); }
+
+@media (min-width: 769px) and (max-width: 1100px) {
+    .kuka-footer__main {
+        grid-template-columns: minmax(180px, .75fr) minmax(0, 2.25fr);
+    }
+}
+
+@media (max-width: 1100px) {
+    .kuka-footer__navigation { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .kuka-footer__contact-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+    .kuka-footer__main { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .kuka-footer__navigation { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,172 @@
+{
+    "disabled_label": "공식 정보 또는 링크 제공 후 활성화됩니다",
+    "brand": {
+        "description": "소중한 물품을 알기 쉽고 세심하게 감정합니다.",
+        "specialty": "금·은·백금·팔라듐 매입 전문 기업입니다."
+    },
+    "groups": [
+        {
+            "key": "prices",
+            "title": "시세 정보",
+            "page_key": "prices",
+            "links": [
+                {
+                    "label": "오늘의 매입 참고 가격",
+                    "page_key": "prices",
+                    "enabled": true
+                }
+            ]
+        },
+        {
+            "key": "items",
+            "title": "매입 품목",
+            "page_key": "items",
+            "links": [
+                {
+                    "label": "지금·잉곳",
+                    "page_key": "items",
+                    "enabled": true
+                },
+                {
+                    "label": "코인·메달",
+                    "page_key": "items",
+                    "enabled": true
+                },
+                {
+                    "label": "주얼리·액세서리",
+                    "page_key": "items",
+                    "enabled": true
+                },
+                {
+                    "label": "은제품·귀금속 제품",
+                    "page_key": "items",
+                    "enabled": true
+                },
+                {
+                    "label": "파손 귀금속·스크랩",
+                    "page_key": "items",
+                    "enabled": true
+                },
+                {
+                    "label": "산업용 소재",
+                    "page_key": "items",
+                    "enabled": true
+                }
+            ]
+        },
+        {
+            "key": "process",
+            "title": "거래 절차",
+            "page_key": "process",
+            "links": [
+                {
+                    "label": "처음 이용하시는 분",
+                    "page_key": "process",
+                    "enabled": true
+                },
+                {
+                    "label": "거래 절차",
+                    "page_key": "process",
+                    "enabled": true
+                }
+            ]
+        },
+        {
+            "key": "company",
+            "title": "회사 정보",
+            "page_key": "company",
+            "links": [
+                {
+                    "label": "회사 개요",
+                    "page_key": "company",
+                    "enabled": true
+                },
+                {
+                    "label": "오시는 길·지도",
+                    "page_key": "company",
+                    "enabled": true
+                },
+                {
+                    "label": "영업시간",
+                    "page_key": "company",
+                    "enabled": false
+                }
+            ]
+        },
+        {
+            "key": "news",
+            "title": "공지사항",
+            "page_key": "news",
+            "links": [
+                {
+                    "label": "공지사항 목록",
+                    "page_key": "news",
+                    "enabled": true
+                },
+                {
+                    "label": "영업 캘린더",
+                    "page_key": "news",
+                    "enabled": true
+                }
+            ]
+        },
+        {
+            "key": "documents",
+            "title": "각종 서류·약관",
+            "page_key": "documents",
+            "links": [
+                {
+                    "label": "관련 문서(일본어)",
+                    "page_key": "documents",
+                    "enabled": true
+                },
+                {
+                    "label": "개인정보 처리방침(일본어)",
+                    "page_key": "privacy",
+                    "enabled": true
+                },
+                {
+                    "label": "이용약관(일본어)",
+                    "page_key": "terms",
+                    "enabled": true
+                }
+            ]
+        }
+    ],
+    "contact": {
+        "title": "문의",
+        "lead": "상담 및 문의 방법을 안내합니다.",
+        "links": [
+            {
+                "label": "LINE 상담",
+                "page_key": null,
+                "enabled": false,
+                "contact_key": "line"
+            },
+            {
+                "label": "소재지·오시는 길",
+                "page_key": "company",
+                "enabled": false,
+                "contact_key": "store"
+            },
+            {
+                "label": "전화 상담",
+                "page_key": null,
+                "enabled": false,
+                "contact_key": "phone"
+            },
+            {
+                "label": "문의 양식",
+                "page_key": "contact",
+                "enabled": false,
+                "contact_key": "contact"
+            }
+        ],
+        "confirmed_address": "〒101-0054 東京都千代田区神田錦町1丁目14-13",
+        "hide_phone": true
+    },
+    "legal": {
+        "copyright": "© 2026 Kuka Precious Metals Japan. All rights reserved.",
+        "release_note": ""
+    }
+}

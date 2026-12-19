@@ -1,0 +1,436 @@
+{
+    "photo_alts": {
+        "window": "창가의 상담 테이블과 의자",
+        "necklace": "목걸이에 나란히 세팅된 보석의 커팅면과 난집을 확대한 모습",
+        "glass": "검은 프레임의 유리 칸막이가 있는 상담실",
+        "company": "KUKA 매장 입구",
+        "news": "금빛 벽 앞에 달린 펜던트 조명",
+        "contact": "창가 상담 좌석",
+        "items": "진열된 목걸이",
+        "process": "유리 칸막이로 구분된 상담실"
+    },
+    "locale": {
+        "label": "한국어",
+        "short_label": "한국어",
+        "review_label": ""
+    },
+    "meta": {
+        "notice": "",
+        "review_banner": ""
+    },
+    "publication": {
+        "translation_status": "approved",
+        "pages": {
+            "home": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "prices": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "items": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "process": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "company": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "news": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "news_show": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "contact": {
+                "page_status": "published",
+                "is_indexable": true
+            }
+        }
+    },
+    "brand": {
+        "name": "KUKA",
+        "tagline": "귀금속 매입 서비스",
+        "description": "감정 내용을 알기 쉽고 세심하게 안내하는 귀금속 매입 공개 사이트입니다."
+    },
+    "navigation": [
+        {
+            "page_key": "home",
+            "label": "홈",
+            "home_label": "홈페이지"
+        },
+        {
+            "page_key": "prices",
+            "label": "시세 정보"
+        },
+        {
+            "page_key": "items",
+            "label": "매입 품목"
+        },
+        {
+            "page_key": "process",
+            "label": "거래 절차"
+        },
+        {
+            "page_key": "company",
+            "label": "회사 정보"
+        },
+        {
+            "page_key": "news",
+            "label": "공지사항"
+        },
+        {
+            "page_key": "contact",
+            "label": "문의"
+        }
+    ],
+    "assurances": [
+        {
+            "title": "감정료 0엔",
+            "description": "감정 관련 비용은 받지 않을 예정입니다."
+        },
+        {
+            "title": "명확한 안내",
+            "description": "감정 기준을 알기 쉽게 설명합니다."
+        },
+        {
+            "title": "개인정보 배려",
+            "description": "차분하게 상담할 수 있는 환경을 중시합니다."
+        }
+    ],
+    "seo": {
+        "home": {
+            "title": "금·백금·귀금속 매입 및 거래｜Kuka Precious Metals Japan",
+            "description": "Kuka Precious Metals Japan은 도쿄도 지요다구 간다니시키초를 거점으로 금·은·백금·팔라듐 등 귀금속을 매입·거래합니다. 공표 시세를 참고하고 품위·중량·상태를 세심히 확인하여 개인과 법인 거래를 안내합니다."
+        },
+        "prices": {
+            "title": "오늘의 금·은·백금·팔라듐 시세｜Kuka Precious Metals Japan",
+            "description": "금·은·백금·팔라듐의 오늘 시세와 매입 참고 가격을 확인하세요. 사업자 매입 가격, 일반 매입 가격 및 판매 가격을 구분하여 안내합니다."
+        },
+        "items": {
+            "title": "귀금속 매입 품목: 인고트·코인·주얼리｜Kuka Precious Metals Japan",
+            "description": "인고트, 코인·메달, 주얼리, 귀금속 제품, 파손품·스크랩 및 산업용 소재를 취급하며 품위·중량·상태를 확인합니다."
+        },
+        "process": {
+            "title": "귀금속 매입 거래 절차｜Kuka Precious Metals Japan",
+            "description": "방문·상담, 접수, 감정, 금액 제시, 본인 확인, 지급까지 여섯 단계를 안내합니다."
+        },
+        "company": {
+            "title": "회사 정보·오시는 길｜Kuka Precious Metals Japan",
+            "description": "도쿄도 지요다구 간다니시키초에 있는 Kuka Precious Metals Japan의 회사 정보, 소재지와 Google 지도 안내를 확인하세요."
+        },
+        "news": {
+            "title": "공지사항·최신 소식｜Kuka Precious Metals Japan",
+            "description": "Kuka Precious Metals Japan의 영업 정보와 귀금속 거래, 시세 및 서비스에 관한 최신 소식을 안내합니다."
+        },
+        "contact": {
+            "title": "귀금속 매입·거래 상담 및 문의｜Kuka Precious Metals Japan",
+            "description": "금·은·백금·팔라듐 등 귀금속 매입과 거래에 관한 문의는 Kuka Precious Metals Japan의 문의 양식으로 연락해 주세요."
+        }
+    },
+    "ui": {
+        "skip_link": "본문으로 이동",
+        "state_label": "사이트 상태",
+        "utility_secondary": "",
+        "main_navigation": "주요 메뉴",
+        "footer_navigation": "푸터 메뉴",
+        "footer_preview": "",
+        "footer_indexing": "",
+        "mobile_fixed_navigation": "모바일 고정 메뉴",
+        "line_unavailable": "LINE\n미연결",
+        "line_unavailable_aria": "LINE이 연결되지 않았습니다",
+        "line_modal_title": "LINE으로 문의하기",
+        "line_modal_lead": "스마트폰으로 QR 코드를 스캔해 주세요.",
+        "line_modal_qr_alt": "공식 LINE QR 코드",
+        "line_modal_close": "닫기",
+        "access": "오시는 길",
+        "contact": "문의",
+        "language_navigation": "언어 선택",
+        "translation_unavailable": "해당 번역 없음",
+        "home": "홈",
+        "not_found": {
+            "title": "페이지를 찾을 수 없습니다",
+            "description": "찾으시는 페이지가 이동되었거나 삭제되었을 수 있습니다. URL을 확인하거나 홈페이지에서 원하는 페이지를 찾아보세요.",
+            "home_action": "홈으로 돌아가기",
+            "links_label": "관련 페이지"
+        },
+        "cta": {
+            "eyebrow": "Contact",
+            "title": "먼저 물품에 대해\n알려 주세요.",
+            "lead": "방문 방법과 거래 절차를 안내합니다.",
+            "contact": "문의 화면으로",
+            "process": "거래 절차 보기"
+        },
+        "mobile": {
+            "open": "메뉴 열기",
+            "close": "메뉴 닫기",
+            "dialog": "주요 메뉴",
+            "navigation": "모바일 메뉴"
+        },
+        "common": {
+            "important": "중요",
+            "back_to_news": "공지 목록으로",
+            "tax_included": "세금 포함",
+            "change": "전일 대비"
+        },
+        "line_available": "LINE\n상담",
+        "mobile_fixed_line": "LINE 상담",
+        "mobile_fixed_prices": "시세 정보"
+    },
+    "home": {
+        "utility": {
+            "text": "금·은·백금·팔라듐 매입"
+        },
+        "hero": {
+            "image": "images/brand/fv-background-global.png",
+            "alt": "",
+            "eyebrow": {
+                "text": "국내외 귀금속 시장을 고려한 투명한 거래",
+                "desktop_lines": []
+            },
+            "title": {
+                "text": "금·은·백금·팔라듐 거래를 명확한 기준으로",
+                "desktop_lines": []
+            },
+            "brand": "Kuka Precious Metals Japan",
+            "lead": {
+                "text": "공표 시세를 참고하여 품위·중량·상태를 세심하게 확인합니다.",
+                "desktop_lines": []
+            },
+            "assurances": [
+                {
+                    "icon": "free-appraisal",
+                    "title": "감정료·취소료",
+                    "description": "무료"
+                },
+                {
+                    "icon": "market-price",
+                    "title": "공표 시세 기준",
+                    "description": "가격 갱신"
+                },
+                {
+                    "icon": "line",
+                    "title": "LINE으로",
+                    "description": "사전 상담"
+                },
+                {
+                    "icon": "individual-corporate",
+                    "title": "개인·법인",
+                    "description": "거래 대응"
+                }
+            ],
+            "actions": [
+                {
+                    "key": "contact",
+                    "label": "귀금속 매각 상담하기",
+                    "description": "매장 정보와 오시는 길 안내"
+                },
+                {
+                    "key": "line",
+                    "label": "LINE으로 사전 상담",
+                    "description": "사진만 보내면 간편 상담"
+                }
+            ],
+            "note": {
+                "text": "개인 고객과 사업자 고객 모두 다양한 귀금속의 감정과 매입을 상담할 수 있습니다.",
+                "desktop_lines": []
+            }
+        },
+        "prices": {
+            "eyebrow": "",
+            "title": {
+                "text": "오늘의 매입 참고 가격",
+                "desktop_lines": []
+            },
+            "lead": {
+                "text": "공표 시세를 참고하고 품위·중량·상태를 확인하여 감정합니다.",
+                "desktop_lines": []
+            },
+            "link": "시세 정보 자세히 보기",
+            "card_link": "자세히 보기",
+            "note": {
+                "text": "※ 매입 가격은 시세·품위·중량·상태·거래 조건에 따라 달라집니다. 최신 정보는 시세 페이지에서 확인해 주세요.",
+                "desktop_lines": []
+            }
+        },
+        "reasons": {
+            "eyebrow": "",
+            "title": {
+                "text": "안심하고 상담할 수 있는 이유",
+                "desktop_lines": []
+            },
+            "items": [
+                {
+                    "title": "매입 참고 가격을 알기 쉽게 게시",
+                    "description": {
+                        "text": "공표 시세를 참고한 매입 참고 가격을 확인할 수 있습니다.",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "title": "품위·중량·상태를 세심하게 확인",
+                    "description": {
+                        "text": "물품을 하나하나 확인하고 세심하게 감정합니다.",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "title": "처음에도 상담하기 편한 매장",
+                    "description": {
+                        "text": "차분한 환경에서 감정에 대해 상담할 수 있습니다.",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "title": "안심할 수 있는 지급 안내",
+                    "description": {
+                        "text": "계약 내용을 확인하신 후 지급까지 세심하게 안내해 드립니다.",
+                        "desktop_lines": []
+                    }
+                }
+            ]
+        },
+        "process": {
+            "eyebrow": "",
+            "title": {
+                "text": "처음에도 안심할 수 있는 매입 절차",
+                "desktop_lines": []
+            },
+            "steps": [
+                {
+                    "number": "01",
+                    "title": "방문·상담",
+                    "description": {
+                        "text": "방문 및 거래에 관한 안내는 문의 페이지에서 확인해 주세요.",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "number": "02",
+                    "title": "접수",
+                    "description": {
+                        "text": "물품과 필요한 서류를 확인합니다.",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "number": "03",
+                    "title": "감정",
+                    "description": {
+                        "text": "전문 장비로 품위·중량·상태를 확인합니다.",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "number": "04",
+                    "title": "금액 제시",
+                    "description": {
+                        "text": "감정 결과를 설명하고 금액을 제시합니다.",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "number": "05",
+                    "title": "본인 확인",
+                    "description": {
+                        "text": "법령에 따라 본인을 확인합니다.",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "number": "06",
+                    "title": "지급",
+                    "description": {
+                        "text": "감정 내용과 본인 확인 후, 소정의 방법으로 지급합니다.",
+                        "desktop_lines": []
+                    }
+                }
+            ],
+            "link": "거래 절차 자세히 보기"
+        },
+        "items": {
+            "eyebrow": "",
+            "title": {
+                "text": "매입 가능한 품목",
+                "desktop_lines": []
+            },
+            "lead": {
+                "text": "귀금속·지금·코인·스크랩 등 폭넓게 취급합니다.",
+                "desktop_lines": []
+            },
+            "link": "모든 매입 품목 보기",
+            "cards": [
+                {
+                    "item_id": "ingot",
+                    "label": "지금·인고트"
+                },
+                {
+                    "item_id": "coin-medal",
+                    "label": "코인·메달"
+                },
+                {
+                    "item_id": "jewelry",
+                    "label": "주얼리"
+                },
+                {
+                    "item_id": "silver-precious-products",
+                    "label": "귀금속 제품"
+                },
+                {
+                    "item_id": "broken-scrap",
+                    "label": "스크랩·산업용 소재"
+                }
+            ]
+        },
+        "store": {
+            "eyebrow": "",
+            "title": {
+                "text": "매장 안내",
+                "desktop_lines": []
+            },
+            "lead": {
+                "text": "밝고 깨끗한 매장에서 안심하고 상담하실 수 있습니다.",
+                "desktop_lines": []
+            },
+            "link": "오시는 길·지도 보기"
+        },
+        "news": {
+            "eyebrow": "Latest news",
+            "title": {
+                "text": "최근 공지",
+                "desktop_lines": []
+            },
+            "link": "공지 목록 보기"
+        },
+        "final_cta": {
+            "eyebrow": "Contact",
+            "title": {
+                "text": "편하게 상담해 주세요.",
+                "desktop_lines": []
+            },
+            "lead": {
+                "text": "방문 방법과 거래 절차를 안내합니다.",
+                "desktop_lines": []
+            },
+            "actions": [
+                {
+                    "key": "line",
+                    "label": "LINE으로 사전 상담",
+                    "description": "사진만 보내면 간편 상담"
+                },
+                {
+                    "key": "contact",
+                    "label": "귀금속 매각 상담하기",
+                    "description": "매장 정보와 오시는 길 안내"
+                }
+            ]
+        }
+    }
+}

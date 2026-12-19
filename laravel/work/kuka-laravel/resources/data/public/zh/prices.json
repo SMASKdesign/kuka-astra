@@ -1,0 +1,182 @@
+{
+    "copy": {
+        "updated": "更新时间",
+        "hero": {
+            "image": "images/pages/hero-prices-001.webp",
+            "alt": "KUKA的金银锭与精密天平、放大镜",
+            "title": "行情信息",
+            "lead": "可按成色查看金、银、铂金及钯金的参考价格。",
+            "width": 3840,
+            "height": 2160
+        },
+        "breadcrumb": "行情信息",
+        "actions": {
+            "updated": "更新时间",
+            "print": "打印",
+            "pdf": "保存PDF",
+            "pdf_title": "可通过打印对话框保存为PDF",
+            "pdf_notice": "请在打印对话框的目标打印机中选择“另存为PDF”。",
+            "orientation_label": "纸张方向",
+            "portrait": "A4纵向",
+            "landscape": "A4横向",
+            "print_date": "打印日期",
+            "line": "通过LINE预先咨询",
+            "line_description": "发送照片进行简单咨询",
+            "contact": "咨询贵金属出售",
+            "contact_description": "24小时受理，表单简单"
+        },
+        "cards": {
+      "baseline_label": "KUKA基准价格",
+      "detail_link": "查看{metal}的详细价格表",
+            "group_label": "各金属代表价格",
+            "reference_suffix": "参考价格",
+            "change": "较前日",
+            "chart_title": "{metal}价格趋势",
+            "chart_description": "已公布收购参考价格的走势。",
+            "trend_table": "{metal}趋势数据",
+            "point": "时间",
+            "value": "参考价格",
+            "today": "当天",
+            "days_ago": "{count}天前",
+            "empty": "目前没有可显示的价格。"
+        },
+        "table": {
+            "caption": "{metal}各成色收购参考价格",
+            "heading": "{metal}参考价格",
+            "grade": "成色",
+            "reference_price": "参考价格",
+            "change": "较前日",
+            "note": "备注",
+            "unavailable": "—",
+            "currency": "日元",
+            "section_title": "各成色参考价格",
+            "section_lead": "查看各贵金属不同成色的参考价格。"
+        },
+        "notes": {
+            "title": "请确认"
+        },
+        "related": {
+            "title": "相关信息与指南",
+            "items": [
+                {
+                    "key": "items",
+                    "route": "items",
+                    "image": "images/pages/hero-items.png",
+                    "alt": "收购品类示意图",
+                    "title": "查看收购品类",
+                    "description": "查看金属锭、硬币与首饰等收购品类。"
+                },
+                {
+                    "key": "process",
+                    "route": "process",
+                    "image": "images/pages/hero-process.png",
+                    "alt": "交易流程示意图",
+                    "title": "查看交易流程",
+                    "description": "查看面向初次交易客户的六个步骤。"
+                },
+                {
+                    "key": "documents",
+                    "route": "process",
+                    "image": "images/pages/hero-contact.png",
+                    "alt": "所需文件示意图",
+                    "title": "确认所需材料",
+                    "description": "查看到店时所需的身份确认文件。"
+                },
+                {
+                    "key": "company",
+                    "route": "company",
+                    "image": "images/pages/kuka-storefront.webp",
+                    "alt": "KUKA门店入口",
+                    "title": "查看公司信息",
+                    "description": "查看门店信息、交通及许可信息。"
+                }
+            ]
+        },
+        "noscript": "切换价格卡需要JavaScript。价格和成色表仍可在初始HTML中查看。",
+        "type_group_label": "价格类型",
+        "type_pending": "该价格正在准备中，可公开后将在此处显示。"
+    },
+    "meta": {
+        "label": "收购参考价格",
+        "disclaimer": "显示价格会因行情、成色、重量、状态及交易条件而变动。"
+    },
+    "notes": [
+        "显示价格为参考值，实际收购价可能因行情、成色、重量、状态及交易条件而变化。",
+        "正式鉴定金额将在确认实物后提供。",
+        "本公司对于收购成交金额达到200万日元及以上的交易，不提供现金支付。将按照规定方式付款。",
+        "价格走势可通过图表查看。PDF可使用浏览器的打印功能保存。"
+    ],
+    "labels": {
+        "metals": {
+            "GOLD": {
+                "name": "金",
+                "unit": "日元/g"
+            },
+            "SILVER": {
+                "name": "银",
+                "unit": "日元/g"
+            },
+            "PLATINUM": {
+                "name": "铂",
+                "unit": "日元/g"
+            },
+            "PALLADIUM": {
+                "name": "钯",
+                "unit": "日元/g"
+            }
+        },
+        "grades": {
+            "K24": "K24",
+            "K22": "K22",
+            "K21.6": "K21.6",
+            "K20": "K20",
+            "K18": "K18",
+            "K14": "K14",
+            "K10": "K10",
+            "K9": "K9",
+            "SV1000": "Sv1000",
+            "SV950": "Sv950",
+            "SV925": "Sv925",
+            "SV900": "SV900",
+            "SV800": "SV800",
+            "Pt1000": "Pt1000",
+            "Pt950": "Pt950",
+            "Pt900": "Pt900",
+            "Pt850": "Pt850",
+            "Pd1000": "纯钯",
+            "Pd950": "Pd950",
+            "Pd900": "Pd900",
+            "Pd500": "Pd500",
+            "SV970": "Sv970",
+            "PD1000": "Pd1000",
+            "PD950": "Pd950",
+            "PD900": "Pd900",
+            "PD850": "Pd850"
+        }
+    },
+    "price_types": [
+        {
+            "code": "trade",
+            "label": "同业收购价",
+            "description": "向企业客户收购时的参考价格。",
+            "has_data": false
+        },
+        {
+            "code": "retail",
+            "label": "销售价格",
+            "description": "本公司销售时的参考价格。",
+            "has_data": false
+        },
+        {
+            "code": "consumer",
+            "label": "一般收购价",
+            "description": "向个人客户收购时的参考价格。",
+            "has_data": true
+        }
+    ],
+    "customs_guidance": {
+        "text": "为遵守法律并确保交易适当，对于疑似流通不正当的金条等物品，本公司可能拒绝收购。判断时会参考日本海关公开的《黄金走私图鉴》所载示例，并确认物品形状及取得途径等信息。",
+        "link_label": "查看日本海关《黄金走私图鉴》",
+        "url": "https://www.customs.go.jp/mizugiwa/gold/gold_photo.pdf"
+    }
+}

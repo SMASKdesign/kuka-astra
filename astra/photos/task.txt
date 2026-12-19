@@ -1,0 +1,9 @@
+Read batch.json in the current folder. It is a list of items with "id" and "prompt". For each item, in order:
+
+1. Generate exactly one image from its "prompt" with your built-in image generation tool. Send the prompt text as it is written, without shortening or rewriting it. Use the aspect ratio written at the end of the prompt. Use the highest quality the tool offers.
+2. Save the image into the images folder as <id>.png (for example images/item_coin.png). Keep the original resolution. Do not post-process, crop, resize or recolour the image.
+
+Do not change batch.json. Do not create any other files except the images and images/log.txt with one line per item: the id, a TAB, the saved file name, a TAB, and the pixel size of the image.
+If an image comes back with any visible text, letters, numbers, kanji, stamp, logo or watermark in it, or with people who are clearly not Japanese, generate that item once more and keep the better one.
+If image generation fails for an item, write the id, a TAB and FAILED, and continue with the next item.
+If image generation is not available to you at all, write "NO_IMAGE_TOOL" into images/log.txt and stop.

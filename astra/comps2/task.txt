@@ -1,0 +1,18 @@
+You are the art director and web designer for the top page of Kuka Precious Metals Japan (KUKA), a precious-metals buyer and jewellery shop in Kanda, Tokyo.
+
+The client looked at the current redesign (ref/current-home.jpg) and said, in Japanese: "全然お洒落が伝わらないつまらないHPだね" — it does not feel stylish at all, it is boring. They also said: do not change any wording.
+
+Your job: design a new top page that clearly feels stylish, like a jewellery brand's lookbook or a fashion magazine, not like a corporate template.
+
+Hard rules:
+- Every word on the page stays exactly as it is in ref/current-home.jpg, in the same section order (header, first view with headline / lead / 4 facts / 2 buttons / latest news line, today's prices for 4 metals with small charts, 4 reasons with photos, 6-step flow, items we buy with 6 photos, store + news, consultation band, footer). You may move things around inside a section, change size, direction (Japanese vertical writing is welcome), and layering. Do not add new sentences or slogans. Large decorative purity marks such as K24, K18, Pt950 are allowed because they appear in the site's price tables.
+- Use the shop's REAL photos as the stars: ref/IMG_0145.jpg (gold tennis bracelet sparkling on black velvet), ref/IMG_0146.jpg (same bracelet), ref/IMG_0150.jpg (K18WG rainbow eternity ring on black velvet), ref/IMG_0151.jpg (the ring on a white stand in the showcase), ref/shop-glass.jpg (the black-steel glass consultation room), ref/facade.jpg (the storefront). Crop them boldly (macro crops, full-bleed, overlapping at different scales). True colour, no tint.
+- Colours: achromatic grounds (deep velvet black, warm off-white), one hue only: gold. Colour otherwise comes only from the jewellery itself.
+- Type: Japanese bold Mincho is the star; thin Latin serif (Cormorant Garamond) for numbers and Latin. Big contrast between huge and small.
+- Avoid the "AI template" look: no icon circles, no stamps, no marquees, no pastel, no rows of identical cards, no section cut by flat colour bands or rules. Sections should flow into each other.
+- It must stay a real working site: price numbers must be easy to read; buttons must look like buttons.
+
+Deliver in ./images:
+1. comp-pc.png — the whole top page at desktop width (tall image).
+2. comp-sp.png — the phone first view and the prices block.
+Then write ./design-notes.md in Japanese: for each section, what you did and why it reads as stylish (short, concrete: sizes in px, which photo and which crop, vertical or horizontal, how sections overlap). Keep it under 60 lines. Do not edit anything outside this folder.

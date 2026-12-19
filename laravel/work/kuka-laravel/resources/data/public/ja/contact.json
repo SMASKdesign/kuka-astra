@@ -1,0 +1,184 @@
+{
+    "copy": {
+        "hero": {
+            "image": "images/pages/hero-contact-001.webp",
+            "alt": "スマートフォンを手に持ち、手帳とペンを机に置いた写真",
+            "eyebrow": "Contact",
+            "title": "お問い合わせ",
+            "lead": "貴金属のお取引とご来店に関する情報をご案内します。",
+            "width": 3840,
+            "height": 2160
+        },
+        "breadcrumb": "お問い合わせ",
+        "notice_title": "お問い合わせについて",
+        "notice_suffix": "内容によっては、ご返信までにお時間をいただく場合があります。",
+        "phone_title": "",
+        "phone_text": "",
+        "line_title": "",
+        "line_text": "",
+        "aside_aria": "お問い合わせに関する補足",
+        "aside_title": "その他のお問い合わせ方法",
+        "precheck_title": "お問い合わせの前にご確認ください",
+        "precheck_faq": "よくあるご質問はこちら",
+        "assurance_label": "お問い合わせの安心情報",
+        "noscript": "お問い合わせ画面の入力・確認にはJavaScriptが必要です。"
+    },
+    "meta": {
+        "notice": "いただいた内容は担当者が確認し、順次ご連絡いたします。"
+    },
+    "methods": [
+        {
+            "key": "line",
+            "mark": "LINE",
+            "title": "LINEで相談する",
+            "description": "公式LINEによる相談窓口",
+            "detail": ""
+        },
+        {
+            "key": "phone",
+            "mark": "TEL",
+            "title": "お電話で相談する",
+            "description": "その場でご相談いただけます",
+            "detail": ""
+        },
+        {
+            "key": "store",
+            "mark": "SHOP",
+            "title": "所在地・アクセス",
+            "description": "所在地と地図をご確認いただけます。",
+            "detail": ""
+        }
+    ],
+    "confirmed_address": "〒101-0054 東京都千代田区神田錦町1丁目14-13",
+    "hide_phone": true,
+    "precheck": [
+        "お取引の際は本人確認が必要です。",
+        "所在地と地図は会社情報ページでご確認いただけます。"
+    ],
+    "assurances": [
+        {
+            "mark": "LOCK",
+            "title": "プライバシーに配慮",
+            "description": "入力内容はお問い合わせ対応にのみ利用"
+        },
+        {
+            "mark": "SHOP",
+            "title": "初めての方も安心",
+            "description": "丁寧な案内を目指します"
+        }
+    ],
+    "customerTypes": [
+        {
+            "code": "individual",
+            "label": "個人"
+        },
+        {
+            "code": "corporate",
+            "label": "法人"
+        }
+    ],
+    "categories": [
+        {
+            "code": "items",
+            "label": "買取品目について"
+        },
+        {
+            "code": "visit",
+            "label": "ご来店について"
+        },
+        {
+            "code": "business",
+            "label": "法人・大量取引について"
+        },
+        {
+            "code": "privacy",
+            "label": "個人情報・開示等に関するお問い合わせ"
+        },
+        {
+            "code": "other",
+            "label": "その他"
+        }
+    ],
+    "fields": {
+        "customerType": {
+            "label": "お客様区分",
+            "required": true
+        },
+        "category": {
+            "label": "お問い合わせカテゴリ",
+            "required": true
+        },
+        "name": {
+            "label": "お名前",
+            "required": true
+        },
+        "company": {
+            "label": "会社名",
+            "required": false
+        },
+        "email": {
+            "label": "メールアドレス",
+            "required": true
+        },
+        "phone": {
+            "label": "電話番号",
+            "required": true
+        },
+        "message": {
+            "label": "お問い合わせ内容",
+            "required": true
+        }
+    },
+    "privacySummary": "ご入力いただいた情報は、プライバシーポリシーに基づき適切に取り扱います。",
+    "ui": {
+        "steps": {
+            "input": "入力",
+            "confirm": "確認",
+            "complete": "完了",
+            "aria": "お問い合わせの進行状況"
+        },
+        "required": "必須",
+        "optional": "任意",
+        "no_connection": "※ は必須項目になります",
+        "input_title": "お問い合わせフォーム",
+        "error_title": "入力内容をご確認ください",
+        "select": "選択してください",
+        "message_hint": "10文字以上でご入力ください。",
+        "privacy_label": "プライバシーポリシーを確認し、個人情報の取扱いに同意する",
+        "privacy_link": "プライバシーポリシー",
+        "privacy_consent_after": "を確認し、個人情報の取扱いに同意する",
+        "privacy_review_helper": "プライバシーポリシーを確認すると、同意欄を選択できます。",
+        "confirm_button": "入力内容を確認する",
+        "not_sent": "まだ送信されていません",
+        "confirm_title": "入力内容の確認",
+        "category_short": "カテゴリ",
+        "email_short": "メール",
+        "phone_short": "電話",
+        "message_short": "内容",
+        "none": "—",
+        "confirm_notice": "内容をご確認のうえ、送信してください。",
+        "edit": "修正する",
+        "complete_title": "お問い合わせを受け付けました",
+        "complete_text": "お問い合わせいただき、ありがとうございます。\n担当者より順次ご連絡いたします。",
+        "complete_notice": "内容を確認後、順次ご連絡します。",
+        "restart": "もう一度お問い合わせする",
+        "current_screen": "現在の画面：{step}",
+        "errors": {
+            "customerType": "お客様区分を選択してください。",
+            "category": "お問い合わせカテゴリを選択してください。",
+            "name": "お名前を入力してください。",
+            "email": "メールアドレスを入力してください。",
+            "email_format": "メールアドレスの形式を確認してください。",
+            "phone": "電話番号を入力してください。",
+            "phone_format": "電話番号の形式を確認してください。",
+            "message": "お問い合わせ内容を入力してください。",
+            "message_length": "お問い合わせ内容を10文字以上で入力してください。",
+            "privacy": "プライバシーポリシーを確認し、個人情報の取扱いに同意してください。"
+        },
+        "send_button": "この内容で送信する",
+        "sending": "送信しています…",
+        "send_failed": "送信できませんでした。しばらく時間をおいて、もう一度お試しください。",
+        "send_throttled": "送信が続いています。しばらく時間をおいてからお試しください。",
+        "send_disabled_notice": ""
+    }
+}

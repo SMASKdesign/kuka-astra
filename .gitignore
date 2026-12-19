@@ -1,0 +1,20 @@
+# 外部の部品（入れ直せるもの）
+node_modules/
+vendor/
+.next/
+# 本番のコピー（.env と本番データベースを含むので絶対に入れない）
+laravel/orig/
+# 設定の秘密・データベース
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-journal
+*.sql
+laravel/work/local/
+# 実行中にできるもの（ログ・セッション・アップロードされたファイル）
+laravel/work/kuka-laravel/storage/
+laravel/work/public_html/storage/
+*.log
+# 手元の確認用サーバー（暗号の鍵が書いてあるので入れない）
+laravel/work/tools/serve.cmd

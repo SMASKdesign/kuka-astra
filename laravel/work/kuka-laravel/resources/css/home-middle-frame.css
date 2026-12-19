@@ -1,0 +1,135 @@
+/* Measured outer section heights before the reference rebuild.
+   Fluid minimums preserve the frame, but never clip longer translated content. */
+@media (max-width: 600px) {
+    html[lang="ja"] #home-middle .home-visual-prices { --middle-section-floor: calc(2231.942906px + -12.857143vw); }
+    html[lang="ja"] #home-middle .home-visual-reasons { --middle-section-floor: calc(1352.143276px + 289.809454vw); }
+    html[lang="ja"] #home-middle .home-visual-process { --middle-section-floor: calc(1816.428641px + -69.238107vw); }
+    html[lang="ja"] #home-middle .home-visual-items { --middle-section-floor: calc(476.785784px + 73.827369vw); }
+    html[lang="ja"] #home-middle .home-visual-information { --middle-section-floor: 586.0000px; --middle-store-photo-height: 300.0000px; }
+    html[lang="en"] #home-middle .home-visual-prices { --middle-section-floor: calc(2211.600464px + -28.000081vw); }
+    html[lang="en"] #home-middle .home-visual-reasons { --middle-section-floor: calc(1336.714286px + 292.380952vw); }
+    html[lang="en"] #home-middle .home-visual-process { --middle-section-floor: calc(1758.199794px + -50.666620vw); }
+    html[lang="en"] #home-middle .home-visual-items { --middle-section-floor: calc(577.100037px + 66.875000vw); }
+    html[lang="en"] #home-middle .home-visual-information { --middle-section-floor: calc(763.314287px + -25.619042vw); --middle-store-photo-height: calc(453.714338px + -25.619056vw); }
+    html[lang|="zh"] #home-middle .home-visual-prices { --middle-section-floor: calc(2093.742833px + -12.857143vw); }
+    html[lang|="zh"] #home-middle .home-visual-reasons { --middle-section-floor: calc(845.285714px + 374.285714vw); }
+    html[lang|="zh"] #home-middle .home-visual-process { --middle-section-floor: 1401.0000px; }
+    html[lang|="zh"] #home-middle .home-visual-items { --middle-section-floor: calc(371.814253px + 96.589297vw); }
+    html[lang|="zh"] #home-middle .home-visual-information { --middle-section-floor: 609.6000px; --middle-store-photo-height: 300.0000px; }
+    html[lang="ko"] #home-middle .home-visual-prices { --middle-section-floor: calc(2150.314750px + -22.285796vw); }
+    html[lang="ko"] #home-middle .home-visual-reasons { --middle-section-floor: calc(997.285575px + 348.952404vw); }
+    html[lang="ko"] #home-middle .home-visual-process { --middle-section-floor: calc(1705.000070px + -50.666678vw); }
+    html[lang="ko"] #home-middle .home-visual-items { --middle-section-floor: calc(448.957110px + 83.732154vw); }
+    html[lang="ko"] #home-middle .home-visual-information { --middle-section-floor: 609.6000px; --middle-store-photo-height: 300.0000px; }
+    html[lang] #home-middle .home-visual-section { --middle-section-floor: 0px; }
+}
+@media (min-width: 601px) and (max-width: 819.99px) {
+    html[lang="ja"] #home-middle .home-visual-prices { --middle-section-floor: calc(1488.172275px + -38.899049vw); }
+    html[lang="ja"] #home-middle .home-visual-reasons { --middle-section-floor: calc(921.176104px + 74.954140vw); }
+    html[lang="ja"] #home-middle .home-visual-process { --middle-section-floor: 717.0000px; }
+    html[lang="ja"] #home-middle .home-visual-items { --middle-section-floor: calc(489.246272px + 27.155941vw); }
+    html[lang="ja"] #home-middle .home-visual-information { --middle-section-floor: 630.0000px; --middle-store-photo-height: 300.0000px; }
+    html[lang="en"] #home-middle .home-visual-prices { --middle-section-floor: calc(1388.146881px + -25.871571vw); }
+    html[lang="en"] #home-middle .home-visual-reasons { --middle-section-floor: calc(793.524154px + 93.532121vw); }
+    html[lang="en"] #home-middle .home-visual-process { --middle-section-floor: calc(1010.394495px + -35.779817vw); }
+    html[lang="en"] #home-middle .home-visual-items { --middle-section-floor: calc(622.405712px + 14.770648vw); }
+    html[lang="en"] #home-middle .home-visual-information { --middle-section-floor: calc(805.563202px + -18.532093vw); --middle-store-photo-height: calc(451.963280px + -18.532107vw); }
+    html[lang|="zh"] #home-middle .home-visual-prices { --middle-section-floor: calc(1256.697248px + -17.889908vw); }
+    html[lang|="zh"] #home-middle .home-visual-reasons { --middle-section-floor: calc(562.207548px + 112.706400vw); }
+    html[lang|="zh"] #home-middle .home-visual-process { --middle-section-floor: 717.0000px; }
+    html[lang|="zh"] #home-middle .home-visual-items { --middle-section-floor: calc(352.332364px + 47.706422vw); }
+    html[lang|="zh"] #home-middle .home-visual-information { --middle-section-floor: 653.6000px; --middle-store-photo-height: 300.0000px; }
+    html[lang="ko"] #home-middle .home-visual-prices { --middle-section-floor: calc(1256.697248px + -17.889908vw); }
+    html[lang="ko"] #home-middle .home-visual-reasons { --middle-section-floor: calc(772.724104px + 90.045838vw); }
+    html[lang="ko"] #home-middle .home-visual-process { --middle-section-floor: 717.0000px; }
+    html[lang="ko"] #home-middle .home-visual-items { --middle-section-floor: calc(352.332364px + 47.706422vw); }
+    html[lang="ko"] #home-middle .home-visual-information { --middle-section-floor: 653.6000px; --middle-store-photo-height: 300.0000px; }
+}
+@media (min-width: 820px) and (max-width: 1100px) {
+    html[lang="ja"] #home-middle .home-visual-prices { --middle-section-floor: calc(1190.286002px + -2.571455vw); }
+    html[lang="ja"] #home-middle .home-visual-reasons { --middle-section-floor: calc(613.300049px + 112.500000vw); }
+    html[lang="ja"] #home-middle .home-visual-process { --middle-section-floor: 717.0000px; }
+    html[lang="ja"] #home-middle .home-visual-items { --middle-section-floor: calc(74.155273px + 77.776794vw); }
+    html[lang="ja"] #home-middle .home-visual-information { --middle-section-floor: 630.0000px; --middle-store-photo-height: 300.0000px; }
+    html[lang="en"] #home-middle .home-visual-prices { --middle-section-floor: calc(1361.085571px + -22.571411vw); }
+    html[lang="en"] #home-middle .home-visual-reasons { --middle-section-floor: calc(855.007071px + 86.035723vw); }
+    html[lang="en"] #home-middle .home-visual-process { --middle-section-floor: 717.0000px; }
+    html[lang="en"] #home-middle .home-visual-items { --middle-section-floor: calc(184.826917px + 68.133915vw); }
+    html[lang="en"] #home-middle .home-visual-information { --middle-section-floor: 653.6000px; --middle-store-photo-height: 300.0000px; }
+    html[lang|="zh"] #home-middle .home-visual-prices { --middle-section-floor: calc(1131.085571px + -2.571411vw); }
+    html[lang|="zh"] #home-middle .home-visual-reasons { --middle-section-floor: calc(563.900024px + 112.500000vw); }
+    html[lang|="zh"] #home-middle .home-visual-process { --middle-section-floor: 717.0000px; }
+    html[lang|="zh"] #home-middle .home-visual-items { --middle-section-floor: calc(184.826917px + 68.133915vw); }
+    html[lang|="zh"] #home-middle .home-visual-information { --middle-section-floor: 653.6000px; --middle-store-photo-height: 300.0000px; }
+    html[lang="ko"] #home-middle .home-visual-prices { --middle-section-floor: calc(1131.085571px + -2.571411vw); }
+    html[lang="ko"] #home-middle .home-visual-reasons { --middle-section-floor: calc(660.935547px + 103.678589vw); }
+    html[lang="ko"] #home-middle .home-visual-process { --middle-section-floor: 717.0000px; }
+    html[lang="ko"] #home-middle .home-visual-items { --middle-section-floor: calc(184.826917px + 68.133915vw); }
+    html[lang="ko"] #home-middle .home-visual-information { --middle-section-floor: 653.6000px; --middle-store-photo-height: 300.0000px; }
+}
+@media (min-width: 1101px) and (max-width: 1439.99px) {
+    html[lang="ja"] #home-middle .home-visual-prices { --middle-section-floor: calc(759.083025px + -0.406805vw); }
+    html[lang="ja"] #home-middle .home-visual-reasons { --middle-section-floor: calc(452.537086px + 6.889786vw); }
+    html[lang="ja"] #home-middle .home-visual-process { --middle-section-floor: calc(420.690828px + 3.476331vw); }
+    html[lang="ja"] #home-middle .home-visual-items { --middle-section-floor: calc(318.978145px + 14.911241vw); }
+    html[lang="ja"] #home-middle .home-visual-information { --middle-section-floor: 420.0000px; --middle-store-photo-height: 300.0000px; }
+    html[lang="en"] #home-middle .home-visual-prices { --middle-section-floor: calc(804.240437px + -4.903850vw); }
+    html[lang="en"] #home-middle .home-visual-reasons { --middle-section-floor: calc(423.736968px + 6.889795vw); }
+    html[lang="en"] #home-middle .home-visual-process { --middle-section-floor: calc(619.762932px + -10.014786vw); }
+    html[lang="en"] #home-middle .home-visual-items { --middle-section-floor: calc(419.010177px + 8.284015vw); }
+    html[lang="en"] #home-middle .home-visual-information { --middle-section-floor: calc(656.875766px + -16.449706vw); --middle-store-photo-height: calc(536.875766px + -16.449706vw); }
+    html[lang|="zh"] #home-middle .home-visual-prices { --middle-section-floor: calc(618.713757px + 7.285503vw); }
+    html[lang|="zh"] #home-middle .home-visual-reasons { --middle-section-floor: calc(399.036956px + 6.889795vw); }
+    html[lang|="zh"] #home-middle .home-visual-process { --middle-section-floor: calc(420.690828px + 3.476331vw); }
+    html[lang|="zh"] #home-middle .home-visual-items { --middle-section-floor: calc(323.578120px + 14.911241vw); }
+    html[lang|="zh"] #home-middle .home-visual-information { --middle-section-floor: 420.0000px; --middle-store-photo-height: 300.0000px; }
+    html[lang="ko"] #home-middle .home-visual-prices { --middle-section-floor: calc(618.713757px + 7.285503vw); }
+    html[lang="ko"] #home-middle .home-visual-reasons { --middle-section-floor: calc(423.736968px + 6.889795vw); }
+    html[lang="ko"] #home-middle .home-visual-process { --middle-section-floor: calc(420.690828px + 3.476331vw); }
+    html[lang="ko"] #home-middle .home-visual-items { --middle-section-floor: calc(323.578120px + 14.911241vw); }
+    html[lang="ko"] #home-middle .home-visual-information { --middle-section-floor: 420.0000px; --middle-store-photo-height: 300.0000px; }
+}
+@media (min-width: 1440px) and (max-width: 1919.99px) {
+    html[lang="ja"] #home-middle .home-visual-prices { --middle-section-floor: calc(749.100037px + 0.286458vw); }
+    html[lang="ja"] #home-middle .home-visual-reasons { --middle-section-floor: calc(551.000000px + 0.052083vw); }
+    html[lang="ja"] #home-middle .home-visual-process { --middle-section-floor: calc(470.000000px + 0.052083vw); }
+    html[lang="ja"] #home-middle .home-visual-items { --middle-section-floor: calc(532.950012px + 0.052083vw); }
+    html[lang="ja"] #home-middle .home-visual-information { --middle-section-floor: 420.0000px; --middle-store-photo-height: 300.0000px; }
+    html[lang="en"] #home-middle .home-visual-prices { --middle-section-floor: calc(729.500000px + 0.286458vw); }
+    html[lang="en"] #home-middle .home-visual-reasons { --middle-section-floor: calc(522.200012px + 0.052083vw); }
+    html[lang="en"] #home-middle .home-visual-process { --middle-section-floor: calc(474.800018px + 0.052083vw); }
+    html[lang="en"] #home-middle .home-visual-items { --middle-section-floor: calc(537.549988px + 0.052083vw); }
+    html[lang="en"] #home-middle .home-visual-information { --middle-section-floor: 420.0000px; --middle-store-photo-height: 300.0000px; }
+    html[lang|="zh"] #home-middle .home-visual-prices { --middle-section-floor: calc(719.500000px + 0.286458vw); }
+    html[lang|="zh"] #home-middle .home-visual-reasons { --middle-section-floor: calc(497.500000px + 0.052083vw); }
+    html[lang|="zh"] #home-middle .home-visual-process { --middle-section-floor: calc(470.000000px + 0.052083vw); }
+    html[lang|="zh"] #home-middle .home-visual-items { --middle-section-floor: calc(537.549988px + 0.052083vw); }
+    html[lang|="zh"] #home-middle .home-visual-information { --middle-section-floor: 420.0000px; --middle-store-photo-height: 300.0000px; }
+    html[lang="ko"] #home-middle .home-visual-prices { --middle-section-floor: calc(719.500000px + 0.286458vw); }
+    html[lang="ko"] #home-middle .home-visual-reasons { --middle-section-floor: calc(522.200012px + 0.052083vw); }
+    html[lang="ko"] #home-middle .home-visual-process { --middle-section-floor: calc(470.000000px + 0.052083vw); }
+    html[lang="ko"] #home-middle .home-visual-items { --middle-section-floor: calc(537.549988px + 0.052083vw); }
+    html[lang="ko"] #home-middle .home-visual-information { --middle-section-floor: 420.0000px; --middle-store-photo-height: 300.0000px; }
+}
+@media (min-width: 1920px) {
+    html[lang="ja"] #home-middle .home-visual-prices { --middle-section-floor: 754.6000px; }
+    html[lang="ja"] #home-middle .home-visual-reasons { --middle-section-floor: 552.0000px; }
+    html[lang="ja"] #home-middle .home-visual-process { --middle-section-floor: 471.0000px; }
+    html[lang="ja"] #home-middle .home-visual-items { --middle-section-floor: 533.9500px; }
+    html[lang="ja"] #home-middle .home-visual-information { --middle-section-floor: 420.0000px; --middle-store-photo-height: 300.0000px; }
+    html[lang="en"] #home-middle .home-visual-prices { --middle-section-floor: 735.0000px; }
+    html[lang="en"] #home-middle .home-visual-reasons { --middle-section-floor: 523.2000px; }
+    html[lang="en"] #home-middle .home-visual-process { --middle-section-floor: 475.8000px; }
+    html[lang="en"] #home-middle .home-visual-items { --middle-section-floor: 538.5500px; }
+    html[lang="en"] #home-middle .home-visual-information { --middle-section-floor: 420.0000px; --middle-store-photo-height: 300.0000px; }
+    html[lang|="zh"] #home-middle .home-visual-prices { --middle-section-floor: 725.0000px; }
+    html[lang|="zh"] #home-middle .home-visual-reasons { --middle-section-floor: 498.5000px; }
+    html[lang|="zh"] #home-middle .home-visual-process { --middle-section-floor: 471.0000px; }
+    html[lang|="zh"] #home-middle .home-visual-items { --middle-section-floor: 538.5500px; }
+    html[lang|="zh"] #home-middle .home-visual-information { --middle-section-floor: 420.0000px; --middle-store-photo-height: 300.0000px; }
+    html[lang="ko"] #home-middle .home-visual-prices { --middle-section-floor: 725.0000px; }
+    html[lang="ko"] #home-middle .home-visual-reasons { --middle-section-floor: 523.2000px; }
+    html[lang="ko"] #home-middle .home-visual-process { --middle-section-floor: 471.0000px; }
+    html[lang="ko"] #home-middle .home-visual-items { --middle-section-floor: 538.5500px; }
+    html[lang="ko"] #home-middle .home-visual-information { --middle-section-floor: 420.0000px; --middle-store-photo-height: 300.0000px; }
+}

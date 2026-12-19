@@ -1,0 +1,25 @@
+You are the web designer for a redesign of the website of Kuka Precious Metals Japan (KUKA), a precious-metals buyer and jewellery shop in Kanda, Tokyo.
+
+Read ../brief.md first (it is in Japanese). It is the art direction from the art director: the one idea of the site ("見える査定": the price is shown openly as a formula, 品位 x 重さ = 参考額, like the shop's black-steel glass consultation room where everything is visible), the colours, the type and the three things taken from reference sites. Follow it strictly. Look at the shop photos in the ref folder (facade.jpg, glass-1400.png) and the logo (kuka-logo.png).
+
+The top page must keep ALL of these sections, in this order:
+1. Header: logo, nav (トップ / 相場情報 / 買取品目 / お取引の流れ / 会社情報 / お知らせ / お問い合わせ), language switch.
+2. First view: small lead "国内外の貴金属市場を見据え、透明性のある取引を", big headline "金・銀・プラチナ・パラジウムの貴金属取引を、確かな基準で", "Kuka Precious Metals Japan", 4 short facts (査定料・キャンセル料無料 / 公表相場をもとに価格を更新 / LINEで事前相談 / 個人・法人のお取引に対応), two buttons (買取について相談する / LINEで事前相談する), and the live formula calculator: [metal + purity] x [grams] = [reference amount in yen].
+3. 本日の買取参考価格: four metals 金 20,860 / 銀 241 / プラチナ 7,328 / パラジウム 4,765 円/g with change vs yesterday and a 7-day line; switch between 事業者様向け買取価格 / 一般買取価格 / 販売価格; purity table (K24 ... K8).
+4. 安心してご相談いただける理由 (4 reasons).
+5. 買取の流れ (6 steps: ご来店・ご相談 / 受付 / 査定 / 金額のご提示 / 本人確認 / お支払い).
+6. 買取できるもの (地金・インゴット / コイン・メダル / ジュエリー・アクセサリー / 貴金属製品 / スクラップ・工業用素材).
+7. 店舗のご案内 (real shop photos).
+8. お知らせ (one item: 2026.09.25 店舗開店のお知らせ).
+9. Closing call to action "まずはお気軽にご相談ください。" with the two buttons.
+10. Footer with the site map, address, phone 03-6281-7231, hours 10:00-17:00.
+
+Do this:
+A. Write design-notes.md (in Japanese) describing, section by section, your layout for desktop (1440 px wide) and phone (375 px wide): grid and columns, where the big headings and the giant thin Latin words go, which background pattern taken from the shop materials each section uses (faceted amber wall, hexagon carved wood, herringbone floor, white wainscot moulding frames, black steel mullions), how sections change into each other without visible seams or colour bands, and type sizes in px. Be concrete and decisive; no options.
+B. With your built-in image generation tool, generate two design comp images of the top page that match your notes:
+   - images/comp-pc.png : the whole desktop top page as one tall image (portrait, about 1:3 if possible, otherwise 9:16).
+   - images/comp-sp.png : the first view and price section on a phone, portrait 9:16.
+   In the comps, render Japanese body text as neat grey lines; only the big Latin words and the price numbers need to be legible. Use the real shop look (black steel glass room, amber faceted wall) for photo areas.
+C. Write images/log.txt with one line per image: file name, a TAB, pixel size.
+
+Do not create any other files. Do not edit brief.md.

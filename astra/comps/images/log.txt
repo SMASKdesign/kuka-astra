@@ -1,0 +1,2 @@
+comp-pc.png	724x2172
+comp-sp.png	941x1672

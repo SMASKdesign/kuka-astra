@@ -1,0 +1,123 @@
+/* Original ZIP assets; crop only the decorative layers, never page content. */
+@media screen {
+    .hq-scene--process {
+        --hq-image: url('/images/pages/process-background-hq-2x-20260917.webp');
+        --hq-fit-ratio: 3.648889;
+        --hq-body-crop: -37.751678%;
+    }
+    .hq-scene--company {
+        --hq-image: url('/images/pages/company-background-hq-2x-20260917.webp');
+        --hq-fit-ratio: 2.194286;
+        --hq-body-crop: -83.732057%;
+    }
+    .hq-scene--news {
+        --hq-image: url('/images/pages/news-background-hq-2x-20260917.webp');
+        --hq-fit-ratio: 2.745455;
+        --hq-body-crop: -57.291667%;
+    }
+    .hq-scene--contact {
+        --hq-image: url('/images/pages/contact-background-hq-2x-20260917.webp');
+        --hq-fit-ratio: 3.376316;
+        --hq-body-crop: -42.081949%;
+    }
+    .hq-scene,
+    .hq-body { background: #faf6ee; }
+    .hq-body { position: relative; isolation: isolate; }
+    .hq-body__image {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        z-index: -1;
+        pointer-events: none;
+    }
+    .hq-body__image::before {
+        content: '';
+        position: absolute;
+        inset: var(--hq-body-crop) 0 0;
+        background: var(--hq-image) center bottom / cover no-repeat;
+    }
+    .hq-body__image::after {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 40px;
+        background: linear-gradient(#faf6ee, transparent);
+    }
+    body[data-page][data-locale] .hq-scene .page-hero {
+        position: relative;
+        min-height: 0;
+        padding: 0;
+        background: #faf6ee;
+        overflow: hidden;
+        isolation: isolate;
+    }
+    body[data-page][data-locale] .hq-scene .page-hero__inner {
+        min-height: clamp(340px, 37vw, 710px);
+        display: flex;
+        align-items: center;
+        padding-block: 48px;
+    }
+    body[data-page][data-locale] .hq-scene .page-hero__content {
+        position: relative;
+        z-index: 2;
+        width: 56%;
+        max-width: 780px;
+        padding: 0 0 24px;
+        background: none;
+    }
+    body[data-page][data-locale] .hq-scene .page-hero__image {
+        inset: 0 0 auto;
+        width: 100%;
+        max-width: none;
+        height: auto;
+        max-height: none;
+        object-fit: contain;
+        object-position: right top;
+        filter: none;
+        mask-image: none;
+    }
+    body[data-page][data-locale] .hq-scene .page-hero::after {
+        background: linear-gradient(to bottom, transparent calc(100% - 40px), #faf6ee);
+    }
+    body[data-page][data-locale] .hq-body > section {
+        background: transparent;
+    }
+    body[data-page="company"][data-locale] .hq-body > .company-rebuild-overview {
+        background: #fff;
+    }
+}
+@media screen and (max-width: 600px) {
+    body[data-page][data-locale] .hq-scene .page-hero__inner {
+        width: 100%;
+        min-height: 0;
+        display: grid;
+        align-content: start;
+        padding: 42vw 16px 32px;
+    }
+    body[data-page][data-locale] .hq-scene .page-hero__content {
+        width: 100%;
+        max-width: none;
+        padding: 26px 0 0;
+    }
+    body[data-page][data-locale] .hq-scene .page-hero__image {
+        height: auto;
+    }
+    body[data-page][data-locale] .hq-scene .page-hero::after {
+        background: linear-gradient(to bottom, transparent max(0px, calc(56.25vw - 28px)), #faf6ee calc(56.25vw + 20px));
+    }
+}
+@media print {
+    .hq-scene,
+    .hq-body { display: contents; }
+    .hq-body__image { display: none !important; }
+}
+
+/* Keep the WebP declaration above as the fallback for unsupported image-set/type. */
+@supports (background-image: image-set(url('/images/pages/company-background-hq-2x-20260917.avif') type('image/avif'), url('/images/pages/company-background-hq-2x-20260917.webp') type('image/webp'))) {
+    @media screen {
+        .hq-scene--company { --hq-image: image-set(url('/images/pages/company-background-hq-2x-20260917.avif') type('image/avif'), url('/images/pages/company-background-hq-2x-20260917.webp') type('image/webp')); }
+        .hq-scene--contact { --hq-image: image-set(url('/images/pages/contact-background-hq-2x-20260917.avif') type('image/avif'), url('/images/pages/contact-background-hq-2x-20260917.webp') type('image/webp')); }
+        .hq-scene--news { --hq-image: image-set(url('/images/pages/news-background-hq-2x-20260917.avif') type('image/avif'), url('/images/pages/news-background-hq-2x-20260917.webp') type('image/webp')); }
+        .hq-scene--process { --hq-image: image-set(url('/images/pages/process-background-hq-2x-20260917.avif') type('image/avif'), url('/images/pages/process-background-hq-2x-20260917.webp') type('image/webp')); }
+    }
+}

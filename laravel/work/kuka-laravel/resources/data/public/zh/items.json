@@ -1,0 +1,156 @@
+{
+    "copy": {
+        "hero": {
+            "image": "images/pages/hero-items-001.webp",
+            "alt": "戒指、项链、耳环与手链的陈列照片",
+            "eyebrow": "Purchase categories",
+            "title": "收购品类",
+            "lead": "细致确认各类贵金属，并根据成色、重量及状态进行评估。",
+            "width": 3840,
+            "height": 2160
+        },
+        "breadcrumb": "收购品类",
+        "assurance_label": "收购服务说明",
+        "categories_eyebrow": "Categories",
+        "categories_title": "可收购的贵金属",
+        "categories_lead": "金属锭、硬币、珠宝、制品、废料及工业材料均会逐件确认。",
+        "unavailable_eyebrow": "Unavailable",
+        "unavailable_title": "无法受理的物品",
+        "review_eyebrow": "Needs review",
+        "review_title": "需事先确认的物品",
+        "faq_eyebrow": "FAQ",
+        "faq_title": "收购品类常见问题",
+        "bottom_title": "安心咨询"
+    },
+    "assurances": [
+        {
+            "mark": "¥0",
+            "title": "鉴定费与取消费",
+            "description": "咨询免费"
+        },
+        {
+            "mark": "UP",
+            "title": "价格信息",
+            "description": "依行情更新"
+        },
+        {
+            "mark": "DAY",
+            "title": "付款方式",
+            "description": "本公司对于收购成交金额达到200万日元及以上的交易，不提供现金支付。"
+        },
+        {
+            "mark": "MIX",
+            "title": "零散物品",
+            "description": "可一并确认"
+        }
+    ],
+    "categories": [
+        {
+            "id": "ingot",
+            "name": "贵金属条块与金属锭",
+            "mark": "01",
+            "description": "确认黄金、白银、铂金、钯金等贵金属条块与金属锭。",
+            "note": "确认品牌与刻印",
+            "image": "images/pages/items/01_ingot.png",
+            "alt": "贵金属条块与金属锭",
+            "icon": "ingot",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "id": "coin-medal",
+            "name": "硬币与纪念章",
+            "mark": "02",
+            "description": "逐件确认金币、银币、纪念币、海外硬币及纪念章。",
+            "note": "单件也可咨询",
+            "image": "images/pages/items/02_coin_medal.png",
+            "alt": "硬币与纪念章",
+            "icon": "coin",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "id": "jewelry",
+            "name": "珠宝首饰与配饰",
+            "mark": "03",
+            "description": "逐件确认戒指、项链、耳环及手链等首饰。",
+            "note": "确认材质与成色",
+            "image": "images/pages/items/kuka-necklace-macro.webp",
+            "alt": "项链上成排宝石的切面与镶座特写",
+            "icon": "jewelry",
+            "width": 1280,
+            "height": 960
+        },
+        {
+            "id": "silver-precious-products",
+            "name": "银制品与贵金属制品",
+            "mark": "04",
+            "description": "确认银器、餐具、摆件等各类贵金属制品。",
+            "note": "确认材质与成色",
+            "image": "images/pages/items/04_silver_precious_products.png",
+            "alt": "银制品与贵金属制品",
+            "icon": "tableware",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "id": "broken-scrap",
+            "name": "破损贵金属与废料",
+            "mark": "05",
+            "description": "断裂的链条、变形的戒指、单只耳环、零件及边角料也可确认。",
+            "note": "破损物品也可咨询",
+            "image": "images/pages/items/05_broken_scrap.png",
+            "alt": "破损贵金属与废料",
+            "icon": "scrap",
+            "width": 1448,
+            "height": 1086
+        },
+        {
+            "id": "industrial-materials",
+            "name": "工业用材料",
+            "mark": "06",
+            "description": "可就含贵金属的板材、线材、零件及加工余料进行咨询。",
+            "note": "企业及大批量请提前咨询",
+            "image": "images/pages/items/06_industrial_materials.png",
+            "alt": "工业用材料",
+            "icon": "scrap",
+            "width": 1448,
+            "height": 1086
+        }
+    ],
+    "unavailable": [
+        "无法确认所有权的物品",
+        "依法限制交易的物品",
+        "无法安全确认或保管的物品",
+        "部分无法确认真伪或材质的物品"
+    ],
+    "needsReview": [
+        "无刻印物品",
+        "含配件或混合材质的物品",
+        "大型或特殊形状物品",
+        "企业或大批量到店"
+    ],
+    "faq": [],
+    "bottomAssurances": [
+        {
+            "mark": "¥0",
+            "title": "咨询费用",
+            "description": "咨询无需付费"
+        },
+        {
+            "mark": "DAY",
+            "title": "付款条件",
+            "description": "本公司对于收购成交金额达到200万日元及以上的交易，不提供现金支付。"
+        },
+        {
+            "mark": "INFO",
+            "title": "清晰说明",
+            "description": "认真说明确认内容"
+        },
+        {
+            "mark": "LOCK",
+            "title": "重视隐私",
+            "description": "妥善管理个人信息"
+        }
+    ]
+}

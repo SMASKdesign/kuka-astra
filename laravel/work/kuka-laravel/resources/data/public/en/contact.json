@@ -1,0 +1,184 @@
+{
+    "copy": {
+        "hero": {
+            "image": "images/pages/hero-contact-001.webp",
+            "alt": "A hand holding a smartphone, with a notebook and pen on the desk",
+            "eyebrow": "Contact",
+            "title": "Contact",
+            "lead": "For consultations, questions or appraisal requests, please use the form below.",
+            "width": 3840,
+            "height": 2160
+        },
+        "breadcrumb": "Contact",
+        "notice_title": "About enquiries",
+        "notice_suffix": "Depending on the content, a reply may take some time.",
+        "phone_title": "Telephone",
+        "phone_text": "You can also consult us by telephone.",
+        "line_title": "LINE",
+        "line_text": "You can also consult us simply by sending photos on LINE.",
+        "aside_aria": "Additional contact information",
+        "aside_title": "Other contact methods",
+        "precheck_title": "Before contacting us",
+        "precheck_faq": "See common questions",
+        "assurance_label": "Contact assurances",
+        "noscript": "JavaScript is required for the contact input and confirmation screens."
+    },
+    "meta": {
+        "notice": "We review every enquiry and reply in turn."
+    },
+    "methods": [
+        {
+            "key": "line",
+            "mark": "LINE",
+            "title": "Consult via LINE",
+            "description": "Official LINE consultation desk",
+            "detail": ""
+        },
+        {
+            "key": "phone",
+            "mark": "TEL",
+            "title": "Consult by telephone",
+            "description": "Speak with us directly",
+            "detail": ""
+        },
+        {
+            "key": "store",
+            "mark": "SHOP",
+            "title": "Location & access",
+            "description": "View our location and map.",
+            "detail": ""
+        }
+    ],
+    "precheck": [
+        "Identity verification is required for transactions.",
+        "Please see the Company page for the address and map."
+    ],
+    "assurances": [
+        {
+            "mark": "LOCK",
+            "title": "Privacy conscious",
+            "description": "Information is used only to respond to your enquiry"
+        },
+        {
+            "mark": "SHOP",
+            "title": "Welcoming first-time customers",
+            "description": "We aim to provide clear guidance"
+        }
+    ],
+    "customerTypes": [
+        {
+            "code": "individual",
+            "label": "Individual"
+        },
+        {
+            "code": "corporate",
+            "label": "Business"
+        }
+    ],
+    "categories": [
+        {
+            "code": "items",
+            "label": "Items for purchase"
+        },
+        {
+            "code": "visit",
+            "label": "Visiting the store"
+        },
+        {
+            "code": "business",
+            "label": "Corporate or high-volume transactions"
+        },
+        {
+            "code": "privacy",
+            "label": "Personal information and disclosure requests"
+        },
+        {
+            "code": "other",
+            "label": "Other"
+        }
+    ],
+    "fields": {
+        "customerType": {
+            "label": "Customer type",
+            "required": true
+        },
+        "category": {
+            "label": "Contact category",
+            "required": true
+        },
+        "name": {
+            "label": "Name",
+            "required": true
+        },
+        "company": {
+            "label": "Company",
+            "required": false
+        },
+        "email": {
+            "label": "Email",
+            "required": true
+        },
+        "phone": {
+            "label": "Telephone",
+            "required": true
+        },
+        "message": {
+            "label": "Message",
+            "required": true
+        }
+    },
+    "privacySummary": "Your details are used only to respond to this enquiry.",
+    "ui": {
+        "steps": {
+            "input": "Input",
+            "confirm": "Confirm",
+            "complete": "Complete",
+            "aria": "Contact progress"
+        },
+        "required": "Required",
+        "optional": "Optional",
+        "no_connection": "* Required fields",
+        "input_title": "Contact form",
+        "error_title": "Please review the form",
+        "select": "Please select",
+        "message_hint": "Enter at least 10 characters.",
+        "privacy_label": "I agree to how my details are handled",
+        "confirm_button": "Review the form",
+        "not_sent": "Not sent yet",
+        "confirm_title": "Review your input",
+        "category_short": "Category",
+        "email_short": "Email",
+        "phone_short": "Telephone",
+        "message_short": "Message",
+        "none": "—",
+        "confirm_notice": "Please check the details and send.",
+        "edit": "Edit",
+        "complete_title": "Your enquiry has been received",
+        "complete_text": "Thank you for your enquiry.\nA member of staff will contact you in turn.",
+        "complete_notice": "If your enquiry is urgent, you can also reach us by telephone or LINE.",
+        "restart": "Send another enquiry",
+        "current_screen": "Current screen: {step}",
+        "errors": {
+            "customerType": "Select a customer type.",
+            "category": "Select a contact category.",
+            "name": "Enter your name.",
+            "email": "Enter your email address.",
+            "email_format": "Check the email format.",
+            "phone": "Enter a telephone number.",
+            "phone_format": "Check the telephone format.",
+            "message": "Enter a message.",
+            "message_length": "Enter at least 10 characters.",
+            "privacy": "Please agree to how your details are handled."
+        },
+        "send_button": "Send this enquiry",
+        "sending": "Sending…",
+        "send_failed": "The enquiry could not be sent. Please wait a moment and try again.",
+        "send_throttled": "Too many attempts. Please wait a while before trying again.",
+        "send_disabled_notice": "This form is currently not accepting submissions.",
+        "privacy_link": "",
+        "privacy_consent_after": "",
+        "privacy_review_helper": ""
+    },
+    "confirmed_address": "〒101-0054 東京都千代田区神田錦町1丁目14-13",
+    "hide_phone": true
+}

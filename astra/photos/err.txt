@@ -1,0 +1,584 @@
+OpenAI Codex v0.179.0
+--------
+workdir: C:\Users\panda\新しいフォルダー\kuka-astra\astra\photos
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2876f-55f2-7d12-b17d-b0d4f77ed1bc
+--------
+user
+Read batch.json in the current folder. It is a list of items with "id" and "prompt". For each item, in order:
+
+1. Generate exactly one image from its "prompt" with your built-in image generation tool. Send the prompt text as it is written, without shortening or rewriting it. Use the aspect ratio written at the end of the prompt. Use the highest quality the tool offers.
+2. Save the image into the images folder as <id>.png (for example images/item_coin.png). Keep the original resolution. Do not post-process, crop, resize or recolour the image.
+
+Do not change batch.json. Do not create any other files except the images and images/log.txt with one line per item: the id, a TAB, the saved file name, a TAB, and the pixel size of the image.
+If an image comes back with any visible text, letters, numbers, kanji, stamp, logo or watermark in it, or with people who are clearly not Japanese, generate that item once more and keep the better one.
+If image generation fails for an item, write the id, a TAB and FAILED, and continue with the next item.
+If image generation is not available to you at all, write "NO_IMAGE_TOOL" into images/log.txt and stop.
+
+codex
+I’ll use the imagegen skill to process `batch.json` in order, check each result, and log the saved PNG dimensions.
+exec
+"C:\\Users\\panda\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe" -Command "Get-Content -Raw C:\\Users\\panda\\.codex\\skills\\.system\\imagegen\\SKILL.md; Get-ChildItem -Force; "'$items=Get-Content -Raw -Encoding UTF8 batch.json | ConvertFrom-Json; $items.Count; $items[0] | ConvertTo-Json' in C:\Users\panda\新しいフォルダー\kuka-astra\astra\photos
+ succeeded in 1954ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural 窶・candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup 窶・product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup 窶・app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram 窶・diagrams/infographics with structured layout and text.
+- scientific-educational 窶・classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing 窶・campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual 窶・slide, chart, workflow, and data-heavy business visuals.
+- logo-brand 窶・logo/mark exploration, vector-friendly.
+- illustration-story 窶・comics, children窶冱 book art, narrative scenes.
+- stylized-concept 窶・style-driven concept art, 3D/stylized renders.
+- historical-scene 窶・period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization 窶・translate/replace in-image text, preserve layout.
+- identity-preserve 窶・try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit 窶・remove/replace a specific element (including interior swaps).
+- lighting-weather 窶・time-of-day/season/atmosphere changes only.
+- background-extraction 窶・transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer 窶・apply reference style while changing subject/scene.
+- compositing 窶・multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render 窶・drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+
+
+    ディレクトリ: C:\Users\panda\新しいフォルダー\kuka-astra\astra\photos
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        2026/12/18     13:35                images                                                               
+-a----        2026/12/18     13:35          12522 batch.json                                                           
+-a----        2026/12/18     13:36           1970 err.txt                                                              
+-a----        2026/12/18     13:35              0 last.txt                                                             
+-a----        2026/12/18     13:35              0 run.log                                                              
+-a----        2026/12/18     13:35           1152 task.txt                                                             
+11
+{
+    "id":  "fv_edge",
+    "prompt":  "Extreme close-up of the curved rim of one thick, plain, polished pure gold coin lying flat in total darkness, seen from a very low angle so the rim forms a long gentle arc across the lower third of the frame like a planet horizon. A single warm light from behind grazes the rim so only a thin bright line of gold light glows along the arc, fading into black at both ends. The upper two thirds of the frame are almost pure black with a faint warm haze above the arc. STYLE: a real photograph for a quiet, high-end Japanese jeweller and precious metals buyer in Tokyo, shot by a professional still-life photographer. Full-frame camera, macro or 50mm lens, true-to-life colour with no colour grading, no teal-and-orange look, no HDR, no glow, no bokeh balls, no vignette. Warm low-key light with deep soft shadows. Real material details: tiny scratches on metal, dust, fabric fibres. Not an illustration, not a 3D render, not a glossy stock-photo look. Setting: Japan. Every person is Japanese. Absolutely no text, no letters, no numbers, no kanji, no hallmark stamps, no brand names, no logos, no signage, no screens with numbers, no watermark and no border anywhere in the image. Coins show only abstract relief patterns, never letters or faces. Aspect ratio 16:9 landscape."
+}
+
+
+
+exec
+"C:\\Users\\panda\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe" -Command '[Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path batch.json))); Get-ChildItem images -Force | Select-Object -ExpandProperty Name' in C:\Users\panda\新しいフォルダー\kuka-astra\astra\photos
+ succeeded in 964ms:
+WwogewogICJpZCI6ICJmdl9lZGdlIiwKICAicHJvbXB0IjogIkV4dHJlbWUgY2xvc2UtdXAgb2YgdGhlIGN1cnZlZCByaW0gb2Ygb25lIHRoaWNrLCBwbGFpbiwgcG9saXNoZWQgcHVyZSBnb2xkIGNvaW4gbHlpbmcgZmxhdCBpbiB0b3RhbCBkYXJrbmVzcywgc2VlbiBmcm9tIGEgdmVyeSBsb3cgYW5nbGUgc28gdGhlIHJpbSBmb3JtcyBhIGxvbmcgZ2VudGxlIGFyYyBhY3Jvc3MgdGhlIGxvd2VyIHRoaXJkIG9mIHRoZSBmcmFtZSBsaWtlIGEgcGxhbmV0IGhvcml6b24uIEEgc2luZ2xlIHdhcm0gbGlnaHQgZnJvbSBiZWhpbmQgZ3JhemVzIHRoZSByaW0gc28gb25seSBhIHRoaW4gYnJpZ2h0IGxpbmUgb2YgZ29sZCBsaWdodCBnbG93cyBhbG9uZyB0aGUgYXJjLCBmYWRpbmcgaW50byBibGFjayBhdCBib3RoIGVuZHMuIFRoZSB1cHBlciB0d28gdGhpcmRzIG9mIHRoZSBmcmFtZSBhcmUgYWxtb3N0IHB1cmUgYmxhY2sgd2l0aCBhIGZhaW50IHdhcm0gaGF6ZSBhYm92ZSB0aGUgYXJjLiBTVFlMRTogYSByZWFsIHBob3RvZ3JhcGggZm9yIGEgcXVpZXQsIGhpZ2gtZW5kIEphcGFuZXNlIGpld2VsbGVyIGFuZCBwcmVjaW91cyBtZXRhbHMgYnV5ZXIgaW4gVG9reW8sIHNob3QgYnkgYSBwcm9mZXNzaW9uYWwgc3RpbGwtbGlmZSBwaG90b2dyYXBoZXIuIEZ1bGwtZnJhbWUgY2FtZXJhLCBtYWNybyBvciA1MG1tIGxlbnMsIHRydWUtdG8tbGlmZSBjb2xvdXIgd2l0aCBubyBjb2xvdXIgZ3JhZGluZywgbm8gdGVhbC1hbmQtb3JhbmdlIGxvb2ssIG5vIEhEUiwgbm8gZ2xvdywgbm8gYm9rZWggYmFsbHMsIG5vIHZpZ25ldHRlLiBXYXJtIGxvdy1rZXkgbGlnaHQgd2l0aCBkZWVwIHNvZnQgc2hhZG93cy4gUmVhbCBtYXRlcmlhbCBkZXRhaWxzOiB0aW55IHNjcmF0Y2hlcyBvbiBtZXRhbCwgZHVzdCwgZmFicmljIGZpYnJlcy4gTm90IGFuIGlsbHVzdHJhdGlvbiwgbm90IGEgM0QgcmVuZGVyLCBub3QgYSBnbG9zc3kgc3RvY2stcGhvdG8gbG9vay4gU2V0dGluZzogSmFwYW4uIEV2ZXJ5IHBlcnNvbiBpcyBKYXBhbmVzZS4gQWJzb2x1dGVseSBubyB0ZXh0LCBubyBsZXR0ZXJzLCBubyBudW1iZXJzLCBubyBrYW5qaSwgbm8gaGFsbG1hcmsgc3RhbXBzLCBubyBicmFuZCBuYW1lcywgbm8gbG9nb3MsIG5vIHNpZ25hZ2UsIG5vIHNjcmVlbnMgd2l0aCBudW1iZXJzLCBubyB3YXRlcm1hcmsgYW5kIG5vIGJvcmRlciBhbnl3aGVyZSBpbiB0aGUgaW1hZ2UuIENvaW5zIHNob3cgb25seSBhYnN0cmFjdCByZWxpZWYgcGF0dGVybnMsIG5ldmVyIGxldHRlcnMgb3IgZmFjZXMuIEFzcGVjdCByYXRpbyAxNjo5IGxhbmRzY2FwZS4iCiB9LAogewogICJpZCI6ICJpdGVtX2luZ290IiwKICAicHJvbXB0IjogIlRocmVlIHNtYWxsIHBsYWluIHByZWNpb3VzIG1ldGFsIGJhcnMgd2l0aCBzbW9vdGggdW5tYXJrZWQgc3VyZmFjZXMsIG9uZSBnb2xkLCBvbmUgc2lsdmVyLCBvbmUgcGxhdGludW0sIGx5aW5nIHNsaWdodGx5IGFwYXJ0IG9uIGEgZGFyayBncmV5IG1hdHRlIHN0b25lIHNsYWIuIExvdyB3YXJtIGxpZ2h0IGZyb20gdGhlIGxlZnQsIGxvbmcgc29mdCBzaGFkb3dzLiBTZWVuIGZyb20gc2xpZ2h0bHkgYWJvdmUuIFNUWUxFOiBhIHJlYWwgcGhvdG9ncmFwaCBmb3IgYSBxdWlldCwgaGlnaC1lbmQgSmFwYW5lc2UgamV3ZWxsZXIgYW5kIHByZWNpb3VzIG1ldGFscyBidXllciBpbiBUb2t5bywgc2hvdCBieSBhIHByb2Zlc3Npb25hbCBzdGlsbC1saWZlIHBob3RvZ3JhcGhlci4gRnVsbC1mcmFtZSBjYW1lcmEsIG1hY3JvIG9yIDUwbW0gbGVucywgdHJ1ZS10by1saWZlIGNvbG91ciB3aXRoIG5vIGNvbG91ciBncmFkaW5nLCBubyB0ZWFsLWFuZC1vcmFuZ2UgbG9vaywgbm8gSERSLCBubyBnbG93LCBubyBib2tlaCBiYWxscywgbm8gdmlnbmV0dGUuIFdhcm0gbG93LWtleSBsaWdodCB3aXRoIGRlZXAgc29mdCBzaGFkb3dzLiBSZWFsIG1hdGVyaWFsIGRldGFpbHM6IHRpbnkgc2NyYXRjaGVzIG9uIG1ldGFsLCBkdXN0LCBmYWJyaWMgZmlicmVzLiBOb3QgYW4gaWxsdXN0cmF0aW9uLCBub3QgYSAzRCByZW5kZXIsIG5vdCBhIGdsb3NzeSBzdG9jay1waG90byBsb29rLiBTZXR0aW5nOiBKYXBhbi4gRXZlcnkgcGVyc29uIGlzIEphcGFuZXNlLiBBYnNvbHV0ZWx5IG5vIHRleHQsIG5vIGxldHRlcnMsIG5vIG51bWJlcnMsIG5vIGthbmppLCBubyBoYWxsbWFyayBzdGFtcHMsIG5vIGJyYW5kIG5hbWVzLCBubyBsb2dvcywgbm8gc2lnbmFnZSwgbm8gc2NyZWVucyB3aXRoIG51bWJlcnMsIG5vIHdhdGVybWFyayBhbmQgbm8gYm9yZGVyIGFueXdoZXJlIGluIHRoZSBpbWFnZS4gQ29pbnMgc2hvdyBvbmx5IGFic3RyYWN0IHJlbGllZiBwYXR0ZXJucywgbmV2ZXIgbGV0dGVycyBvciBmYWNlcy4gQXNwZWN0IHJhdGlvIDM6MiBsYW5kc2NhcGUuIgogfSwKIHsKICAiaWQiOiAiaXRlbV9jb2luIiwKICAicHJvbXB0IjogIkEgc2hvcnQgc3RhY2sgb2YgdGhpY2sgZ29sZCBjb2lucyBhbmQgdHdvIHNpbHZlciBjb2lucyBzZWVuIGZyb20gdGhlIHNpZGUgYXQgdGFibGUgaGVpZ2h0LCBzaG93aW5nIHRoZSBmaW5lIHJlZWRlZCBlZGdlcyBjYXRjaGluZyB3YXJtIGxpZ2h0LCBvbiBhIGRhcmsgZ3JleSBzdG9uZSBzdXJmYWNlLiBPbmUgZ29sZCBjb2luIGxlYW5zIGFnYWluc3QgdGhlIHN0YWNrLiBUaGUgY29pbiBmYWNlcyBhcmUgbm90IHZpc2libGUuIFNUWUxFOiBhIHJlYWwgcGhvdG9ncmFwaCBmb3IgYSBxdWlldCwgaGlnaC1lbmQgSmFwYW5lc2UgamV3ZWxsZXIgYW5kIHByZWNpb3VzIG1ldGFscyBidXllciBpbiBUb2t5bywgc2hvdCBieSBhIHByb2Zlc3Npb25hbCBzdGlsbC1saWZlIHBob3RvZ3JhcGhlci4gRnVsbC1mcmFtZSBjYW1lcmEsIG1hY3JvIG9yIDUwbW0gbGVucywgdHJ1ZS10by1saWZlIGNvbG91ciB3aXRoIG5vIGNvbG91ciBncmFkaW5nLCBubyB0ZWFsLWFuZC1vcmFuZ2UgbG9vaywgbm8gSERSLCBubyBnbG93LCBubyBib2tlaCBiYWxscywgbm8gdmlnbmV0dGUuIFdhcm0gbG93LWtleSBsaWdodCB3aXRoIGRlZXAgc29mdCBzaGFkb3dzLiBSZWFsIG1hdGVyaWFsIGRldGFpbHM6IHRpbnkgc2NyYXRjaGVzIG9uIG1ldGFsLCBkdXN0LCBmYWJyaWMgZmlicmVzLiBOb3QgYW4gaWxsdXN0cmF0aW9uLCBub3QgYSAzRCByZW5kZXIsIG5vdCBhIGdsb3NzeSBzdG9jay1waG90byBsb29rLiBTZXR0aW5nOiBKYXBhbi4gRXZlcnkgcGVyc29uIGlzIEphcGFuZXNlLiBBYnNvbHV0ZWx5IG5vIHRleHQsIG5vIGxldHRlcnMsIG5vIG51bWJlcnMsIG5vIGthbmppLCBubyBoYWxsbWFyayBzdGFtcHMsIG5vIGJyYW5kIG5hbWVzLCBubyBsb2dvcywgbm8gc2lnbmFnZSwgbm8gc2NyZWVucyB3aXRoIG51bWJlcnMsIG5vIHdhdGVybWFyayBhbmQgbm8gYm9yZGVyIGFueXdoZXJlIGluIHRoZSBpbWFnZS4gQ29pbnMgc2hvdyBvbmx5IGFic3RyYWN0IHJlbGllZiBwYXR0ZXJucywgbmV2ZXIgbGV0dGVycyBvciBmYWNlcy4gQXNwZWN0IHJhdGlvIDM6MiBsYW5kc2NhcGUuIgogfSwKIHsKICAiaWQiOiAiaXRlbV9qZXdlbHJ5IiwKICAicHJvbXB0IjogIkEgZmluZSBnb2xkIGNoYWluIG5lY2tsYWNlLCBhIHBsYWluIGdvbGQgcmluZyBhbmQgYSBwYWlyIG9mIHNtYWxsIGdvbGQgaG9vcCBlYXJyaW5ncyByZXN0aW5nIG9uIHdoaXRlIGJvdWNsZSB3b29sIGZhYnJpYyB3aXRoIGEgc29mdCBjdXJseSB0ZXh0dXJlLiBTb2Z0IHdhcm0gbGlnaHQgZnJvbSBhIHdpbmRvdyBvbiB0aGUgcmlnaHQsIHNlZW4gZnJvbSBhYm92ZSBhdCBhbiBhbmdsZS4gU1RZTEU6IGEgcmVhbCBwaG90b2dyYXBoIGZvciBhIHF1aWV0LCBoaWdoLWVuZCBKYXBhbmVzZSBqZXdlbGxlciBhbmQgcHJlY2lvdXMgbWV0YWxzIGJ1eWVyIGluIFRva3lvLCBzaG90IGJ5IGEgcHJvZmVzc2lvbmFsIHN0aWxsLWxpZmUgcGhvdG9ncmFwaGVyLiBGdWxsLWZyYW1lIGNhbWVyYSwgbWFjcm8gb3IgNTBtbSBsZW5zLCB0cnVlLXRvLWxpZmUgY29sb3VyIHdpdGggbm8gY29sb3VyIGdyYWRpbmcsIG5vIHRlYWwtYW5kLW9yYW5nZSBsb29rLCBubyBIRFIsIG5vIGdsb3csIG5vIGJva2VoIGJhbGxzLCBubyB2aWduZXR0ZS4gV2FybSBsb3cta2V5IGxpZ2h0IHdpdGggZGVlcCBzb2Z0IHNoYWRvd3MuIFJlYWwgbWF0ZXJpYWwgZGV0YWlsczogdGlueSBzY3JhdGNoZXMgb24gbWV0YWwsIGR1c3QsIGZhYnJpYyBmaWJyZXMuIE5vdCBhbiBpbGx1c3RyYXRpb24sIG5vdCBhIDNEIHJlbmRlciwgbm90IGEgZ2xvc3N5IHN0b2NrLXBob3RvIGxvb2suIFNldHRpbmc6IEphcGFuLiBFdmVyeSBwZXJzb24gaXMgSmFwYW5lc2UuIEFic29sdXRlbHkgbm8gdGV4dCwgbm8gbGV0dGVycywgbm8gbnVtYmVycywgbm8ga2FuamksIG5vIGhhbGxtYXJrIHN0YW1wcywgbm8gYnJhbmQgbmFtZXMsIG5vIGxvZ29zLCBubyBzaWduYWdlLCBubyBzY3JlZW5zIHdpdGggbnVtYmVycywgbm8gd2F0ZXJtYXJrIGFuZCBubyBib3JkZXIgYW55d2hlcmUgaW4gdGhlIGltYWdlLiBDb2lucyBzaG93IG9ubHkgYWJzdHJhY3QgcmVsaWVmIHBhdHRlcm5zLCBuZXZlciBsZXR0ZXJzIG9yIGZhY2VzLiBBc3BlY3QgcmF0aW8gMzoyIGxhbmRzY2FwZS4iCiB9LAogewogICJpZCI6ICJpdGVtX3NpbHZlciIsCiAgInByb21wdCI6ICJBbnRpcXVlIHNpbHZlciBjdXRsZXJ5OiB0d28gc3Bvb25zIGFuZCBhIGZvcmssIGFuZCBhIHNtYWxsIHBsYWluIHNpbHZlciBjdXAsIG9uIGEgZGFyayB3YWxudXQgd29vZCB0YWJsZS4gU29mdCB3YXJtIHNpZGUgbGlnaHQgc2hvd3MgdGhlIHBhdGluYSBhbmQgdGlueSBzY3JhdGNoZXMuIFNUWUxFOiBhIHJlYWwgcGhvdG9ncmFwaCBmb3IgYSBxdWlldCwgaGlnaC1lbmQgSmFwYW5lc2UgamV3ZWxsZXIgYW5kIHByZWNpb3VzIG1ldGFscyBidXllciBpbiBUb2t5bywgc2hvdCBieSBhIHByb2Zlc3Npb25hbCBzdGlsbC1saWZlIHBob3RvZ3JhcGhlci4gRnVsbC1mcmFtZSBjYW1lcmEsIG1hY3JvIG9yIDUwbW0gbGVucywgdHJ1ZS10by1saWZlIGNvbG91ciB3aXRoIG5vIGNvbG91ciBncmFkaW5nLCBubyB0ZWFsLWFuZC1vcmFuZ2UgbG9vaywgbm8gSERSLCBubyBnbG93LCBubyBib2tlaCBiYWxscywgbm8gdmlnbmV0dGUuIFdhcm0gbG93LWtleSBsaWdodCB3aXRoIGRlZXAgc29mdCBzaGFkb3dzLiBSZWFsIG1hdGVyaWFsIGRldGFpbHM6IHRpbnkgc2NyYXRjaGVzIG9uIG1ldGFsLCBkdXN0LCBmYWJyaWMgZmlicmVzLiBOb3QgYW4gaWxsdXN0cmF0aW9uLCBub3QgYSAzRCByZW5kZXIsIG5vdCBhIGdsb3NzeSBzdG9jay1waG90byBsb29rLiBTZXR0aW5nOiBKYXBhbi4gRXZlcnkgcGVyc29uIGlzIEphcGFuZXNlLiBBYnNvbHV0ZWx5IG5vIHRleHQsIG5vIGxldHRlcnMsIG5vIG51bWJlcnMsIG5vIGthbmppLCBubyBoYWxsbWFyayBzdGFtcHMsIG5vIGJyYW5kIG5hbWVzLCBubyBsb2dvcywgbm8gc2lnbmFnZSwgbm8gc2NyZWVucyB3aXRoIG51bWJlcnMsIG5vIHdhdGVybWFyayBhbmQgbm8gYm9yZGVyIGFueXdoZXJlIGluIHRoZSBpbWFnZS4gQ29pbnMgc2hvdyBvbmx5IGFic3RyYWN0IHJlbGllZiBwYXR0ZXJucywgbmV2ZXIgbGV0dGVycyBvciBmYWNlcy4gQXNwZWN0IHJhdGlvIDM6MiBsYW5kc2NhcGUuIgogfSwKIHsKICAiaWQiOiAiaXRlbV9zY3JhcCIsCiAgInByb21wdCI6ICJBIGJsYWNrIHZlbHZldCBqZXdlbGxlciB0cmF5IGhvbGRpbmcgYnJva2VuIGdvbGQgamV3ZWxsZXJ5OiBhIHNuYXBwZWQgdGhpbiBnb2xkIGNoYWluLCBhIHNpbmdsZSBnb2xkIGVhcnJpbmcgd2l0aG91dCBpdHMgcGFpciwgYSBiZW50IGdvbGQgcmluZyBhbmQgYSBzbWFsbCBnb2xkIHBlbmRhbnQgd2l0aCBhIG1pc3Npbmcgc3RvbmUuIFNlZW4gZnJvbSBkaXJlY3RseSBhYm92ZSwgc29mdCBldmVuIHdhcm0gbGlnaHQuIFNUWUxFOiBhIHJlYWwgcGhvdG9ncmFwaCBmb3IgYSBxdWlldCwgaGlnaC1lbmQgSmFwYW5lc2UgamV3ZWxsZXIgYW5kIHByZWNpb3VzIG1ldGFscyBidXllciBpbiBUb2t5bywgc2hvdCBieSBhIHByb2Zlc3Npb25hbCBzdGlsbC1saWZlIHBob3RvZ3JhcGhlci4gRnVsbC1mcmFtZSBjYW1lcmEsIG1hY3JvIG9yIDUwbW0gbGVucywgdHJ1ZS10by1saWZlIGNvbG91ciB3aXRoIG5vIGNvbG91ciBncmFkaW5nLCBubyB0ZWFsLWFuZC1vcmFuZ2UgbG9vaywgbm8gSERSLCBubyBnbG93LCBubyBib2tlaCBiYWxscywgbm8gdmlnbmV0dGUuIFdhcm0gbG93LWtleSBsaWdodCB3aXRoIGRlZXAgc29mdCBzaGFkb3dzLiBSZWFsIG1hdGVyaWFsIGRldGFpbHM6IHRpbnkgc2NyYXRjaGVzIG9uIG1ldGFsLCBkdXN0LCBmYWJyaWMgZmlicmVzLiBOb3QgYW4gaWxsdXN0cmF0aW9uLCBub3QgYSAzRCByZW5kZXIsIG5vdCBhIGdsb3NzeSBzdG9jay1waG90byBsb29rLiBTZXR0aW5nOiBKYXBhbi4gRXZlcnkgcGVyc29uIGlzIEphcGFuZXNlLiBBYnNvbHV0ZWx5IG5vIHRleHQsIG5vIGxldHRlcnMsIG5vIG51bWJlcnMsIG5vIGthbmppLCBubyBoYWxsbWFyayBzdGFtcHMsIG5vIGJyYW5kIG5hbWVzLCBubyBsb2dvcywgbm8gc2lnbmFnZSwgbm8gc2NyZWVucyB3aXRoIG51bWJlcnMsIG5vIHdhdGVybWFyayBhbmQgbm8gYm9yZGVyIGFueXdoZXJlIGluIHRoZSBpbWFnZS4gQ29pbnMgc2hvdyBvbmx5IGFic3RyYWN0IHJlbGllZiBwYXR0ZXJucywgbmV2ZXIgbGV0dGVycyBvciBmYWNlcy4gQXNwZWN0IHJhdGlvIDM6MiBsYW5kc2NhcGUuIgogfSwKIHsKICAiaWQiOiAiaXRlbV9pbmR1c3RyaWFsIiwKICAicHJvbXB0IjogIlByZWNpb3VzIG1ldGFsIGluZHVzdHJpYWwgbWF0ZXJpYWw6IGEgc21hbGwgY29pbCBvZiB0aGluIHNpbHZlci1jb2xvdXJlZCB3aXJlLCBhIGZldyBjdXQgb2ZmY3V0cyBvZiB0aGluIG1ldGFsIHNoZWV0LCBhbmQgYSBoYW5kZnVsIG9mIHRpbnkgbWV0YWwgY29udGFjdCBwYXJ0cywgYXJyYW5nZWQgbG9vc2VseSBvbiBhIGxpZ2h0IGdyZXkgbWF0dGUgc3RvbmUuIENvb2wgbmV1dHJhbCBzb2Z0IGxpZ2h0LCBzZWVuIGZyb20gYWJvdmUgYXQgYW4gYW5nbGUuIFNUWUxFOiBhIHJlYWwgcGhvdG9ncmFwaCBmb3IgYSBxdWlldCwgaGlnaC1lbmQgSmFwYW5lc2UgamV3ZWxsZXIgYW5kIHByZWNpb3VzIG1ldGFscyBidXllciBpbiBUb2t5bywgc2hvdCBieSBhIHByb2Zlc3Npb25hbCBzdGlsbC1saWZlIHBob3RvZ3JhcGhlci4gRnVsbC1mcmFtZSBjYW1lcmEsIG1hY3JvIG9yIDUwbW0gbGVucywgdHJ1ZS10by1saWZlIGNvbG91ciB3aXRoIG5vIGNvbG91ciBncmFkaW5nLCBubyB0ZWFsLWFuZC1vcmFuZ2UgbG9vaywgbm8gSERSLCBubyBnbG93LCBubyBib2tlaCBiYWxscywgbm8gdmlnbmV0dGUuIFdhcm0gbG93LWtleSBsaWdodCB3aXRoIGRlZXAgc29mdCBzaGFkb3dzLiBSZWFsIG1hdGVyaWFsIGRldGFpbHM6IHRpbnkgc2NyYXRjaGVzIG9uIG1ldGFsLCBkdXN0LCBmYWJyaWMgZmlicmVzLiBOb3QgYW4gaWxsdXN0cmF0aW9uLCBub3QgYSAzRCByZW5kZXIsIG5vdCBhIGdsb3NzeSBzdG9jay1waG90byBsb29rLiBTZXR0aW5nOiBKYXBhbi4gRXZlcnkgcGVyc29uIGlzIEphcGFuZXNlLiBBYnNvbHV0ZWx5IG5vIHRleHQsIG5vIGxldHRlcnMsIG5vIG51bWJlcnMsIG5vIGthbmppLCBubyBoYWxsbWFyayBzdGFtcHMsIG5vIGJyYW5kIG5hbWVzLCBubyBsb2dvcywgbm8gc2lnbmFnZSwgbm8gc2NyZWVucyB3aXRoIG51bWJlcnMsIG5vIHdhdGVybWFyayBhbmQgbm8gYm9yZGVyIGFueXdoZXJlIGluIHRoZSBpbWFnZS4gQ29pbnMgc2hvdyBvbmx5IGFic3RyYWN0IHJlbGllZiBwYXR0ZXJucywgbmV2ZXIgbGV0dGVycyBvciBmYWNlcy4gQXNwZWN0IHJhdGlvIDM6MiBsYW5kc2NhcGUuIgogfSwKIHsKICAiaWQiOiAiYXNzYXlfc2NhbGUiLAogICJwcm9tcHQiOiAiQ2xvc2UtdXAgb2YgdGhlIGhhbmRzIG9mIGEgSmFwYW5lc2Ugd29tYW4gaW4gaGVyIGZvcnRpZXMgd2VhcmluZyBhIGRhcmsgbmF2eSBqYWNrZXQsIHVzaW5nIGZpbmUgdHdlZXplcnMgdG8gcGxhY2UgYSBwbGFpbiBnb2xkIHJpbmcgb250byB0aGUgc21hbGwgcm91bmQgbWV0YWwgd2VpZ2hpbmcgcGFuIG9mIGEgcHJlY2lzaW9uIGxhYm9yYXRvcnkgYmFsYW5jZSBvbiBhIGxpZ2h0IGdyZXkgc3RvbmUgY291bnRlci4gT25seSB0aGUgaGFuZHMsIHRoZSB0d2VlemVycywgdGhlIHJpbmcgYW5kIHRoZSBwYW4gYXJlIGluIHNoYXJwIGZvY3VzOyB0aGUgYmFsYW5jZSBkaXNwbGF5IGlzIG91dHNpZGUgdGhlIGZyYW1lLiBTb2Z0IHdhcm0gbGlnaHQuIFNUWUxFOiBhIHJlYWwgcGhvdG9ncmFwaCBmb3IgYSBxdWlldCwgaGlnaC1lbmQgSmFwYW5lc2UgamV3ZWxsZXIgYW5kIHByZWNpb3VzIG1ldGFscyBidXllciBpbiBUb2t5bywgc2hvdCBieSBhIHByb2Zlc3Npb25hbCBzdGlsbC1saWZlIHBob3RvZ3JhcGhlci4gRnVsbC1mcmFtZSBjYW1lcmEsIG1hY3JvIG9yIDUwbW0gbGVucywgdHJ1ZS10by1saWZlIGNvbG91ciB3aXRoIG5vIGNvbG91ciBncmFkaW5nLCBubyB0ZWFsLWFuZC1vcmFuZ2UgbG9vaywgbm8gSERSLCBubyBnbG93LCBubyBib2tlaCBiYWxscywgbm8gdmlnbmV0dGUuIFdhcm0gbG93LWtleSBsaWdodCB3aXRoIGRlZXAgc29mdCBzaGFkb3dzLiBSZWFsIG1hdGVyaWFsIGRldGFpbHM6IHRpbnkgc2NyYXRjaGVzIG9uIG1ldGFsLCBkdXN0LCBmYWJyaWMgZmlicmVzLiBOb3QgYW4gaWxsdXN0cmF0aW9uLCBub3QgYSAzRCByZW5kZXIsIG5vdCBhIGdsb3NzeSBzdG9jay1waG90byBsb29rLiBTZXR0aW5nOiBKYXBhbi4gRXZlcnkgcGVyc29uIGlzIEphcGFuZXNlLiBBYnNvbHV0ZWx5IG5vIHRleHQsIG5vIGxldHRlcnMsIG5vIG51bWJlcnMsIG5vIGthbmppLCBubyBoYWxsbWFyayBzdGFtcHMsIG5vIGJyYW5kIG5hbWVzLCBubyBsb2dvcywgbm8gc2lnbmFnZSwgbm8gc2NyZWVucyB3aXRoIG51bWJlcnMsIG5vIHdhdGVybWFyayBhbmQgbm8gYm9yZGVyIGFueXdoZXJlIGluIHRoZSBpbWFnZS4gQ29pbnMgc2hvdyBvbmx5IGFic3RyYWN0IHJlbGllZiBwYXR0ZXJucywgbmV2ZXIgbGV0dGVycyBvciBmYWNlcy4gQXNwZWN0IHJhdGlvIDM6MiBsYW5kc2NhcGUuIgogfSwKIHsKICAiaWQiOiAiYXNzYXlfbG91cGUiLAogICJwcm9tcHQiOiAiQ2xvc2UtdXAgb2YgYSBKYXBhbmVzZSBtYW4gaW4gaGlzIGZpZnRpZXMgaW4gYSB3aGl0ZSBzaGlydCBob2xkaW5nIGEgamV3ZWxsZXIgbG91cGUgdmVyeSBjbG9zZSB0byBhIGdvbGQgY2hhaW4gYnJhY2VsZXQgbHlpbmcgb24gYSBibGFjayB2ZWx2ZXQgdHJheSwgaGlzIGZhY2Ugb3V0IG9mIHRoZSBmcmFtZSwgb25seSBoaXMgaGFuZHMgYW5kIHRoZSBsb3VwZSB2aXNpYmxlLiBXYXJtIHNvZnQgbGlnaHQgZnJvbSBhYm92ZS4gU1RZTEU6IGEgcmVhbCBwaG90b2dyYXBoIGZvciBhIHF1aWV0LCBoaWdoLWVuZCBKYXBhbmVzZSBqZXdlbGxlciBhbmQgcHJlY2lvdXMgbWV0YWxzIGJ1eWVyIGluIFRva3lvLCBzaG90IGJ5IGEgcHJvZmVzc2lvbmFsIHN0aWxsLWxpZmUgcGhvdG9ncmFwaGVyLiBGdWxsLWZyYW1lIGNhbWVyYSwgbWFjcm8gb3IgNTBtbSBsZW5zLCB0cnVlLXRvLWxpZmUgY29sb3VyIHdpdGggbm8gY29sb3VyIGdyYWRpbmcsIG5vIHRlYWwtYW5kLW9yYW5nZSBsb29rLCBubyBIRFIsIG5vIGdsb3csIG5vIGJva2VoIGJhbGxzLCBubyB2aWduZXR0ZS4gV2FybSBsb3cta2V5IGxpZ2h0IHdpdGggZGVlcCBzb2Z0IHNoYWRvd3MuIFJlYWwgbWF0ZXJpYWwgZGV0YWlsczogdGlueSBzY3JhdGNoZXMgb24gbWV0YWwsIGR1c3QsIGZhYnJpYyBmaWJyZXMuIE5vdCBhbiBpbGx1c3RyYXRpb24sIG5vdCBhIDNEIHJlbmRlciwgbm90IGEgZ2xvc3N5IHN0b2NrLXBob3RvIGxvb2suIFNldHRpbmc6IEphcGFuLiBFdmVyeSBwZXJzb24gaXMgSmFwYW5lc2UuIEFic29sdXRlbHkgbm8gdGV4dCwgbm8gbGV0dGVycywgbm8gbnVtYmVycywgbm8ga2FuamksIG5vIGhhbGxtYXJrIHN0YW1wcywgbm8gYnJhbmQgbmFtZXMsIG5vIGxvZ29zLCBubyBzaWduYWdlLCBubyBzY3JlZW5zIHdpdGggbnVtYmVycywgbm8gd2F0ZXJtYXJrIGFuZCBubyBib3JkZXIgYW55d2hlcmUgaW4gdGhlIGltYWdlLiBDb2lucyBzaG93IG9ubHkgYWJzdHJhY3QgcmVsaWVmIHBhdHRlcm5zLCBuZXZlciBsZXR0ZXJzIG9yIGZhY2VzLiBBc3BlY3QgcmF0aW8gMzoyIGxhbmRzY2FwZS4iCiB9LAogewogICJpZCI6ICJjb3VudGVyIiwKICAicHJvbXB0IjogIkluc2lkZSBhIGJyaWdodCwgY2FsbSBqZXdlbGxlcnkgYnV5aW5nIGNvdW50ZXIgaW4gVG9reW86IGEgbGlnaHQgZ3JleSBzdG9uZSBvdmFsIHRhYmxlLCB3aGl0ZSBib3VjbGUgY2hhaXJzLCBhIGJsYWNrIHZlbHZldCB0cmF5IHdpdGggYSBnb2xkIG5lY2tsYWNlIG9uIGl0LCBhIEphcGFuZXNlIHN0YWZmIHdvbWFuIGluIGhlciBmb3J0aWVzIGluIGEgZGFyayBqYWNrZXQgZXhwbGFpbmluZyBnZW50bHkgdG8gYSBjdXN0b21lciB3aG9zZSBiYWNrIGlzIHRvIHRoZSBjYW1lcmEuIEhlcnJpbmdib25lIHdvb2QgZmxvb3IsIGJsYWNrIHN0ZWVsIGZyYW1lZCBnbGFzcyB3YWxscyBiZWhpbmQuIEZhY2VzIHBhcnRseSBvdXQgb2YgZnJhbWUgb3IgdHVybmVkIGF3YXkuIFNvZnQgZGF5bGlnaHQgd2l0aCB3YXJtIGNlaWxpbmcgbGlnaHQuIFNUWUxFOiBhIHJlYWwgcGhvdG9ncmFwaCBmb3IgYSBxdWlldCwgaGlnaC1lbmQgSmFwYW5lc2UgamV3ZWxsZXIgYW5kIHByZWNpb3VzIG1ldGFscyBidXllciBpbiBUb2t5bywgc2hvdCBieSBhIHByb2Zlc3Npb25hbCBzdGlsbC1saWZlIHBob3RvZ3JhcGhlci4gRnVsbC1mcmFtZSBjYW1lcmEsIG1hY3JvIG9yIDUwbW0gbGVucywgdHJ1ZS10by1saWZlIGNvbG91ciB3aXRoIG5vIGNvbG91ciBncmFkaW5nLCBubyB0ZWFsLWFuZC1vcmFuZ2UgbG9vaywgbm8gSERSLCBubyBnbG93LCBubyBib2tlaCBiYWxscywgbm8gdmlnbmV0dGUuIFdhcm0gbG93LWtleSBsaWdodCB3aXRoIGRlZXAgc29mdCBzaGFkb3dzLiBSZWFsIG1hdGVyaWFsIGRldGFpbHM6IHRpbnkgc2NyYXRjaGVzIG9uIG1ldGFsLCBkdXN0LCBmYWJyaWMgZmlicmVzLiBOb3QgYW4gaWxsdXN0cmF0aW9uLCBub3QgYSAzRCByZW5kZXIsIG5vdCBhIGdsb3NzeSBzdG9jay1waG90byBsb29rLiBTZXR0aW5nOiBKYXBhbi4gRXZlcnkgcGVyc29uIGlzIEphcGFuZXNlLiBBYnNvbHV0ZWx5IG5vIHRleHQsIG5vIGxldHRlcnMsIG5vIG51bWJlcnMsIG5vIGthbmppLCBubyBoYWxsbWFyayBzdGFtcHMsIG5vIGJyYW5kIG5hbWVzLCBubyBsb2dvcywgbm8gc2lnbmFnZSwgbm8gc2NyZWVucyB3aXRoIG51bWJlcnMsIG5vIHdhdGVybWFyayBhbmQgbm8gYm9yZGVyIGFueXdoZXJlIGluIHRoZSBpbWFnZS4gQ29pbnMgc2hvdyBvbmx5IGFic3RyYWN0IHJlbGllZiBwYXR0ZXJucywgbmV2ZXIgbGV0dGVycyBvciBmYWNlcy4gQXNwZWN0IHJhdGlvIDM6MiBsYW5kc2NhcGUuIgogfSwKIHsKICAiaWQiOiAidGV4X2ZhY2V0IiwKICAicHJvbXB0IjogIkNsb3NlLXVwIG9mIGEgbGFyZ2UgaW50ZXJpb3Igd2FsbCBwYW5lbCBtYWRlIG9mIG1hbnkgYW5ndWxhciB0cmlhbmd1bGFyIGZhY2V0cyB0aGF0IHJhZGlhdGUgb3V0IGZyb20gc2V2ZXJhbCBwb2ludHMsIGxpa2UgYSBjYXJ2ZWQgY3J5c3RhbCwgYWxsIGluIG9uZSB3YXJtIGFtYmVyIG9yYW5nZSBjb2xvdXIsIGxpdCBieSBhIHdhcm0gTEVEIHN0cmlwIGZyb20gdGhlIHRvcCBzbyB0aGUgZmFjZXRzIG1ha2Ugc29mdCBsaWdodCBhbmQgc2hhZG93LiBUaGUgcGFuZWwgZmlsbHMgdGhlIHdob2xlIGZyYW1lLCBubyBlZGdlcywgbm8gb2JqZWN0cy4gU1RZTEU6IGEgcmVhbCBwaG90b2dyYXBoIGZvciBhIHF1aWV0LCBoaWdoLWVuZCBKYXBhbmVzZSBqZXdlbGxlciBhbmQgcHJlY2lvdXMgbWV0YWxzIGJ1eWVyIGluIFRva3lvLCBzaG90IGJ5IGEgcHJvZmVzc2lvbmFsIHN0aWxsLWxpZmUgcGhvdG9ncmFwaGVyLiBGdWxsLWZyYW1lIGNhbWVyYSwgbWFjcm8gb3IgNTBtbSBsZW5zLCB0cnVlLXRvLWxpZmUgY29sb3VyIHdpdGggbm8gY29sb3VyIGdyYWRpbmcsIG5vIHRlYWwtYW5kLW9yYW5nZSBsb29rLCBubyBIRFIsIG5vIGdsb3csIG5vIGJva2VoIGJhbGxzLCBubyB2aWduZXR0ZS4gV2FybSBsb3cta2V5IGxpZ2h0IHdpdGggZGVlcCBzb2Z0IHNoYWRvd3MuIFJlYWwgbWF0ZXJpYWwgZGV0YWlsczogdGlueSBzY3JhdGNoZXMgb24gbWV0YWwsIGR1c3QsIGZhYnJpYyBmaWJyZXMuIE5vdCBhbiBpbGx1c3RyYXRpb24sIG5vdCBhIDNEIHJlbmRlciwgbm90IGEgZ2xvc3N5IHN0b2NrLXBob3RvIGxvb2suIFNldHRpbmc6IEphcGFuLiBFdmVyeSBwZXJzb24gaXMgSmFwYW5lc2UuIEFic29sdXRlbHkgbm8gdGV4dCwgbm8gbGV0dGVycywgbm8gbnVtYmVycywgbm8ga2FuamksIG5vIGhhbGxtYXJrIHN0YW1wcywgbm8gYnJhbmQgbmFtZXMsIG5vIGxvZ29zLCBubyBzaWduYWdlLCBubyBzY3JlZW5zIHdpdGggbnVtYmVycywgbm8gd2F0ZXJtYXJrIGFuZCBubyBib3JkZXIgYW55d2hlcmUgaW4gdGhlIGltYWdlLiBDb2lucyBzaG93IG9ubHkgYWJzdHJhY3QgcmVsaWVmIHBhdHRlcm5zLCBuZXZlciBsZXR0ZXJzIG9yIGZhY2VzLiBBc3BlY3QgcmF0aW8gMTY6OSBsYW5kc2NhcGUuIgogfQpd
+
+exec
+"C:\\Users\\panda\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe" -Command '$ErrorActionPreference='"'Stop'
+"'$line='"'fv_edge	FAILED'
+"'$src='"'C:\\Users\\panda\\.codex\\generated_images\\01a2876f-55f2-7d12-b17d-b0d4f77ed1bc\\exec-35ed2cde-9456-4648-a4dc-aa7337597c67.png'
+"'$dest='"'images\\fv_edge.png'
+Copy-Item -LiteralPath "'$src -Destination $dest
+if((Get-FileHash $src).Hash -ne (Get-FileHash $dest).Hash){throw '"'hash mismatch'}
+"'$b=[IO.File]::ReadAllBytes((Resolve-Path $dest))
+$w=[Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,16))
+$height=[Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,20))
+$line="fv_edge	fv_edge.png	${w}x$height"
+[IO.File]::AppendAllText((Join-Path (Get-Location) '"'images\\log.txt'),"'$line+[Environment]::NewLine)
+$line' in C:\Users\panda\新しいフォルダー\kuka-astra\astra\photos
+ succeeded in 1648ms:
+fv_edge	fv_edge.png	1672x941
+
+codex
+There are 11 items. The tool returned the first 16:9 image at 1672 × 941, a slight rounding difference. I kept the original pixels and verified the saved copy matches the generated file byte for byte. The tool has no separate quality setting.
+exec
+"C:\\Users\\panda\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe" -Command '$ErrorActionPreference='"'Stop'
+"'$line='"'item_ingot	FAILED'
+"'$src='"'C:\\Users\\panda\\.codex\\generated_images\\01a2876f-55f2-7d12-b17d-b0d4f77ed1bc\\exec-04b20fa4-00dd-424b-9e79-c228e5641e58.png'
+"'$dest='"'images\\item_ingot.png'
+Copy-Item -LiteralPath "'$src -Destination $dest
+if((Get-FileHash $src).Hash -ne (Get-FileHash $dest).Hash){throw '"'hash mismatch'}
+"'$b=[IO.File]::ReadAllBytes((Resolve-Path $dest))
+$w=[Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,16))
+$height=[Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,20))
+$line="item_ingot	item_ingot.png	${w}x$height"
+[IO.File]::AppendAllText((Join-Path (Get-Location) '"'images\\log.txt'),"'$line+[Environment]::NewLine)
+$line' in C:\Users\panda\新しいフォルダー\kuka-astra\astra\photos
+ succeeded in 2342ms:
+item_ingot	item_ingot.png	1536x1024
+
+exec
+"C:\\Users\\panda\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe" -Command '$ErrorActionPreference='"'Stop'
+"'$line='"'item_coin	FAILED'
+"'$src='"'C:\\Users\\panda\\.codex\\generated_images\\01a2876f-55f2-7d12-b17d-b0d4f77ed1bc\\exec-49475169-2e40-45bf-8b2f-ad68d64d8f40.png'
+"'$dest='"'images\\item_coin.png'
+Copy-Item -LiteralPath "'$src -Destination $dest
+if((Get-FileHash $src).Hash -ne (Get-FileHash $dest).Hash){throw '"'hash mismatch'}
+"'$b=[IO.File]::ReadAllBytes((Resolve-Path $dest))
+$w=[Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,16))
+$height=[Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,20))
+$line="item_coin	item_coin.png	${w}x$height"
+[IO.File]::AppendAllText((Join-Path (Get-Location) '"'images\\log.txt'),"'$line+[Environment]::NewLine)
+$line' in C:\Users\panda\新しいフォルダー\kuka-astra\astra\photos
+ succeeded in 1659ms:
+item_coin	item_coin.png	1536x1024
+
+codex
+I’ve reviewed the first four images and found no visible text, stamps, logos, or watermarks. I’ll continue with the silverware and scrap jewellery.
+exec
+"C:\\Users\\panda\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe" -Command '$ErrorActionPreference='"'Stop'
+"'$line='"'item_jewelry	FAILED'
+"'$src='"'C:\\Users\\panda\\.codex\\generated_images\\01a2876f-55f2-7d12-b17d-b0d4f77ed1bc\\exec-89dfb0ae-2c0c-432e-ae33-9b57c6face86.png'
+"'$dest='"'images\\item_jewelry.png'
+Copy-Item -LiteralPath "'$src -Destination $dest
+if((Get-FileHash $src).Hash -ne (Get-FileHash $dest).Hash){throw '"'hash mismatch'}
+"'$b=[IO.File]::ReadAllBytes((Resolve-Path $dest))
+$w=[Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,16))
+$height=[Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,20))
+$line="item_jewelry	item_jewelry.png	${w}x$height"
+[IO.File]::AppendAllText((Join-Path (Get-Location) '"'images\\log.txt'),"'$line+[Environment]::NewLine)
+$line' in C:\Users\panda\新しいフォルダー\kuka-astra\astra\photos
+ succeeded in 1226ms:
+item_jewelry	item_jewelry.png	1536x1024
+
+exec
+"C:\\Users\\panda\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe" -Command '$ErrorActionPreference='"'Stop'
+"'$line='"'item_silver	FAILED'
+"'$src='"'C:\\Users\\panda\\.codex\\generated_images\\01a2876f-55f2-7d12-b17d-b0d4f77ed1bc\\exec-7883bbed-0216-400a-8c39-068a92a44b0c.png'
+"'$dest='"'images\\item_silver.png'
+Copy-Item -LiteralPath "'$src -Destination $dest
+if((Get-FileHash $src).Hash -ne (Get-FileHash $dest).Hash){throw '"'hash mismatch'}
+"'$b=[IO.File]::ReadAllBytes((Resolve-Path $dest))
+$w=[Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,16))
+$height=[Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,20))
+$line="item_silver	item_silver.png	${w}x$height"
+[IO.File]::AppendAllText((Join-Path (Get-Location) '"'images\\log.txt'),"'$line+[Environment]::NewLine)
+$line' in C:\Users\panda\新しいフォルダー\kuka-astra\astra\photos
+ succeeded in 1345ms:
+item_silver	item_silver.png	1536x1024
+
+exec
+"C:\\Users\\panda\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe" -Command '$ErrorActionPreference='"'Stop'
+"'$line='"'item_scrap	FAILED'
+"'$src='"'C:\\Users\\panda\\.codex\\generated_images\\01a2876f-55f2-7d12-b17d-b0d4f77ed1bc\\exec-9e8078d4-726e-4659-a8f1-215ddfa4dba3.png'
+"'$dest='"'images\\item_scrap.png'
+Copy-Item -LiteralPath "'$src -Destination $dest
+if((Get-FileHash $src).Hash -ne (Get-FileHash $dest).Hash){throw '"'hash mismatch'}
+"'$b=[IO.File]::ReadAllBytes((Resolve-Path $dest))
+$w=[Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,16))
+$height=[Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,20))
+$line="item_scrap	item_scrap.png	${w}x$height"
+[IO.File]::AppendAllText((Join-Path (Get-Location) '"'images\\log.txt'),"'$line+[Environment]::NewLine)
+$line' in C:\Users\panda\新しいフォルダー\kuka-astra\astra\photos
+ succeeded in 744ms:
+item_scrap	item_scrap.png	1536x1024
+
+codex
+Six PNGs are saved and verified. The industrial materials image is ready to save, and the two appraisal close-ups are next.
+exec
+"C:\\Users\\panda\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe" -Command '$ErrorActionPreference='"'Stop'
+"'$line='"'item_industrial	FAILED'
+"'$src='"'C:\\Users\\panda\\.codex\\generated_images\\01a2876f-55f2-7d12-b17d-b0d4f77ed1bc\\exec-bb5ca752-3bb4-498f-8071-e7b685208cef.png'
+"'$dest='"'images\\item_industrial.png'
+Copy-Item -LiteralPath "'$src -Destination $dest
+if((Get-FileHash $src).Hash -ne (Get-FileHash $dest).Hash){throw '"'hash mismatch'}
+"'$b=[IO.File]::ReadAllBytes((Resolve-Path $dest))
+$w=[Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,16))
+$height=[Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,20))
+$line="item_industrial	item_industrial.png	${w}x$height"
+[IO.File]::AppendAllText((Join-Path (Get-Location) '"'images\\log.txt'),"'$line+[Environment]::NewLine)
+$line' in C:\Users\panda\新しいフォルダー\kuka-astra\astra\photos
+ succeeded in 879ms:
+item_industrial	item_industrial.png	1536x1024
+
+exec
+"C:\\Users\\panda\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe" -Command '$ErrorActionPreference='"'Stop'
+"'$line='"'assay_scale	FAILED'
+"'$src='"'C:\\Users\\panda\\.codex\\generated_images\\01a2876f-55f2-7d12-b17d-b0d4f77ed1bc\\exec-83df6558-32f1-4aff-8095-cb3390e7c3f3.png'
+"'$dest='"'images\\assay_scale.png'
+Copy-Item -LiteralPath "'$src -Destination $dest
+if((Get-FileHash $src).Hash -ne (Get-FileHash $dest).Hash){throw '"'hash mismatch'}
+"'$b=[IO.File]::ReadAllBytes((Resolve-Path $dest))
+$w=[Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,16))
+$height=[Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,20))
+$line="assay_scale	assay_scale.png	${w}x$height"
+[IO.File]::AppendAllText((Join-Path (Get-Location) '"'images\\log.txt'),"'$line+[Environment]::NewLine)
+$line' in C:\Users\panda\新しいフォルダー\kuka-astra\astra\photos
+ succeeded in 706ms:
+assay_scale	assay_scale.png	1536x1024
+
+codex
+The bracelet clasp in `assay_loupe` has a stamp-like mark. I’ll generate it once more with the same prompt and compare the two versions.
+exec
+"C:\\Users\\panda\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe" -Command '$ErrorActionPreference='"'Stop'
+"'$line='"'assay_loupe	FAILED'
+"'$src='"'C:\\Users\\panda\\.codex\\generated_images\\01a2876f-55f2-7d12-b17d-b0d4f77ed1bc\\exec-04a108aa-e37b-488e-a7fb-5e99e61bce5f.png'
+"'$dest='"'images\\assay_loupe.png'
+Copy-Item -LiteralPath "'$src -Destination $dest
+if((Get-FileHash $src).Hash -ne (Get-FileHash $dest).Hash){throw '"'hash mismatch'}
+"'$b=[IO.File]::ReadAllBytes((Resolve-Path $dest))
+$w=[Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,16))
+$height=[Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,20))
+$line="assay_loupe	assay_loupe.png	${w}x$height"
+[IO.File]::AppendAllText((Join-Path (Get-Location) '"'images\\log.txt'),"'$line+[Environment]::NewLine)
+$line' in C:\Users\panda\新しいフォルダー\kuka-astra\astra\photos
+ succeeded in 1326ms:
+assay_loupe	assay_loupe.png	1536x1024
+
+codex
+I kept the second `assay_loupe` image because the clasp is clear of the mark. I’ll save the counter scene, generate the final wall texture, then check the log against all 11 batch IDs.
+exec
+"C:\\Users\\panda\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe" -Command '$ErrorActionPreference='"'Stop'
+"'$line='"'counter	FAILED'
+"'$src='"'C:\\Users\\panda\\.codex\\generated_images\\01a2876f-55f2-7d12-b17d-b0d4f77ed1bc\\exec-8a3f9962-3533-4cfd-bc05-d90f4393dd0b.png'
+"'$dest='"'images\\counter.png'
+Copy-Item -LiteralPath "'$src -Destination $dest
+if((Get-FileHash $src).Hash -ne (Get-FileHash $dest).Hash){throw '"'hash mismatch'}
+"'$b=[IO.File]::ReadAllBytes((Resolve-Path $dest))
+$w=[Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,16))
+$height=[Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,20))
+$line="counter	counter.png	${w}x$height"
+[IO.File]::AppendAllText((Join-Path (Get-Location) '"'images\\log.txt'),"'$line+[Environment]::NewLine)
+$line' in C:\Users\panda\新しいフォルダー\kuka-astra\astra\photos
+ succeeded in 1006ms:
+counter	counter.png	1536x1024
+
+exec
+"C:\\Users\\panda\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe" -Command '$ErrorActionPreference='"'Stop'
+"'$line='"'tex_facet	FAILED'
+"'$src='"'C:\\Users\\panda\\.codex\\generated_images\\01a2876f-55f2-7d12-b17d-b0d4f77ed1bc\\exec-5f67c4b0-717a-4836-95ac-f7b8761bbe63.png'
+"'$dest='"'images\\tex_facet.png'
+Copy-Item -LiteralPath "'$src -Destination $dest
+if((Get-FileHash $src).Hash -ne (Get-FileHash $dest).Hash){throw '"'hash mismatch'}
+"'$b=[IO.File]::ReadAllBytes((Resolve-Path $dest))
+$w=[Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,16))
+$height=[Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,20))
+$line="tex_facet	tex_facet.png	${w}x$height"
+[IO.File]::AppendAllText((Join-Path (Get-Location) '"'images\\log.txt'),"'$line+[Environment]::NewLine)
+$line' in C:\Users\panda\新しいフォルダー\kuka-astra\astra\photos
+ succeeded in 1821ms:
+tex_facet	tex_facet.png	1672x941
+
+exec
+"C:\\Users\\panda\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe" -Command '$items=Get-Content -Raw -Encoding UTF8 batch.json | ConvertFrom-Json
+$lines=Get-Content images'"\\log.txt
+if ("'$lines.Count -ne $items.Count -or (Get-ChildItem images -File).Count -ne 12){throw '"'count'}
+for ("'$i=0;$i -lt $items.Count;$i++){$id=$items[$i].id; $fields=$lines[$i].Split([char]9);if($fields.Count -ne 3 -or $fields[0] -cne $id -or $fields[1] -cne "$id.png" -or !(Test-Path "images'"\\"'$id.png")){throw $id}}
+$lines' in C:\Users\panda\新しいフォルダー\kuka-astra\astra\photos
+ succeeded in 1673ms:
+fv_edge	fv_edge.png	1672x941
+item_ingot	item_ingot.png	1536x1024
+item_coin	item_coin.png	1536x1024
+item_jewelry	item_jewelry.png	1536x1024
+item_silver	item_silver.png	1536x1024
+item_scrap	item_scrap.png	1536x1024
+item_industrial	item_industrial.png	1536x1024
+assay_scale	assay_scale.png	1536x1024
+assay_loupe	assay_loupe.png	1536x1024
+counter	counter.png	1536x1024
+tex_facet	tex_facet.png	1672x941
+
+codex
+Completed all 11 images with zero failures. Saved the original PNGs in [images](./images) and verified every entry in [log.txt](./images/log.txt).
+
+- Nine images are 1536 × 1024.
+- Two are 1672 × 941, the tool’s rounded 16:9 output.
+- `assay_loupe` was regenerated once to remove a stamp-like mark.
+
+All prompts were submitted verbatim. No images were post-processed, and `batch.json` remains unchanged. The built-in tool offered no separate quality setting.
+tokens used
+66,115

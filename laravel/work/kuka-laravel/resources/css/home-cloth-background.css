@@ -1,0 +1,11 @@
+/* The HERO retains its original composition; supplied backgrounds belong to the five middle sections. */
+.home-cloth-background { position: relative; isolation: isolate; background-color: #fffefa; }
+body[data-page="home"][data-locale] .home-cloth-background > .home-visual-hero { background-color: transparent; background-image: none; }
+.home-cloth-background #home-middle { background-color: #f8f5ee; background-image: url('/images/brand/home-middle-unified-background.webp'); background-size: cover; background-position: center; background-repeat: no-repeat; }
+.home-cloth-background #home-middle .home-visual-price-card,
+.home-cloth-background #home-middle .home-visual-reason-card,
+.home-cloth-background #home-middle .home-visual-item-card,
+.home-cloth-background #home-middle .home-visual-store,
+.home-cloth-background #home-middle .home-visual-news { background-color: rgba(255, 255, 255, .96); background-image: none; }
+.home-cloth-background #home-middle .home-visual-reason-card__copy { background-color: transparent; background-image: none; }
+.home-cloth-background #home-middle .home-visual-process-card__surface::before { background-color: rgba(255, 255, 255, .97); background-image: linear-gradient(125deg, #ffffff20, #f3f0e820); }

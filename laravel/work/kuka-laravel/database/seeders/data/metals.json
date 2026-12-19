@@ -1,0 +1,256 @@
+{
+    "metals": [
+        {
+            "code": "GOLD",
+            "slug": "gold",
+            "name": "金",
+            "english_name": "GOLD",
+            "symbol": "Au",
+            "unit": "円/g",
+            "accent": "#d18b12",
+            "price_source": "tanaka",
+            "sort_order": 10,
+            "purities": [
+                {
+                    "code": "K24",
+                    "display_name": "K24",
+                    "note": "",
+                    "is_representative": true,
+                    "is_published": true,
+                    "sort_order": 10,
+                    "coefficient": "1.00",
+                    "adjustment": "0"
+                },
+                {
+                    "code": "K22",
+                    "display_name": "K22",
+                    "note": "",
+                    "is_representative": false,
+                    "is_published": true,
+                    "sort_order": 20,
+                    "coefficient": "0.90",
+                    "adjustment": "0"
+                },
+                {
+                    "code": "K21.6",
+                    "display_name": "K21.6",
+                    "note": "",
+                    "is_representative": false,
+                    "is_published": true,
+                    "sort_order": 30,
+                    "coefficient": "0.900000",
+                    "adjustment": "0"
+                },
+                {
+                    "code": "K20",
+                    "display_name": "K20",
+                    "note": "",
+                    "is_representative": false,
+                    "is_published": true,
+                    "sort_order": 40,
+                    "coefficient": "0.833333",
+                    "adjustment": "0"
+                },
+                {
+                    "code": "K18",
+                    "display_name": "K18",
+                    "note": "",
+                    "is_representative": false,
+                    "is_published": true,
+                    "sort_order": 50,
+                    "coefficient": "0.75",
+                    "adjustment": "0"
+                },
+                {
+                    "code": "K14",
+                    "display_name": "K14",
+                    "note": "",
+                    "is_representative": false,
+                    "is_published": true,
+                    "sort_order": 60,
+                    "coefficient": "0.58",
+                    "adjustment": "0"
+                },
+                {
+                    "code": "K10",
+                    "display_name": "K10",
+                    "note": "",
+                    "is_representative": false,
+                    "is_published": true,
+                    "sort_order": 70,
+                    "coefficient": "0.416666",
+                    "adjustment": "0"
+                },
+                {
+                    "code": "K9",
+                    "display_name": "K9",
+                    "note": "",
+                    "is_representative": false,
+                    "is_published": true,
+                    "sort_order": 80,
+                    "coefficient": "0.375000",
+                    "adjustment": "0"
+                }
+            ]
+        },
+        {
+            "code": "SILVER",
+            "slug": "silver",
+            "name": "銀",
+            "english_name": "SILVER",
+            "symbol": "Ag",
+            "unit": "円/g",
+            "accent": "#8b95a3",
+            "price_source": "tanaka",
+            "sort_order": 20,
+            "purities": [
+                {
+                    "code": "SV1000",
+                    "display_name": "Sv1000",
+                    "note": "",
+                    "is_representative": true,
+                    "is_published": true,
+                    "sort_order": 10,
+                    "coefficient": "1.00",
+                    "adjustment": "0"
+                },
+                {
+                    "code": "SV970",
+                    "display_name": "Sv970",
+                    "note": "",
+                    "is_representative": false,
+                    "is_published": true,
+                    "sort_order": 20,
+                    "coefficient": "0.97",
+                    "adjustment": "0"
+                },
+                {
+                    "code": "SV950",
+                    "display_name": "Sv950",
+                    "note": "",
+                    "is_representative": false,
+                    "is_published": true,
+                    "sort_order": 30,
+                    "coefficient": "0.94",
+                    "adjustment": "0"
+                },
+                {
+                    "code": "SV925",
+                    "display_name": "Sv925",
+                    "note": "",
+                    "is_representative": false,
+                    "is_published": true,
+                    "sort_order": 40,
+                    "coefficient": "0.90",
+                    "adjustment": "0"
+                }
+            ]
+        },
+        {
+            "code": "PLATINUM",
+            "slug": "platinum",
+            "name": "プラチナ",
+            "english_name": "PLATINUM",
+            "symbol": "Pt",
+            "unit": "円/g",
+            "accent": "#6e7786",
+            "price_source": "tanaka",
+            "sort_order": 30,
+            "purities": [
+                {
+                    "code": "Pt1000",
+                    "display_name": "Pt1000",
+                    "note": "",
+                    "is_representative": true,
+                    "is_published": true,
+                    "sort_order": 10,
+                    "coefficient": "1.00",
+                    "adjustment": "0"
+                },
+                {
+                    "code": "Pt950",
+                    "display_name": "Pt950",
+                    "note": "",
+                    "is_representative": false,
+                    "is_published": true,
+                    "sort_order": 20,
+                    "coefficient": "0.9373",
+                    "adjustment": "0"
+                },
+                {
+                    "code": "Pt900",
+                    "display_name": "Pt900",
+                    "note": "",
+                    "is_representative": false,
+                    "is_published": true,
+                    "sort_order": 30,
+                    "coefficient": "0.8818",
+                    "adjustment": "0"
+                },
+                {
+                    "code": "Pt850",
+                    "display_name": "Pt850",
+                    "note": "",
+                    "is_representative": false,
+                    "is_published": true,
+                    "sort_order": 40,
+                    "coefficient": "0.824",
+                    "adjustment": "0"
+                }
+            ]
+        },
+        {
+            "code": "PALLADIUM",
+            "slug": "palladium",
+            "name": "パラジウム",
+            "english_name": "PALLADIUM",
+            "symbol": "Pd",
+            "unit": "円/g",
+            "accent": "#647c86",
+            "price_source": "apre",
+            "sort_order": 40,
+            "purities": [
+                {
+                    "code": "PD1000",
+                    "display_name": "Pd1000",
+                    "note": "",
+                    "is_representative": true,
+                    "is_published": true,
+                    "sort_order": 10,
+                    "coefficient": "1.00",
+                    "adjustment": "0"
+                },
+                {
+                    "code": "PD950",
+                    "display_name": "Pd950",
+                    "note": "",
+                    "is_representative": false,
+                    "is_published": true,
+                    "sort_order": 20,
+                    "coefficient": "0.938",
+                    "adjustment": "0"
+                },
+                {
+                    "code": "PD900",
+                    "display_name": "Pd900",
+                    "note": "",
+                    "is_representative": false,
+                    "is_published": true,
+                    "sort_order": 30,
+                    "coefficient": "0.874",
+                    "adjustment": "0"
+                },
+                {
+                    "code": "PD850",
+                    "display_name": "Pd850",
+                    "note": "",
+                    "is_representative": false,
+                    "is_published": true,
+                    "sort_order": 40,
+                    "coefficient": "0.82",
+                    "adjustment": "0"
+                }
+            ]
+        }
+    ]
+}

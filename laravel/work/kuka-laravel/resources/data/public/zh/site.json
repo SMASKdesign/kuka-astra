@@ -1,0 +1,436 @@
+{
+    "photo_alts": {
+        "window": "窗边的咨询桌椅",
+        "necklace": "项链上成排宝石的切面与镶座特写",
+        "glass": "以黑框玻璃隔开的咨询室",
+        "company": "KUKA门店入口",
+        "news": "金色墙面前的吊灯",
+        "contact": "窗边的咨询座位",
+        "items": "陈列的项链",
+        "process": "玻璃隔断咨询室"
+    },
+    "locale": {
+        "label": "简体中文",
+        "short_label": "简体中文",
+        "review_label": ""
+    },
+    "meta": {
+        "notice": "",
+        "review_banner": ""
+    },
+    "publication": {
+        "translation_status": "approved",
+        "pages": {
+            "home": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "prices": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "items": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "process": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "company": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "news": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "news_show": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "contact": {
+                "page_status": "published",
+                "is_indexable": true
+            }
+        }
+    },
+    "brand": {
+        "name": "KUKA",
+        "tagline": "贵金属收购服务",
+        "description": "重视清晰、细致评估说明的贵金属收购公开网站。"
+    },
+    "navigation": [
+        {
+            "page_key": "home",
+            "label": "首页",
+            "home_label": "首页"
+        },
+        {
+            "page_key": "prices",
+            "label": "行情信息"
+        },
+        {
+            "page_key": "items",
+            "label": "收购品类"
+        },
+        {
+            "page_key": "process",
+            "label": "交易流程"
+        },
+        {
+            "page_key": "company",
+            "label": "公司信息"
+        },
+        {
+            "page_key": "news",
+            "label": "通知"
+        },
+        {
+            "page_key": "contact",
+            "label": "联系我们"
+        }
+    ],
+    "assurances": [
+        {
+            "title": "鉴定费 0日元",
+            "description": "预计不收取鉴定相关费用。"
+        },
+        {
+            "title": "清晰说明",
+            "description": "用易懂的方式说明鉴定思路。"
+        },
+        {
+            "title": "重视隐私",
+            "description": "重视安静、安心的咨询环境。"
+        }
+    ],
+    "seo": {
+        "home": {
+            "title": "黄金、铂金及贵金属收购与交易｜Kuka Precious Metals Japan",
+            "description": "Kuka Precious Metals Japan位于东京都千代田区神田锦町，提供金、银、铂金及钯金等贵金属收购与交易服务。我们参考公开行情，仔细确认成色、重量和状态，服务个人及企业客户。"
+        },
+        "prices": {
+            "title": "今日黄金、白银、铂金及钯金价格行情｜Kuka Precious Metals Japan",
+            "description": "查看今日金、银、铂金及钯金的行情与收购参考价格，包括企业收购价、一般收购价和销售价。"
+        },
+        "items": {
+            "title": "贵金属收购品类：金属锭、硬币与珠宝｜Kuka Precious Metals Japan",
+            "description": "收购金属锭、硬币与纪念章、珠宝首饰、贵金属制品、破损物品、废料及工业用材料，并确认成色、重量和状态。"
+        },
+        "process": {
+            "title": "贵金属收购交易流程｜Kuka Precious Metals Japan",
+            "description": "了解从到店咨询、受理、评估、报价、身份确认到付款的六个步骤。"
+        },
+        "company": {
+            "title": "公司信息与交通｜Kuka Precious Metals Japan",
+            "description": "了解位于东京都千代田区神田锦町的Kuka Precious Metals Japan的公司信息、所在地及Google地图交通信息。"
+        },
+        "news": {
+            "title": "通知与最新信息｜Kuka Precious Metals Japan",
+            "description": "查看Kuka Precious Metals Japan有关营业、贵金属交易、行情及服务的通知与最新信息。"
+        },
+        "contact": {
+            "title": "贵金属收购与交易咨询｜Kuka Precious Metals Japan",
+            "description": "有关金、银、铂金、钯金等贵金属收购与交易的问题，请通过咨询表单联系Kuka Precious Metals Japan。"
+        }
+    },
+    "ui": {
+        "skip_link": "跳到正文",
+        "state_label": "网站状态",
+        "utility_secondary": "",
+        "main_navigation": "主导航",
+        "footer_navigation": "页脚导航",
+        "footer_preview": "",
+        "footer_indexing": "",
+        "mobile_fixed_navigation": "手机固定菜单",
+        "line_unavailable": "LINE\n未连接",
+        "line_unavailable_aria": "LINE尚未连接",
+        "line_modal_title": "通过LINE联系我们",
+        "line_modal_lead": "请使用智能手机扫描二维码。",
+        "line_modal_qr_alt": "官方LINE二维码",
+        "line_modal_close": "关闭",
+        "access": "交通",
+        "contact": "联系我们",
+        "language_navigation": "选择语言",
+        "translation_unavailable": "无对应翻译",
+        "home": "首页",
+        "not_found": {
+            "title": "页面未找到",
+            "description": "您访问的页面可能已被移动或删除。请检查网址，或返回首页查找所需内容。",
+            "home_action": "返回首页",
+            "links_label": "相关页面"
+        },
+        "cta": {
+            "eyebrow": "Contact",
+            "title": "请先告诉我们\n您的物品情况。",
+            "lead": "请查看到店方式与交易流程说明。",
+            "contact": "前往联系页面",
+            "process": "查看交易流程"
+        },
+        "mobile": {
+            "open": "打开菜单",
+            "close": "关闭菜单",
+            "dialog": "主菜单",
+            "navigation": "手机导航"
+        },
+        "common": {
+            "important": "重要",
+            "back_to_news": "返回通知列表",
+            "tax_included": "含税",
+            "change": "较前日"
+        },
+        "line_available": "LINE\n咨询",
+        "mobile_fixed_line": "通过LINE咨询",
+        "mobile_fixed_prices": "行情信息"
+    },
+    "home": {
+        "utility": {
+            "text": "收购金、银、铂金及钯金"
+        },
+        "hero": {
+            "image": "images/brand/fv-background-global.png",
+            "alt": "",
+            "eyebrow": {
+                "text": "关注国内外贵金属市场，开展透明交易",
+                "desktop_lines": []
+            },
+            "title": {
+                "text": "金、银、铂金、钯金交易，遵循明确标准",
+                "desktop_lines": []
+            },
+            "brand": "Kuka Precious Metals Japan",
+            "lead": {
+                "text": "参考公开行情，仔细确认成色、重量及状态。",
+                "desktop_lines": []
+            },
+            "assurances": [
+                {
+                    "icon": "free-appraisal",
+                    "title": "评估费及取消费",
+                    "description": "免费"
+                },
+                {
+                    "icon": "market-price",
+                    "title": "依据公开行情",
+                    "description": "更新价格"
+                },
+                {
+                    "icon": "line",
+                    "title": "通过LINE",
+                    "description": "事先咨询"
+                },
+                {
+                    "icon": "individual-corporate",
+                    "title": "个人及企业",
+                    "description": "均可交易"
+                }
+            ],
+            "actions": [
+                {
+                    "key": "contact",
+                    "label": "咨询贵金属出售",
+                    "description": "门店信息与交通指南"
+                },
+                {
+                    "key": "line",
+                    "label": "用LINE事先咨询",
+                    "description": "只需发送照片，轻松咨询"
+                }
+            ],
+            "note": {
+                "text": "面向个人与企业客户，提供多种贵金属评估及收购服务。",
+                "desktop_lines": []
+            }
+        },
+        "prices": {
+            "eyebrow": "",
+            "title": {
+                "text": "今日收购参考价格",
+                "desktop_lines": []
+            },
+            "lead": {
+                "text": "参考公开行情，确认成色、重量及状态后进行评估。",
+                "desktop_lines": []
+            },
+            "link": "详细查看行情信息",
+            "card_link": "查看详情",
+            "note": {
+                "text": "※收购价格因行情、成色、重量、状态和交易条件而变化。最新信息请查看行情页面。",
+                "desktop_lines": []
+            }
+        },
+        "reasons": {
+            "eyebrow": "",
+            "title": {
+                "text": "让您安心咨询的理由",
+                "desktop_lines": []
+            },
+            "items": [
+                {
+                    "title": "清晰展示收购参考价格",
+                    "description": {
+                        "text": "可查看参考公开行情的收购参考价格。",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "title": "仔细确认成色、重量及状态",
+                    "description": {
+                        "text": "逐件确认物品并细致评估。",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "title": "初次到店也能安心咨询",
+                    "description": {
+                        "text": "可在安静的环境中咨询评估事项。",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "title": "安心的付款说明",
+                    "description": {
+                        "text": "在您确认成交内容后，我们会细致说明直至完成付款。",
+                        "desktop_lines": []
+                    }
+                }
+            ]
+        },
+        "process": {
+            "eyebrow": "",
+            "title": {
+                "text": "初次交易也安心的收购流程",
+                "desktop_lines": []
+            },
+            "steps": [
+                {
+                    "number": "01",
+                    "title": "到店与咨询",
+                    "description": {
+                        "text": "有关到店及交易的说明，请查看联系我们页面。",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "number": "02",
+                    "title": "受理",
+                    "description": {
+                        "text": "确认物品及必要文件。",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "number": "03",
+                    "title": "评估",
+                    "description": {
+                        "text": "使用专业设备确认成色、重量及状态。",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "number": "04",
+                    "title": "报价",
+                    "description": {
+                        "text": "说明评估结果并提出金额。",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "number": "05",
+                    "title": "身份确认",
+                    "description": {
+                        "text": "依据法律规定进行身份确认。",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "number": "06",
+                    "title": "付款",
+                    "description": {
+                        "text": "确认估价内容并完成身份确认后，将按规定方式支付。",
+                        "desktop_lines": []
+                    }
+                }
+            ],
+            "link": "详细查看交易流程"
+        },
+        "items": {
+            "eyebrow": "",
+            "title": {
+                "text": "可收购物品",
+                "desktop_lines": []
+            },
+            "lead": {
+                "text": "广泛收购贵金属、金属锭、硬币及废料等。",
+                "desktop_lines": []
+            },
+            "link": "查看所有收购品类",
+            "cards": [
+                {
+                    "item_id": "ingot",
+                    "label": "贵金属条块与金属锭"
+                },
+                {
+                    "item_id": "coin-medal",
+                    "label": "硬币与纪念章"
+                },
+                {
+                    "item_id": "jewelry",
+                    "label": "珠宝"
+                },
+                {
+                    "item_id": "silver-precious-products",
+                    "label": "贵金属制品"
+                },
+                {
+                    "item_id": "broken-scrap",
+                    "label": "废料与工业用材料"
+                }
+            ]
+        },
+        "store": {
+            "eyebrow": "",
+            "title": {
+                "text": "门店介绍",
+                "desktop_lines": []
+            },
+            "lead": {
+                "text": "在明亮整洁的店内，安心咨询。",
+                "desktop_lines": []
+            },
+            "link": "查看交通信息与地图"
+        },
+        "news": {
+            "eyebrow": "Latest news",
+            "title": {
+                "text": "最新通知",
+                "desktop_lines": []
+            },
+            "link": "查看通知列表"
+        },
+        "final_cta": {
+            "eyebrow": "Contact",
+            "title": {
+                "text": "欢迎随时咨询。",
+                "desktop_lines": []
+            },
+            "lead": {
+                "text": "请查看到店方式与交易流程说明。",
+                "desktop_lines": []
+            },
+            "actions": [
+                {
+                    "key": "line",
+                    "label": "用LINE事先咨询",
+                    "description": "只需发送照片，轻松咨询"
+                },
+                {
+                    "key": "contact",
+                    "label": "咨询贵金属出售",
+                    "description": "门店信息与交通指南"
+                }
+            ]
+        }
+    }
+}

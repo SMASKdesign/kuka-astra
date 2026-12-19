@@ -1,0 +1,146 @@
+.foot {
+  position: relative;
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+/* 締め: 店の切子の壁。上の照明から光が落ちるように、上ほど明るい */
+.cta {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(6rem, 12vw, 11rem) 0 clamp(5rem, 9vw, 8rem);
+  overflow: hidden;
+  /* 上の区画（明るい地）から、硬貨の縁のような弧で暗い壁へ切り替える */
+  border-radius: 50% 50% 0 0 / clamp(40px, 7vw, 120px) clamp(40px, 7vw, 120px) 0 0;
+  margin-top: calc(clamp(40px, 7vw, 120px) * -1);
+  box-shadow: 0 -1px 0 rgb(226 195 138 / 0.55);
+}
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url('/gara/facet.svg') center top / max(1400px, 110%) auto no-repeat;
+  opacity: 0.55;
+  mask-image: radial-gradient(120% 90% at 50% 0%, #000 20%, transparent 85%);
+}
+.cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(80% 60% at 50% -10%, rgb(201 139 69 / 0.55), transparent 70%),
+    linear-gradient(180deg, transparent 40%, var(--ink));
+}
+.ctaIn {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 1.2rem;
+}
+.ctaEn {
+  font-family: var(--f-lat);
+  font-weight: 300;
+  font-size: clamp(3.2rem, 1.6rem + 7vw, 8.5rem);
+  line-height: 0.9;
+  color: rgb(226 195 138 / 0.28);
+  letter-spacing: 0.02em;
+}
+.ctaTitle {
+  margin-top: calc(clamp(1.6rem, 0.8rem + 3.5vw, 4.4rem) * -1);
+  font-size: clamp(1.6rem, 1.1rem + 2.2vw, 2.9rem);
+  font-weight: 800;
+}
+.ctaSub {
+  color: var(--on-ink-2);
+  margin-bottom: 1.2rem;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(200px, 300px) 1fr;
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0 2.5rem;
+  border-top: 1px solid var(--line-ink);
+}
+.brand img {
+  width: 120px;
+  height: auto;
+  margin-bottom: 1.6rem;
+}
+.leadT {
+  font-family: var(--f-min);
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+.leadS {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--on-ink-2);
+}
+
+.map {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 2rem 1.5rem;
+  font-size: 0.85rem;
+}
+.mapH {
+  display: block;
+  font-family: var(--f-min);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid rgb(226 195 138 / 0.4);
+}
+.map li a {
+  display: block;
+  padding: 0.2rem 0;
+  color: var(--on-ink-2);
+}
+.map a:hover {
+  color: var(--gold-lt);
+}
+.mapNote {
+  font-size: 0.78rem;
+  color: var(--on-ink-2);
+  margin-bottom: 0.3rem;
+}
+
+.info {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line-ink);
+  font-size: 0.85rem;
+}
+.info dt {
+  font-size: 0.72rem;
+  color: var(--gold-lt);
+  letter-spacing: 0.14em;
+}
+.info dd {
+  color: var(--on-ink-2);
+}
+.info .num {
+  font-size: 1.3rem;
+  color: var(--on-ink);
+}
+.copy {
+  grid-column: 1 / -1;
+  font-size: 0.72rem;
+  color: rgb(244 241 234 / 0.5);
+  font-family: var(--f-lat);
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 760px) {
+  .body {
+    grid-template-columns: 1fr;
+  }
+}

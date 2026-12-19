@@ -1,0 +1,64 @@
+# =============================================================
+#  kukagold.co.jp ドキュメントルート
+#  既存の記述（XServerのキャッシュ・常時SSL・Basic認証）はそのまま残し、
+#  Laravel 用の記述を下に足したもの。2026-09-04
+#
+#  ※ Basic認証は公開日に外す。外すのはサーバーパネルの
+#     「アクセス制限」からで、このファイルを直接編集しない。
+# =============================================================
+# ---- ディレクトリへのアクセスは index.php を使う ----
+DirectoryIndex index.php
+# ---- XServer のキャッシュ設定（変更しない） ----
+SetEnvIf Request_URI ".*" Ngx_Cache_NoCacheMode=off
+SetEnvIf Request_URI ".*" Ngx_Cache_StaticMode
+RewriteEngine on
+# Uploaded files must never execute, including multiple-extension names.
+RewriteRule ^storage(?:/.*)?\.(?:php[0-9]*|phtml|pht|phar|cgi|fcgi|pl|py|rb|sh|bash|asp|aspx|jsp|jspx|shtml|shtm)(?:[./].*)?$ - [F,L,NC]
+# ---- www なしへ統一（2026-10-21 追加） ----
+# www.kukagold.co.jp が同じページを 200 で返していたため、http/https とも
+# https://kukagold.co.jp へ 1 回の 301 で送る。常時SSLより前に置いて二重転送を避ける。
+RewriteCond %{HTTP_HOST} ^www\.kukagold\.co\.jp$ [NC]
+RewriteRule ^(.*)$ https://kukagold.co.jp/$1 [R=301,L]
+# ---- 常時SSL（変更しない） ----
+RewriteCond %{HTTPS} !on
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+# ---- index URL の正規化（ブラウザから直接要求された場合のみ） ----
+RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]) [NC]
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+index\.php(?:[?\s]) [NC]
+RewriteRule ^index\.php$ / [R=301,L]
+# ---- Basic認証（変更しない・公開日まで） ----
+# =============================================================
+#  ここから下が KUKA買取店（Laravel）用
+# =============================================================
+<IfModule mod_negotiation.c>
+    # 拡張子の推測とディレクトリ一覧を止める
+    Options -MultiViews -Indexes
+</IfModule>
+# AVIF派生画像とWebP fallbackの配信形式を明示する。
+<IfModule mod_mime.c>
+    AddType image/avif .avif
+    AddType image/webp .webp
+</IfModule>
+# テキストだけを圧縮する。画像・動画・キャッシュ方針は変更しない。
+# mod_deflate が使用できない環境では、このブロックだけ無視される。
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml text/xml image/svg+xml
+</IfModule>
+# Authorization ヘッダを PHP に渡す（管理画面の認証で必要）
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteCond %{HTTP:x-xsrf-token} .
+RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+# 末尾スラッシュの正規化（/ja/prices/ → /ja/prices）
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} (.+)/$
+RewriteRule ^ %1 [L,R=301]
+# 実ファイル・実ディレクトリ以外はすべて Laravel へ
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]
+# 設定ファイルやバックアップを URL から読ませない
+<FilesMatch "^\.(env|git.*|user\.ini)$|\.(bak|old|sql|log|tar|gz|zip)$">
+    Require all denied
+</FilesMatch>

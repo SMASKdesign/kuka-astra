@@ -1,0 +1,11 @@
+fv_edge	fv_edge.png	1672x941
+item_ingot	item_ingot.png	1536x1024
+item_coin	item_coin.png	1536x1024
+item_jewelry	item_jewelry.png	1536x1024
+item_silver	item_silver.png	1536x1024
+item_scrap	item_scrap.png	1536x1024
+item_industrial	item_industrial.png	1536x1024
+assay_scale	assay_scale.png	1536x1024
+assay_loupe	assay_loupe.png	1536x1024
+counter	counter.png	1536x1024
+tex_facet	tex_facet.png	1672x941

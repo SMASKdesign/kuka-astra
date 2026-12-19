@@ -1,0 +1,182 @@
+{
+    "copy": {
+        "updated": "업데이트",
+        "hero": {
+            "image": "images/pages/hero-prices-001.webp",
+            "alt": "KUKA의 금·은 잉곳과 정밀 저울, 루페",
+            "title": "시세 정보",
+            "lead": "금·은·백금·팔라듐의 참고 가격을 품위별로 확인할 수 있습니다.",
+            "width": 3840,
+            "height": 2160
+        },
+        "breadcrumb": "시세 정보",
+        "actions": {
+            "updated": "업데이트",
+            "print": "인쇄",
+            "pdf": "PDF 저장",
+            "pdf_title": "인쇄 대화상자에서 PDF로 저장할 수 있습니다",
+            "pdf_notice": "인쇄 대화상자의 대상에서 'PDF로 저장'을 선택해 주세요.",
+            "orientation_label": "용지 방향",
+            "portrait": "A4 세로",
+            "landscape": "A4 가로",
+            "print_date": "인쇄일",
+            "line": "LINE 사전 상담",
+            "line_description": "사진으로 간편 상담",
+            "contact": "귀금속 매각 상담하기",
+            "contact_description": "24시간 접수 · 간편한 양식"
+        },
+        "cards": {
+      "baseline_label": "KUKA 기준 가격",
+      "detail_link": "{metal} 상세 가격표 보기",
+            "group_label": "금속별 대표 가격",
+            "reference_suffix": "참고 가격",
+            "change": "전일 대비",
+            "chart_title": "{metal} 가격 추이",
+            "chart_description": "공개된 매입 참고 가격의 추이입니다.",
+            "trend_table": "{metal} 추이 데이터",
+            "point": "시점",
+            "value": "참고 가격",
+            "today": "오늘",
+            "days_ago": "{count}일 전",
+            "empty": "현재 표시할 수 있는 가격이 없습니다."
+        },
+        "table": {
+            "caption": "{metal}의 순도별 매입 참고 가격",
+            "heading": "{metal} 참고 가격",
+            "grade": "순도",
+            "reference_price": "참고 가격",
+            "change": "전일 대비",
+            "note": "비고",
+            "unavailable": "—",
+            "currency": "엔",
+            "section_title": "품위별 참고 가격",
+            "section_lead": "금속별 품위에 따른 참고 가격을 확인하실 수 있습니다."
+        },
+        "notes": {
+            "title": "확인해 주세요"
+        },
+        "related": {
+            "title": "관련 정보 및 안내",
+            "items": [
+                {
+                    "key": "items",
+                    "route": "items",
+                    "image": "images/pages/hero-items.png",
+                    "alt": "매입 품목 이미지",
+                    "title": "매입 품목 보기",
+                    "description": "지금·코인·주얼리 등의 매입 품목을 확인합니다."
+                },
+                {
+                    "key": "process",
+                    "route": "process",
+                    "image": "images/pages/hero-process.png",
+                    "alt": "거래 절차 이미지",
+                    "title": "거래 절차 보기",
+                    "description": "처음 이용하시는 분을 위한 여섯 단계를 확인합니다."
+                },
+                {
+                    "key": "documents",
+                    "route": "process",
+                    "image": "images/pages/hero-contact.png",
+                    "alt": "필요 서류 이미지",
+                    "title": "필요 서류 확인",
+                    "description": "방문 시 필요한 본인 확인 서류를 확인합니다."
+                },
+                {
+                    "key": "company",
+                    "route": "company",
+                    "image": "images/pages/kuka-storefront.webp",
+                    "alt": "KUKA 매장 입구",
+                    "title": "회사 정보 보기",
+                    "description": "매장 정보·오시는 길·허가 정보를 확인합니다."
+                }
+            ]
+        },
+        "noscript": "가격 카드 전환에는 JavaScript가 필요합니다. 가격과 순도표는 초기 HTML에서 확인할 수 있습니다.",
+        "type_group_label": "가격 종류",
+        "type_pending": "이 가격은 준비 중입니다. 공개되는 대로 여기에 게재합니다."
+    },
+    "meta": {
+        "label": "매입 참고 가격",
+        "disclaimer": "표시 가격은 시세, 순도, 중량, 상태 및 거래 조건에 따라 변동됩니다."
+    },
+    "notes": [
+        "표시 가격은 참고값이며 실제 매입 가격은 시세, 순도, 중량, 상태 및 거래 조건에 따라 달라질 수 있습니다.",
+        "정식 감정 금액은 실물 확인 후 안내합니다.",
+        "당사에서는 매입 성립 금액이 200만 엔 이상인 경우 현금으로 지급하지 않습니다. 소정의 방법으로 지급합니다.",
+        "가격 추이는 그래프에서 확인할 수 있습니다. PDF는 브라우저의 인쇄 기능으로 저장할 수 있습니다."
+    ],
+    "labels": {
+        "metals": {
+            "GOLD": {
+                "name": "금",
+                "unit": "엔/g"
+            },
+            "SILVER": {
+                "name": "은",
+                "unit": "엔/g"
+            },
+            "PLATINUM": {
+                "name": "백금",
+                "unit": "엔/g"
+            },
+            "PALLADIUM": {
+                "name": "팔라듐",
+                "unit": "엔/g"
+            }
+        },
+        "grades": {
+            "K24": "K24",
+            "K22": "K22",
+            "K21.6": "K21.6",
+            "K20": "K20",
+            "K18": "K18",
+            "K14": "K14",
+            "K10": "K10",
+            "K9": "K9",
+            "SV1000": "Sv1000",
+            "SV950": "Sv950",
+            "SV925": "Sv925",
+            "SV900": "SV900",
+            "SV800": "SV800",
+            "Pt1000": "Pt1000",
+            "Pt950": "Pt950",
+            "Pt900": "Pt900",
+            "Pt850": "Pt850",
+            "Pd1000": "순팔라듐",
+            "Pd950": "Pd950",
+            "Pd900": "Pd900",
+            "Pd500": "Pd500",
+            "SV970": "Sv970",
+            "PD1000": "Pd1000",
+            "PD950": "Pd950",
+            "PD900": "Pd900",
+            "PD850": "Pd850"
+        }
+    },
+    "price_types": [
+        {
+            "code": "trade",
+            "label": "사업자 매입가격",
+            "description": "사업자로부터 매입할 때의 참고 가격입니다.",
+            "has_data": false
+        },
+        {
+            "code": "retail",
+            "label": "판매가격",
+            "description": "당사가 판매할 때의 참고 가격입니다.",
+            "has_data": false
+        },
+        {
+            "code": "consumer",
+            "label": "일반 매입가격",
+            "description": "개인 고객으로부터 매입할 때의 참고 가격입니다.",
+            "has_data": true
+        }
+    ],
+    "customs_guidance": {
+        "text": "당사는 법령 준수 및 적정한 거래를 위해 부정한 유통이 의심되는 금괴 등의 매입을 거절할 수 있습니다. 판단 시에는 일본 세관이 공개한 「금 밀수 도감」의 사례와 물품의 형태·취득 경로 등을 확인합니다.",
+        "link_label": "일본 세관 「금 밀수 도감」 확인",
+        "url": "https://www.customs.go.jp/mizugiwa/gold/gold_photo.pdf"
+    }
+}

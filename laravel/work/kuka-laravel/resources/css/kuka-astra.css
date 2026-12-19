@@ -1,0 +1,5102 @@
+/*
+ * KUKA 2026-12 リデザイン（kuka-astra）
+ * 画面の見た目だけを受け持つ。印刷はビルド済みの旧 CSS（media="print"）がそのまま受け持つので、
+ * このファイルの指定はすべて @media screen の中に置く。
+ * HTML のクラス名・id・data-* 属性・JS には手を入れていない。
+ *
+ * 店の素材から作った見た目:
+ *   黒いスチールの方立て（1px の縦線） / 琥珀色の多面体の壁 / ヘリンボーンの床 / 角を落とした八角形
+ * 色: 墨（無彩色）と生成りの紙、差し色は金 1 色だけ。
+ */
+
+@media screen {
+
+/* ---------- 基本 ---------- */
+:root {
+  --ink: #1b1a18;
+  --ink-2: #24221f;
+  --stone: #302e2a;
+  --paper: #f4f1ea;
+  --paper-2: #ebe6db;
+  --white: #fbfaf6;
+  --gold: #b8863b;
+  --gold-lt: #e2c38a;
+  --gold-dk: #7d5820;
+  --line: rgb(27 26 24 / .14);
+  --line-strong: rgb(27 26 24 / .28);
+  --line-dark: rgb(251 250 246 / .16);
+  --text: #2a2825;
+  --text-sub: #5f5b54;
+  --text-on-dark: rgb(251 250 246 / .9);
+  --text-on-dark-sub: rgb(251 250 246 / .66);
+  --f-min: 'Shippori Mincho B1', 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', serif;
+  /* 「数字見にくいので文字に関しては改修前のでいい」（12-19）: 数字と欧文は改修前の明朝（游明朝）に戻した */
+  --f-lat: 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'Times New Roman', serif;
+  --f-sans: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic', 'YuGothic', 'Noto Sans JP', Meiryo, sans-serif;
+  --gutter: clamp(20px, 5vw, 64px);
+  --container: 1240px;
+  --cut: 14px;
+  --cut-lg: 28px;
+  --header-h: 84px;
+  color-scheme: light;
+  accent-color: var(--gold-dk);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--f-sans);
+  font-size: 1rem;
+  line-height: 1.85;
+  letter-spacing: .02em;
+  font-feature-settings: "palt" 0;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.is-nav-open,
+body.is-line-modal-open,
+body.is-privacy-modal-open { overflow: hidden; }
+
+img, svg, video, canvas, iframe { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+h1, h2, h3, h4 { margin: 0; font-weight: 500; line-height: 1.5; text-wrap: balance; word-break: auto-phrase; }
+p { margin: 0; text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; }
+dl, dd, figure { margin: 0; }
+table { border-collapse: collapse; }
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px; top: -80px;
+  z-index: 400;
+  padding: 10px 18px;
+  background: var(--gold-lt);
+  color: var(--ink);
+  font-size: .875rem;
+  text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+.dev-notice { display: none; }
+.translation-review-banner {
+  margin: 0;
+  padding: 10px var(--gutter);
+  background: var(--stone);
+  color: var(--white);
+  font-size: .8125rem;
+  text-align: center;
+}
+
+.public-container,
+.home-visual-container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.page-main { display: block; }
+
+/* 角を落とした形（店の八角形の柱から） */
+.astra-cut,
+.home-visual-reason-card > img,
+.home-visual-item-card > img,
+.home-visual-store > img,
+.items-rebuild-card > img,
+.process-rebuild-step > img,
+.company-rebuild-access__media {
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut));
+}
+
+/* 大きな細い欧文（飾り。読み上げない） */
+.astra-giant {
+  position: absolute;
+  z-index: 0;
+  font-family: var(--f-lat);
+  font-weight: 300;
+  font-size: clamp(6rem, 2rem + 12vw, 14rem);
+  line-height: .8;
+  letter-spacing: -.02em;
+  color: rgb(184 134 59 / .16);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.astra-lat {
+  font-family: var(--f-lat);
+  font-weight: 500;
+  letter-spacing: .08em;
+}
+
+/* ---------- ボタン ---------- */
+.button,
+.consultation-cta {
+  --btn-cut: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 12px 28px;
+  border: 0;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--f-sans);
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .06em;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  clip-path: polygon(var(--btn-cut) 0, calc(100% - var(--btn-cut)) 0, 100% var(--btn-cut), 100% calc(100% - var(--btn-cut)), calc(100% - var(--btn-cut)) 100%, var(--btn-cut) 100%, 0 calc(100% - var(--btn-cut)), 0 var(--btn-cut));
+  transition: background-color .2s ease, color .2s ease;
+}
+.button:hover,
+.consultation-cta:hover { background: var(--gold-lt); }
+.button:disabled { opacity: .5; cursor: not-allowed; }
+.button:focus-visible,
+.consultation-cta:focus-visible { outline-offset: 4px; }
+
+.button--outline {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.button--outline:hover { background: rgb(27 26 24 / .06); }
+.button--gold { background: var(--gold); color: var(--ink); }
+
+.consultation-cta { min-height: 64px; padding: 12px 26px 12px 20px; }
+.consultation-cta__icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+.consultation-cta__icon svg { width: 24px; height: 24px; }
+.consultation-cta__icon img,
+.home-line-logo { width: 28px; height: auto; }
+.home-visual-action__copy { display: grid; gap: 2px; }
+.home-visual-action__copy strong { font-size: .9375rem; font-weight: 600; }
+.home-visual-action__copy small { font-size: .75rem; font-weight: 400; opacity: .78; letter-spacing: .04em; }
+
+.consultation-cta--line {
+  background: transparent;
+  color: var(--white);
+  box-shadow: inset 0 0 0 1px rgb(251 250 246 / .38);
+}
+.consultation-cta--line:hover { background: rgb(251 250 246 / .08); }
+
+.text-link,
+.home-section-cta,
+.home-visual-outline-link,
+.home-price-link,
+.items-rebuild-faq__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  font-size: .875rem;
+  letter-spacing: .06em;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+.text-link::after,
+.home-section-cta::after,
+.home-visual-outline-link::after,
+.home-price-link::after,
+.items-rebuild-faq__all::after {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  transition: width .2s ease;
+}
+.text-link:hover::after,
+.home-section-cta:hover::after,
+.home-visual-outline-link:hover::after,
+.home-price-link:hover::after,
+.items-rebuild-faq__all:hover::after { width: 28px; }
+
+.eyebrow,
+.home-visual-kicker {
+  display: block;
+  margin-bottom: 18px;
+  font-family: var(--f-lat);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.notice-box {
+  padding: 16px 20px;
+  background: var(--paper-2);
+  font-size: .875rem;
+  line-height: 1.8;
+}
+.muted { color: var(--text-sub); font-size: .8125rem; }
+
+/* ---------- ヘッダー ---------- */
+.site-header {
+  position: relative;
+  z-index: 90;
+  background: var(--ink);
+  color: var(--white);
+}
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: var(--header-h);
+}
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  text-decoration: none;
+}
+.home-top-brand__image-frame { display: block; }
+.site-header .site-brand img { width: auto; height: 46px; }
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 34px);
+  font-size: .875rem;
+  letter-spacing: .08em;
+}
+.desktop-nav a {
+  position: relative;
+  padding-block: 8px;
+  color: var(--text-on-dark);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .2s ease;
+}
+.desktop-nav a:hover { color: var(--gold-lt); }
+.desktop-nav a[aria-current="page"] { color: var(--white); }
+.desktop-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: var(--gold);
+}
+.desktop-nav .nav-contact {
+  margin-left: 6px;
+  padding: 10px 20px;
+  color: var(--ink);
+  background: var(--gold);
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}
+.desktop-nav .nav-contact:hover { color: var(--ink); background: var(--gold-lt); }
+.desktop-nav .nav-contact[aria-current="page"]::after { display: none; }
+
+.mobile-nav-island { display: none; }
+.mobile-nav-toggle {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid rgb(251 250 246 / .3);
+  color: var(--white);
+  cursor: pointer;
+}
+.mobile-nav-toggle__icon { display: grid; gap: 5px; width: 20px; }
+.mobile-nav-toggle__icon span { display: block; height: 1px; background: currentColor; }
+
+.mobile-nav-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 24px;
+  padding: 16px var(--gutter) calc(28px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background:
+    linear-gradient(to bottom, rgb(27 26 24 / .94), rgb(27 26 24 / .98) 60%),
+    url("../images/astra/facet-wall-800.webp") center / cover,
+    var(--ink);
+  color: var(--white);
+}
+.mobile-nav-panel__head { display: flex; align-items: center; justify-content: space-between; }
+.mobile-nav-panel__brand img { width: auto; height: 72px; }
+.mobile-nav-close {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid rgb(251 250 246 / .3);
+  color: var(--white);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.mobile-nav-panel > nav {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+}
+.mobile-nav-panel > nav a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  font-family: var(--f-min);
+  font-size: 1.375rem;
+  text-decoration: none;
+  color: var(--white);
+}
+.mobile-nav-panel > nav a::before {
+  content: "";
+  width: 14px;
+  height: 1px;
+  background: rgb(251 250 246 / .3);
+}
+.mobile-nav-panel > nav a[aria-current="page"] { color: var(--gold-lt); }
+.mobile-nav-panel > nav a[aria-current="page"]::before { width: 28px; background: var(--gold); }
+.mobile-nav-panel__language-title { margin-bottom: 8px; font-size: .75rem; letter-spacing: .14em; color: var(--text-on-dark-sub); }
+.mobile-language-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.mobile-language-nav a,
+.mobile-language-nav > span {
+  display: grid;
+  min-width: 72px;
+  min-height: 44px;
+  place-content: center;
+  padding: 6px 12px;
+  border: 1px solid rgb(251 250 246 / .24);
+  text-align: center;
+  text-decoration: none;
+  font-size: .8125rem;
+}
+.mobile-language-nav a[aria-current="page"] { border-color: var(--gold); color: var(--gold-lt); }
+.mobile-language-nav > span { opacity: .5; }
+.mobile-language-nav small { display: block; font-size: .625rem; }
+.mobile-nav-panel__notice { margin-top: 16px; font-size: .75rem; color: var(--text-on-dark-sub); }
+
+@media (max-width: 1080px) {
+  :root { --header-h: 68px; }
+  .desktop-nav { display: none; }
+  .mobile-nav-island { display: block; }
+  .site-header .site-brand img { height: 38px; }
+}
+
+/* ---------- トップ: ファーストビュー（宝飾のカタログの見開き） ----------
+ * 左: 店の実物写真（黒いベルベットの上で光るブレスレット）を断ち切りで大きく。左上に白い台の指輪を小さく重ねる。
+ * 右: ベルベットの黒の上に、縦組みの大きな明朝の見出し。
+ * 下: 既存の「Kuka Precious Metals Japan」を雑誌の題字のように大きく、写真に重ねる。
+ */
+.home-cloth-background { background: var(--paper); }
+
+.home-visual-hero {
+  --hero-h: max(640px, calc(100svh - var(--header-h)));
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: var(--hero-h);
+  overflow: hidden;
+  background: #0f0e0d;
+  color: var(--white);
+}
+
+.home-visual-hero__media {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  position: relative;
+  z-index: -2;
+  min-height: 100%;
+}
+.home-visual-hero__media .astra-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 46% 56%;
+  -webkit-mask-image: linear-gradient(to right, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 72%, transparent 100%);
+}
+.home-visual-hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(15 14 13 / .82), transparent 42%);
+}
+
+/* 白い台の指輪: 写真の左上に、焼き付けた紙焼きのように小さく重ねる */
+.astra-hero__photo {
+  position: absolute;
+  z-index: 1;
+  top: clamp(28px, 5vh, 56px);
+  left: var(--gutter);
+  width: clamp(150px, 15vw, 240px);
+  margin: 0;
+  padding: 6px;
+  background: var(--white);
+  box-shadow: 0 24px 48px rgb(0 0 0 / .45);
+  transform: rotate(-3deg);
+}
+.astra-hero__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 48% 40%; }
+
+.home-visual-hero__inner {
+  grid-column: 2;
+  grid-row: 1;
+  max-width: none;
+  margin: 0;
+  padding: clamp(40px, 7vh, 88px) var(--gutter) clamp(28px, 4vh, 48px) clamp(28px, 4vw, 64px);
+  align-self: stretch;
+  display: flex;
+}
+.home-visual-hero__content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto 1fr auto;
+  column-gap: clamp(28px, 3.5vw, 56px);
+  max-width: none;
+}
+.home-visual-hero__eyebrow {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: .8125rem;
+  letter-spacing: .16em;
+  line-height: 1.9;
+  color: var(--gold-lt);
+}
+.home-visual-hero h1 {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  writing-mode: vertical-rl;
+  font-family: var(--f-min);
+  font-weight: 500;
+  font-size: clamp(2rem, calc((var(--hero-h) - 200px) / 16.6), 3.25rem);
+  line-height: 1.75;
+  letter-spacing: .12em;
+  color: var(--white);
+  text-wrap: nowrap;
+}
+.home-visual-hero__lead {
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: 22px;
+  font-family: var(--f-min);
+  font-size: 1.0625rem;
+  line-height: 2;
+  color: var(--text-on-dark);
+}
+.home-visual-hero__lower {
+  grid-column: 1;
+  grid-row: 4;
+  display: grid;
+  gap: 22px;
+  align-self: end;
+}
+
+/* 題字: 既存の社名の欧文を大きく、写真の下に重ねる */
+.home-visual-hero__brand {
+  position: absolute;
+  z-index: 1;
+  left: var(--gutter);
+  bottom: calc(var(--hero-news-h, 64px) + clamp(12px, 2vh, 28px));
+  width: calc(54% - var(--gutter) - 24px);
+  margin: 0;
+  font-family: var(--f-lat);
+  font-weight: 300;
+  font-size: clamp(3rem, 6.4vw, 7rem);
+  line-height: .92;
+  letter-spacing: -.01em;
+  color: var(--white);
+  text-wrap: balance;
+  pointer-events: none;
+}
+
+.home-visual-hero__trust {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+}
+.home-visual-trust-item { display: block; padding-top: 10px; border-top: 1px solid rgb(226 195 138 / .38); }
+.home-visual-trust-item__icon { display: none; }
+.home-visual-trust-item > span:last-child { display: grid; gap: 0; }
+.home-visual-trust-item strong {
+  font-size: .6875rem;
+  font-weight: 400;
+  letter-spacing: .06em;
+  line-height: 1.6;
+  color: var(--text-on-dark-sub);
+}
+.home-visual-trust-item small {
+  font-family: var(--f-min);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.home-visual-hero__actions { display: grid; gap: 10px; }
+.home-visual-hero__actions .consultation-cta { width: 100%; }
+.home-visual-hero__note { font-size: .75rem; color: var(--text-on-dark-sub); }
+
+.home-visual-hero__news-bar {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 18px var(--gutter) 20px;
+  background: linear-gradient(to right, rgb(15 14 13 / .55), #0f0e0d 60%);
+  font-size: .8125rem;
+}
+.home-visual-hero__news-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  min-width: 0;
+}
+.home-visual-hero__news-label { color: var(--gold-lt); letter-spacing: .14em; }
+.home-visual-hero__news-date { font-family: var(--f-lat); font-size: 1rem; letter-spacing: .06em; color: var(--text-on-dark-sub); }
+.home-visual-hero__news-category { font-size: .6875rem; padding: 1px 8px; border: 1px solid var(--line-dark); color: var(--text-on-dark-sub); }
+.home-visual-hero__news-title { color: var(--white); text-decoration: none; }
+.home-visual-hero__news-title:hover { text-decoration: underline; text-underline-offset: 4px; }
+.home-visual-hero__news-all { flex: none; color: var(--text-on-dark-sub); text-decoration: none; letter-spacing: .08em; }
+.home-visual-hero__news-all:hover { color: var(--gold-lt); }
+
+/* 1 行固定の見出し（PC）と自然な改行（スマホ）の切り替え。旧デザインと同じ条件。 */
+.home-copy-desktop { display: none; }
+@media (min-width: 821px) {
+  body[data-page="home"][data-locale="ja"] .home-copy-natural--has-desktop-lines {
+    position: absolute;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  body[data-page="home"][data-locale="ja"] .home-copy-desktop { display: inline; }
+  body[data-page="home"][data-locale="ja"] .home-copy-desktop > span { display: block; }
+}
+
+/* 縦組みが入らない幅・高さ: 写真を上に、見出しは横組みで大きく */
+@media (max-width: 1100px), (max-height: 699px) {
+  .home-visual-hero { --hero-photo-h: min(62.5vw, 58svh); }
+  .home-visual-hero {
+    grid-template-columns: var(--gutter) minmax(0, 1fr) var(--gutter);
+    grid-template-rows: auto auto auto;
+    min-height: 0;
+  }
+  .home-visual-hero__media {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-height: 0;
+    height: var(--hero-photo-h);
+  }
+  .home-visual-hero__media .astra-hero__bg {
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  }
+  .home-visual-hero__brand {
+    bottom: auto;
+    top: calc(var(--hero-photo-h, 62.5vw) - 1.6em);
+    width: calc(100% - var(--gutter) * 2);
+    font-size: clamp(2.5rem, 9vw, 5.5rem);
+  }
+  .home-visual-hero__inner { grid-column: 2; grid-row: 2; padding: clamp(56px, 9vw, 96px) 0 40px; }
+  .home-visual-hero__content { display: block; }
+  .home-visual-hero h1 {
+    margin-top: 18px;
+    writing-mode: horizontal-tb;
+    font-size: clamp(1.75rem, 1rem + 3.4vw, 2.75rem);
+    line-height: 1.6;
+    letter-spacing: .06em;
+    text-wrap: balance;
+  }
+  .home-visual-hero__lower { margin-top: 32px; }
+  .home-visual-hero__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-visual-hero__news-bar { grid-column: 1 / -1; grid-row: 3; background: #0f0e0d; }
+}
+
+@media (max-width: 600px) {
+  .home-visual-hero { --hero-photo-h: min(100vw, 52svh); }
+  .astra-hero__photo { width: 34vw; top: 20px; padding: 4px; }
+  .home-visual-hero__trust { gap: 12px 16px; }
+  .home-visual-hero__actions { grid-template-columns: 1fr; }
+  .home-visual-hero__news-bar { flex-direction: column; align-items: flex-start; }
+}
+
+
+/* ---------- トップ: 中段の共通 ---------- */
+.home-middle { background: var(--paper); }
+.home-visual-section {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(72px, 10vw, 140px);
+}
+.home-visual-section > .home-visual-container { position: relative; }
+
+.home-visual-heading h2,
+.home-visual-intro h2,
+.home-visual-store h2,
+.home-visual-news h2 {
+  font-family: var(--f-min);
+  font-size: clamp(1.625rem, 1.1rem + 1.6vw, 2.5rem);
+  letter-spacing: .06em;
+  color: var(--ink);
+}
+.home-visual-section-link { margin-top: 48px; }
+
+/* 本日の買取参考価格 */
+.home-visual-prices { padding-top: clamp(64px, 8vw, 112px); }
+.astra-giant--prices { right: calc(var(--gutter) - .06em); top: -.3em; color: var(--gold); font-size: clamp(5rem, 1rem + 11vw, 13rem); }
+.home-visual-heading--prices { position: relative; z-index: 1; }
+.home-visual-prices-subhead {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 18px;
+  margin-top: 18px;
+}
+.home-visual-updated {
+  font-family: var(--f-lat);
+  font-size: 1.0625rem;
+  letter-spacing: .04em;
+  color: var(--text-sub);
+}
+.home-visual-prices-lead-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 32px;
+}
+.home-visual-prices-lead { font-size: .9375rem; }
+
+.home-prices-print {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 16px;
+  font-size: .8125rem;
+}
+.home-prices-print__field { display: grid; gap: 4px; color: var(--text-sub); }
+.home-prices-print select,
+.prices-print-orientation select {
+  min-height: 40px;
+  padding: 6px 34px 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%235f5b54'/%3E%3C/svg%3E") no-repeat right 12px center;
+  appearance: none;
+  color: var(--text);
+  font-size: .875rem;
+}
+.home-prices-print__button,
+.prices-document-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 16px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  font-size: .8125rem;
+  letter-spacing: .06em;
+  cursor: pointer;
+}
+.home-prices-print__button:hover,
+.prices-document-button:hover { background: rgb(27 26 24 / .06); }
+
+.home-visual-prices__layout { position: relative; z-index: 1; margin-top: 40px; }
+
+/* 価格の 4 枠: 方立て（1px の縦線）で区切る */
+.home-visual-price-grid,
+.prices-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line-strong);
+  border-block: 1px solid var(--line-strong);
+}
+.home-visual-price-card,
+.prices-card {
+  position: relative;
+  min-width: 0;
+  padding: 28px clamp(18px, 2vw, 30px) 26px;
+  background: var(--paper);
+}
+
+.home-visual-price-card__toggle,
+.prices-card__toggle { display: none; }
+.home-visual-price-card__details,
+.prices-card__details { display: grid; gap: 10px; }
+
+.home-visual-price-card__head,
+.prices-card__heading { display: flex; align-items: center; gap: 12px; }
+.home-visual-price-card__mark,
+.prices-card__symbol { display: block; width: 34px; height: 34px; flex: none; }
+.home-visual-price-card__mark img,
+.prices-card__symbol img { width: 100%; height: 100%; object-fit: contain; }
+.home-visual-price-card__name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; min-width: 0; }
+.home-visual-price-card__name h3 { font-family: var(--f-min); font-size: 1.25rem; color: var(--ink); }
+.home-visual-price-card__name small,
+.prices-metal-english {
+  font-family: var(--f-lat);
+  font-size: .875rem;
+  font-weight: 500;
+  letter-spacing: .2em;
+  color: var(--text-sub);
+}
+.home-visual-price-card__grade {
+  font-size: .75rem;
+  letter-spacing: .1em;
+  color: var(--text-sub);
+}
+.home-visual-price-card__value,
+.prices-card__price {
+  display: block;
+  font-family: var(--f-lat);
+  font-size: clamp(2.25rem, 1.6rem + 1.4vw, 3.125rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: .01em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink);
+}
+.home-visual-price-card__value small {
+  margin-left: 6px;
+  font-family: var(--f-sans);
+  font-size: .8125rem;
+  font-weight: 400;
+  letter-spacing: .04em;
+  color: var(--text-sub);
+}
+.change,
+.prices-card__change {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-sub);
+}
+.change--up,
+.prices-card__change.is-positive { color: var(--gold-dk); }
+.change--down,
+.prices-card__change.is-negative { color: #4f5a63; }
+.prices-card__change small { font-size: .75rem; color: var(--text-sub); }
+.prices-card__arrow { font-size: .875rem; }
+
+.home-daily-trend { margin-top: 6px; display: grid; gap: 6px; }
+.home-daily-trend figcaption { font-size: .6875rem; letter-spacing: .06em; color: var(--text-sub); }
+.home-daily-trend__plot {
+  position: relative;
+  height: 64px;
+  color: var(--gold-dk);
+  border-bottom: 1px solid var(--line);
+}
+.home-daily-trend__plot svg { width: 100%; height: 100%; overflow: visible; }
+.home-daily-trend__plot polyline,
+.home-daily-trend__plot path { fill: none; stroke: currentColor; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.home-daily-trend__plot polygon { fill: currentColor; opacity: .08; stroke: none; }
+.home-daily-trend__plot circle { fill: var(--paper); stroke: currentColor; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.home-daily-trend__plot text { fill: var(--text-sub); font-size: 10px; }
+.home-daily-trend__accessible {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.home-price-link,
+.prices-card__detail-link { justify-self: start; margin-top: 6px; font-size: .8125rem; }
+.prices-card__detail-link { color: var(--text); }
+
+.home-middle-price-footer { margin-top: 20px; }
+.home-visual-price-note { font-size: .75rem; color: var(--text-sub); }
+
+/* スマホ: 価格はアコーディオン（JS の data-open に合わせる） */
+@media (max-width: 1100px) and (min-width: 601px) {
+  .home-visual-price-grid,
+  .prices-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .home-visual-price-grid,
+  .prices-card-grid { grid-template-columns: 1fr; }
+  .home-visual-price-card,
+  .prices-card { padding: 0; }
+  .home-visual-price-card__toggle,
+  .prices-card__toggle {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto 18px;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 72px;
+    padding: 10px 16px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+  }
+  .home-visual-price-card__toggle-name,
+  .prices-card__toggle-name { display: grid; gap: 0; min-width: 0; line-height: 1.3; }
+  .home-visual-price-card__toggle-name strong,
+  .prices-card__toggle-name strong { white-space: nowrap; }
+  .home-visual-price-card__toggle-name strong,
+  .prices-card__toggle-name strong { font-family: var(--f-min); font-size: 1.0625rem; font-weight: 500; }
+  .home-visual-price-card__toggle-name small,
+  .prices-card__toggle-name small { font-family: var(--f-lat); font-size: .75rem; letter-spacing: .16em; color: var(--text-sub); }
+  .home-visual-price-card__toggle-price,
+  .prices-card__toggle-price {
+    font-family: var(--f-lat);
+    font-size: 1.625rem;
+    font-weight: 500;
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 1.1;
+  }
+  .home-visual-price-card__toggle-price small,
+  .prices-card__toggle-price small { margin-left: 4px; font-family: var(--f-sans); font-size: .6875rem; color: var(--text-sub); }
+  .home-visual-price-card__toggle-indicator,
+  .prices-card__toggle-indicator {
+    position: relative;
+    width: 18px;
+    height: 18px;
+  }
+  .home-visual-price-card__toggle-indicator::before,
+  .home-visual-price-card__toggle-indicator::after,
+  .prices-card__toggle-indicator::before,
+  .prices-card__toggle-indicator::after {
+    content: "";
+    position: absolute;
+    left: 3px; right: 3px; top: 50%;
+    height: 1px;
+    background: currentColor;
+    transition: transform .2s ease;
+  }
+  .home-visual-price-card__toggle-indicator::after,
+  .prices-card__toggle-indicator::after { transform: rotate(90deg); }
+  [data-open="true"] > button .home-visual-price-card__toggle-indicator::after,
+  [data-open="true"] > button .prices-card__toggle-indicator::after { transform: rotate(0deg); }
+
+  .home-visual-price-card__details,
+  .prices-card__details { display: none; padding: 4px 16px 22px; }
+  [data-open="true"] > .home-visual-price-card__details,
+  [data-open="true"] > .prices-card__details { display: grid; }
+  .home-visual-price-card__head,
+  .prices-card__heading { display: none; }
+  .astra-giant--prices { top: .1em; }
+}
+
+/* 価格の 4 列: 箱にしない。縦の細い罫だけで区切り、数字を大きく細く */
+.home-visual-price-grid {
+  gap: 0;
+  background: none;
+  border-block: 0;
+}
+.home-visual-price-card {
+  padding: 8px clamp(18px, 2.2vw, 34px) 8px;
+  background: none;
+  border-left: 1px solid var(--line-strong);
+}
+.home-visual-price-card:first-child { padding-left: 0; border-left: 0; }
+.home-visual-price-card__value {
+  font-weight: 300;
+  font-size: clamp(2.5rem, 1.4rem + 2.4vw, 4rem);
+  letter-spacing: -.01em;
+}
+@media (max-width: 1100px) and (min-width: 601px) {
+  .home-visual-price-card:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .home-visual-price-card:nth-child(n + 3) { margin-top: 32px; }
+}
+@media (max-width: 600px) {
+  .home-visual-price-grid { border-block: 1px solid var(--line-strong); }
+  .home-visual-price-card { border-left: 0; border-top: 1px solid var(--line); padding: 0; }
+  .home-visual-price-card:first-child { border-top: 0; }
+}
+
+/* 見開きの写真（価格と理由の間）: 店の実物を大きさを変えて重ねる。飾りなので読み上げない */
+.astra-lookbook {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  width: 100%;
+  margin: 0;
+  padding: clamp(24px, 4vw, 56px) var(--gutter) 0 0;
+}
+.astra-lookbook img { width: 100%; object-fit: cover; }
+.astra-lookbook__a { grid-column: 1 / 8; grid-row: 1; aspect-ratio: 16 / 10; }
+.astra-lookbook__b {
+  grid-column: 7 / 11;
+  grid-row: 1;
+  z-index: 1;
+  margin-top: clamp(80px, 14vw, 220px);
+  aspect-ratio: 4 / 5;
+  object-position: 50% 45%;
+  outline: clamp(6px, .8vw, 12px) solid var(--paper);
+}
+.astra-lookbook__c {
+  grid-column: 11 / 13;
+  grid-row: 1;
+  margin-top: clamp(12px, 3vw, 40px);
+  aspect-ratio: 3 / 4;
+}
+@media (max-width: 600px) {
+  .astra-lookbook__a { grid-column: 1 / 11; }
+  .astra-lookbook__b { grid-column: 6 / 13; margin-top: 40%; }
+  .astra-lookbook__c { display: none; }
+}
+
+/* 安心してご相談いただける理由: 雑誌の見開き。大きさの違う写真を互い違いに、番号を大きく */
+.home-visual-reasons {
+  padding-top: clamp(40px, 6vw, 80px);
+  background:
+    linear-gradient(to bottom, var(--paper), var(--paper-2) 260px, var(--paper-2) calc(100% - 260px), var(--paper));
+}
+.home-visual-reasons > .home-visual-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+.astra-giant--reasons { display: none; }
+.home-visual-reasons .home-visual-heading {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+  writing-mode: vertical-rl;
+}
+.home-visual-reasons .home-visual-heading h2 {
+  font-size: clamp(2rem, 1.2rem + 2vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: .2em;
+  line-height: 1.5;
+}
+.home-visual-reason-grid {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(48px, 6vw, 96px) 0;
+  counter-reset: reason;
+}
+.home-visual-reason-card {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  align-self: start;
+  gap: 20px;
+  counter-increment: reason;
+}
+.home-visual-reason-card:nth-child(4n + 1) { grid-column: 1 / 8; }
+.home-visual-reason-card:nth-child(4n + 2) { grid-column: 9 / 13; margin-top: clamp(80px, 12vw, 200px); }
+.home-visual-reason-card:nth-child(4n + 3) { grid-column: 2 / 7; }
+.home-visual-reason-card:nth-child(4n + 4) { grid-column: 8 / 13; margin-top: clamp(-120px, -6vw, 0px); }
+.home-visual-reason-card > img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.home-visual-reason-card:nth-child(4n + 2) > img { aspect-ratio: 4 / 5; }
+.home-visual-reason-card__copy { display: block; position: relative; }
+.home-visual-reason-card__icon { display: none; }
+.home-visual-reason-card::before {
+  content: counter(reason, decimal-leading-zero);
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  transform: translate(-.08em, -.52em);
+  font-family: var(--f-lat);
+  font-size: clamp(4rem, 2.6rem + 4vw, 7.5rem);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--gold);
+  pointer-events: none;
+}
+.home-visual-reason-card h3 {
+  font-family: var(--f-min);
+  font-size: clamp(1.25rem, 1rem + .8vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.home-visual-reason-card p { margin-top: 12px; font-size: .9375rem; color: var(--text-sub); }
+
+@media (max-width: 820px) {
+  .home-visual-reasons > .home-visual-container { grid-template-columns: 1fr; }
+  .home-visual-reasons .home-visual-heading { grid-column: 1; writing-mode: horizontal-tb; }
+  .home-visual-reasons .home-visual-heading h2 { letter-spacing: .08em; }
+  .home-visual-reason-grid { grid-row: 2; }
+}
+@media (max-width: 600px) {
+  .home-visual-reason-card:nth-child(n) { grid-column: 1 / -1; margin-top: 0; }
+  .home-visual-reason-card:nth-child(even) { grid-column: 3 / -1; }
+  .home-visual-reason-card:nth-child(4n + 2) > img { aspect-ratio: 4 / 3; }
+}
+
+/* 買取の流れ: 一本の金の線の上に 6 つの番号を並べる（年表のように） */
+.home-visual-process {
+  background:
+    linear-gradient(to bottom, var(--paper) 0, rgb(244 241 234 / .92) 50%, var(--paper) 100%),
+    url("../images/astra/herring.svg") 0 0 / 56px auto,
+    var(--paper);
+}
+.home-visual-process .home-visual-heading h2 { font-size: clamp(1.75rem, 1.1rem + 2vw, 3rem); font-weight: 600; }
+.home-visual-process-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0 clamp(16px, 2vw, 32px);
+  margin-top: clamp(48px, 6vw, 80px);
+  background: none;
+  border: 0;
+}
+.home-visual-process-grid::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(clamp(3rem, 2rem + 2.6vw, 5rem) * .5);
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), rgb(184 134 59 / .25));
+}
+.home-visual-process-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 0;
+  background: none;
+}
+.home-visual-process-card__plane,
+.home-visual-process-card__icon { display: none; }
+.home-visual-process-card__number {
+  justify-self: start;
+  padding-right: 14px;
+  background: var(--paper);
+  font-family: var(--f-lat);
+  font-size: clamp(3rem, 2rem + 2.6vw, 5rem);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--gold-dk);
+}
+.home-visual-process-card h3 { margin-top: 14px; font-family: var(--f-min); font-size: 1.1875rem; font-weight: 600; color: var(--ink); }
+.home-visual-process-card p { font-size: .8125rem; line-height: 1.9; color: var(--text-sub); }
+@media (max-width: 1100px) {
+  .home-visual-process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 48px; }
+  .home-visual-process-grid::before { display: none; }
+  .home-visual-process-card { border-top: 1px solid var(--gold); padding-top: 14px; }
+  .home-visual-process-card__number { background: none; }
+}
+@media (max-width: 600px) {
+  .home-visual-process-grid { grid-template-columns: 1fr; row-gap: 0; }
+  .home-visual-process-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 18px;
+    padding: 20px 0;
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .home-visual-process-card__number { grid-row: span 2; font-size: 2.75rem; }
+  .home-visual-process-card h3 { margin-top: 0; }
+}
+
+/* 買取品目: ベルベットの黒。上下は硬貨の縁のような弧。写真は大きさを変えて組む */
+.home-visual-items {
+  margin-inline: clamp(0px, 1.5vw, 24px);
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 0%, rgb(184 134 59 / .14), transparent 70%),
+    #0f0e0d;
+  color: var(--white);
+  border-radius: 50% 50% 50% 50% / clamp(40px, 7vw, 120px);
+  padding-block: clamp(96px, 12vw, 180px);
+}
+.astra-giant--items {
+  left: calc(var(--gutter) - .04em);
+  bottom: clamp(150px, 15vw, 240px);
+  color: var(--gold);
+}
+@media (max-width: 900px) { .astra-giant--items { display: none; } }
+.home-visual-items__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(40px, 5vw, 72px);
+}
+.home-visual-intro { position: relative; z-index: 1; }
+.home-visual-intro--items {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 16px clamp(32px, 5vw, 80px);
+  align-items: end;
+}
+.home-visual-intro--items h2 {
+  font-size: clamp(2.25rem, 1.2rem + 3.4vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--white);
+}
+.home-visual-intro--items .home-visual-kicker { color: var(--gold-lt); }
+.home-visual-intro--items p { font-family: var(--f-min); font-size: 1rem; line-height: 2; color: var(--text-on-dark); }
+.home-visual-item-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 56px) clamp(16px, 2vw, 28px);
+  counter-reset: item;
+}
+.home-visual-item-card { counter-increment: item; }
+.home-visual-item-card:nth-child(1) { grid-column: 1 / 8; grid-row: span 2; }
+.home-visual-item-card:nth-child(2) { grid-column: 8 / 13; }
+.home-visual-item-card:nth-child(3) { grid-column: 8 / 13; }
+.home-visual-item-card:nth-child(4) { grid-column: 1 / 6; }
+.home-visual-item-card:nth-child(5) { grid-column: 7 / 13; margin-top: clamp(40px, 8vw, 140px); }
+.home-visual-item-card:nth-child(6) { grid-column: 9 / 13; }
+.home-visual-item-card > img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.home-visual-item-card:nth-child(1) > img { aspect-ratio: auto; height: calc(100% - 52px); min-height: 320px; }
+.home-visual-item-card:nth-child(1) { display: flex; flex-direction: column; }
+.home-visual-item-card:nth-child(n + 4) > img { aspect-ratio: 4 / 5; }
+.home-visual-item-card h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 14px;
+  font-family: var(--f-min);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--white);
+}
+.home-visual-item-card h3::before {
+  content: counter(item, decimal-leading-zero);
+  font-family: var(--f-lat);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: .08em;
+  color: var(--gold-lt);
+}
+.home-visual-items .home-visual-section-link { margin-top: 0; color: var(--gold-lt); }
+@media (max-width: 900px) {
+  .home-visual-items { border-radius: 50% 50% 50% 50% / 36px; margin-inline: 0; }
+  .home-visual-intro--items { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .home-visual-item-card:nth-child(n) { grid-column: 1 / -1; grid-row: auto; margin-top: 0; }
+  .home-visual-item-card:nth-child(n + 2) { grid-column: span 6; }
+  .home-visual-item-card:nth-child(1) > img { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+  .home-visual-item-card:nth-child(n + 2) > img { aspect-ratio: 1 / 1; }
+  .home-visual-item-card h3 { font-size: .9375rem; gap: 8px; }
+}
+
+/* 店舗のご案内・お知らせ: 店の写真を大きく断ち切り、文字の札を重ねる */
+.home-visual-information__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: clamp(40px, 5vw, 80px);
+  align-items: start;
+}
+.home-visual-store { position: relative; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.home-visual-store > img {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.home-visual-store__copy {
+  grid-column: 5 / -1;
+  grid-row: 2;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  margin-top: clamp(-160px, -10vw, -48px);
+  padding: clamp(24px, 3vw, 40px);
+  background: var(--paper);
+}
+.home-visual-store__copy h2 { font-size: clamp(1.75rem, 1.1rem + 2vw, 3rem); font-weight: 600; }
+.home-visual-store__copy p { font-family: var(--f-min); font-size: 1rem; line-height: 2; }
+.home-visual-store__copy small { font-size: .75rem; color: var(--text-sub); }
+
+.home-visual-news { padding-top: clamp(0px, 4vw, 56px); }
+.home-visual-news > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.home-visual-news h2 { font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem); font-weight: 600; }
+.home-visual-news > header a { font-size: .8125rem; letter-spacing: .08em; color: var(--text-sub); }
+.home-visual-news__list { display: grid; }
+.home-visual-news__list a {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 4px 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+.home-visual-news__list time { font-family: var(--f-lat); font-size: 1.125rem; color: var(--text-sub); }
+.home-visual-news__list span { align-self: center; font-size: .6875rem; padding: 0 8px; border: 1px solid var(--line-strong); color: var(--text-sub); }
+.home-visual-news__list strong { grid-column: 1 / -1; font-family: var(--f-min); font-weight: 500; font-size: 1rem; }
+.home-visual-news__list a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+/* 流れる帯（ティッカー）は上の一覧と同じ内容なので画面では出さない */
+.home-news-ticker { display: none; }
+@media (max-width: 900px) {
+  .home-visual-information__layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .home-visual-store__copy { grid-column: 1 / -1; margin: -32px 12px 0; }
+}
+
+
+/* ---------- 相談の帯とフッター（暗い面＋琥珀の壁） ---------- */
+.cta-footer-scene {
+  position: relative;
+  isolation: isolate;
+  background: var(--ink);
+  color: var(--white);
+}
+/* 店の実物の写真（ブレスレットの寄り）を、紙の地と黒い帯の境目にまたがせる */
+.cta-footer-scene::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: clamp(-160px, -9vw, -56px);
+  right: var(--gutter);
+  width: clamp(160px, 24vw, 360px);
+  aspect-ratio: 1;
+  background: url("../images/astra/real-strand-1200.webp") 50% 50% / cover;
+  box-shadow: 0 30px 60px rgb(0 0 0 / .35);
+  pointer-events: none;
+}
+/* 写真が見出しに重ならないよう、帯の文字は写真の左に収める */
+@media (min-width: 601px) {
+  .cta-footer-scene .cta-band__inner { padding-right: calc(clamp(160px, 24vw, 360px) + 32px); }
+}
+@media (max-width: 600px) {
+  .cta-footer-scene::after { width: 38vw; top: -48px; }
+  .cta-footer-scene .cta-band { padding-top: calc(38vw - 48px + 40px); }
+}
+.cta-band {
+  padding-block: clamp(80px, 10vw, 140px) clamp(64px, 8vw, 110px);
+  color: var(--white);
+}
+.cta-band__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 36px;
+}
+.cta-band h2 {
+  font-family: var(--f-min);
+  font-weight: 600;
+  font-size: clamp(2rem, 1rem + 3.6vw, 4.5rem);
+  line-height: 1.35;
+  letter-spacing: .06em;
+  color: var(--white);
+}
+.cta-band p { margin-top: 16px; color: var(--text-on-dark); }
+.cta-band__actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.reference-consultation {
+  position: relative;
+  isolation: isolate;
+  background: var(--ink);
+}
+.reference-consultation::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../images/astra/facet-wall-1600.webp") center 30% / cover;
+  opacity: .28;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+  mask-image: linear-gradient(to bottom, #000, transparent);
+}
+@media (max-width: 820px) {
+  .cta-band__inner { grid-template-columns: 1fr; }
+  .cta-band__actions .consultation-cta { width: 100%; }
+}
+
+.site-footer,
+.kuka-footer {
+  background: var(--ink);
+  color: var(--text-on-dark);
+  font-size: .8125rem;
+}
+.cta-footer-scene .site-footer { background: transparent; }
+.kuka-footer__main {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: clamp(32px, 5vw, 80px);
+  padding-block: clamp(56px, 7vw, 96px) 48px;
+  border-top: 1px solid var(--line-dark);
+}
+.kuka-footer__logo { display: inline-block; }
+.kuka-footer__logo-frame { display: block; }
+.kuka-footer__logo img { width: 120px; height: auto; }
+.kuka-footer__brand-copy { margin-top: 22px; font-family: var(--f-min); font-size: .9375rem; color: var(--white); }
+.kuka-footer__specialty { margin-top: 8px; font-size: .75rem; color: var(--text-on-dark-sub); }
+.kuka-footer__information {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+  gap: clamp(28px, 4vw, 64px);
+}
+.kuka-footer__navigation {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 28px;
+}
+.kuka-footer-group summary {
+  display: block;
+  list-style: none;
+  padding-bottom: 10px;
+  font-family: var(--f-min);
+  font-size: .9375rem;
+  color: var(--white);
+  cursor: default;
+}
+.kuka-footer-group summary::-webkit-details-marker { display: none; }
+.kuka-footer-group summary a { color: inherit; text-decoration: none; }
+.kuka-footer-group__links { display: grid; gap: 6px; }
+.kuka-footer-group__links a {
+  color: var(--text-on-dark-sub);
+  text-decoration: none;
+  line-height: 1.6;
+}
+.kuka-footer-group__links a:hover,
+.kuka-footer a:hover { color: var(--gold-lt); }
+
+.kuka-footer__contact h3 {
+  margin-bottom: 14px;
+  font-family: var(--f-min);
+  font-size: .9375rem;
+  color: var(--white);
+}
+.kuka-footer__contact > p { margin-bottom: 14px; color: var(--text-on-dark-sub); font-size: .75rem; }
+.kuka-footer__contact-links { display: grid; gap: 8px; }
+.kuka-footer__contact-primary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1px solid var(--line-dark);
+  background: transparent;
+  color: var(--white);
+  font-size: .8125rem;
+  letter-spacing: .06em;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.kuka-footer__contact-primary::after { content: "→"; color: var(--gold-lt); }
+.kuka-footer__contact-primary--primary { border-color: rgb(184 134 59 / .6); }
+.kuka-footer__contact-primary:hover { background: rgb(251 250 246 / .06); }
+.kuka-footer__contact-phone-mobile { display: none !important; }
+
+.kuka-footer-phone-modal {
+  width: min(420px, calc(100vw - 40px));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--white);
+}
+.kuka-footer-phone-modal::backdrop { background: rgb(15 14 13 / .72); }
+.kuka-footer-phone-modal__panel {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding: 36px 32px 28px;
+  background: var(--ink-2);
+  border: 1px solid var(--line-dark);
+}
+.kuka-footer-phone-modal__accent { display: block; width: 32px; height: 1px; background: var(--gold); }
+.kuka-footer-phone-modal h2 { font-family: var(--f-min); font-size: 1.25rem; }
+.kuka-footer-phone-modal__number {
+  font-family: var(--f-lat);
+  font-size: 2.25rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--gold-lt);
+  font-variant-numeric: lining-nums;
+}
+.kuka-footer-phone-modal__close {
+  justify-self: start;
+  min-height: 44px;
+  padding: 8px 22px;
+  border: 1px solid var(--line-dark);
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+}
+
+.kuka-footer__bottom {
+  padding-block: 24px calc(24px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line-dark);
+}
+.kuka-footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: .6875rem;
+  letter-spacing: .06em;
+  color: var(--text-on-dark-sub);
+}
+.kuka-footer__meta a { color: inherit; }
+
+@media (max-width: 1000px) {
+  .kuka-footer__main { grid-template-columns: 1fr; }
+  .kuka-footer__information { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .kuka-footer__navigation { grid-template-columns: 1fr; gap: 0; }
+  .kuka-footer-group { border-bottom: 1px solid var(--line-dark); }
+  .kuka-footer-group summary {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 10px 34px 10px 0;
+    cursor: pointer;
+  }
+  .kuka-footer-group summary::after {
+    content: "";
+    position: absolute;
+    right: 6px; top: 50%;
+    width: 8px; height: 8px;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: translateY(-70%) rotate(45deg);
+  }
+  .kuka-footer-group[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+  .kuka-footer-group__links { padding-bottom: 16px; }
+  .kuka-footer__contact-phone-trigger,
+  .kuka-footer-phone-modal { display: none !important; }
+  .kuka-footer__contact-phone-mobile { display: flex !important; }
+}
+
+/* スマホ下の固定ボタン */
+.sp-fixed-cta { display: none; }
+@media (max-width: 600px) {
+  body { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
+  body[data-page="prices"] { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
+  .sp-fixed-cta {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 95;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--ink);
+    border-top: 1px solid rgb(184 134 59 / .5);
+  }
+  .sp-fixed-cta__item {
+    display: grid;
+    place-items: center;
+    min-height: 62px;
+    padding: 6px;
+    color: var(--white);
+    font-size: .75rem;
+    letter-spacing: .06em;
+    text-decoration: none;
+  }
+  .sp-fixed-cta__item + .sp-fixed-cta__item { border-left: 1px solid var(--line-dark); }
+  .sp-fixed-cta__item--line { color: var(--gold-lt); }
+}
+
+/* LINE の QR（PC） */
+.line-contact-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.line-contact-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgb(15 14 13 / .72);
+  cursor: pointer;
+}
+.line-contact-modal__panel {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: min(380px, 100%);
+  padding: 36px 32px 30px;
+  background: var(--white);
+  text-align: center;
+}
+.line-contact-modal__panel h2 { font-family: var(--f-min); font-size: 1.25rem; color: var(--ink); }
+.line-contact-modal__panel p { font-size: .8125rem; color: var(--text-sub); }
+.line-contact-modal__panel img { width: 200px; height: 200px; }
+
+/* ---------- 下層ページの見出し ---------- */
+.page-hero,
+.prices-intro,
+.legal-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0f0e0d;
+  color: var(--white);
+}
+.page-hero {
+  display: grid;
+  grid-template-columns:
+    minmax(var(--gutter), 1fr)
+    calc(min(var(--container), calc(100vw - var(--gutter) * 2)) * .52)
+    calc(min(var(--container), calc(100vw - var(--gutter) * 2)) * .48)
+    minmax(var(--gutter), 1fr);
+  min-height: clamp(420px, 44vw, 620px);
+}
+.store-photo-header,
+.page-hero > .page-hero__image,
+.page-hero > picture {
+  grid-column: 3 / 5;
+  grid-row: 1;
+  position: relative;
+  z-index: -1;
+  min-height: 100%;
+}
+.store-photo-header img,
+.page-hero > .page-hero__image,
+.page-hero > picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 32%);
+  mask-image: linear-gradient(to right, transparent, #000 32%);
+}
+.page-hero > picture img { position: absolute; inset: 0; }
+/* 「ここだけ高さありすぎてる」（12-19）: 縦長の写真（買取品目）でも見出しの高さを写真に引っぱられないよう、写真は枠いっぱいに敷くだけにする */
+.store-photo-header img { position: absolute; inset: 0; }
+.page-hero__inner {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  padding-block: clamp(56px, 7vw, 96px);
+}
+.page-hero__content { max-width: 34rem; }
+.page-hero .eyebrow,
+.prices-intro .eyebrow,
+.legal-hero .eyebrow { color: var(--gold-lt); font-family: var(--f-lat); font-size: 1rem; font-weight: 500; letter-spacing: .24em; }
+.page-hero h1,
+.prices-intro h1,
+.legal-hero h1 {
+  font-family: var(--f-min);
+  font-weight: 600;
+  font-size: clamp(2.5rem, 1rem + 5vw, 5.75rem);
+  letter-spacing: .08em;
+  line-height: 1.25;
+  color: var(--white);
+}
+.page-hero__lead,
+.prices-intro__copy > p:not(.prices-intro__updated),
+.legal-hero__inner > p {
+  margin-top: 22px;
+  font-size: .9375rem;
+  color: var(--text-on-dark);
+}
+.page-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+@media (max-width: 820px) {
+  .page-hero { grid-template-columns: var(--gutter) minmax(0, 1fr) var(--gutter); min-height: 0; }
+  .store-photo-header,
+  .page-hero > .page-hero__image,
+  .page-hero > picture { grid-column: 1 / -1; grid-row: 1; height: 56vw; max-height: 340px; }
+  .store-photo-header img,
+  .page-hero > .page-hero__image,
+  .page-hero > picture img {
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+  .page-hero__inner { grid-column: 2; grid-row: 2; padding-block: 0 48px; margin-top: -24px; }
+}
+
+/* 下層の本文の地 */
+.reference-scene,
+.hq-scene { background: var(--paper); }
+.reference-body,
+.hq-body { position: relative; background: var(--paper); }
+.reference-body__image,
+.hq-body__image,
+.prices-body-background__image { display: none; }
+
+.astra-section,
+.items-rebuild-categories,
+.items-rebuild-unavailable,
+.items-rebuild-faq,
+.process-rebuild-steps,
+.process-rebuild-information,
+.process-rebuild-unavailable,
+.company-about,
+.company-rebuild-overview,
+.news-rebuild-section,
+.contact-rebuild-section,
+.faq-master-page,
+.documents-page-section,
+.privacy-page-section,
+.terms-page-section,
+.news-detail-rebuild,
+.public-section {
+  padding-block: clamp(64px, 8vw, 120px);
+}
+
+.items-rebuild-heading,
+.process-rebuild-heading,
+.company-rebuild-title,
+.prices-grade-heading {
+  display: grid;
+  gap: 14px;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+.items-rebuild-heading > span,
+.process-rebuild-heading > span,
+.company-rebuild-title > span { display: block; width: 40px; height: 1px; background: var(--gold); order: -1; }
+.items-rebuild-heading h2,
+.process-rebuild-heading h2,
+.company-rebuild-title h2,
+.prices-grade-heading h2,
+.company-about__head h2,
+.items-rebuild-faq h2,
+.items-rebuild-bottom h2,
+.process-rebuild-panel h2,
+.news-rebuild-list-title,
+.faq-master-category h2,
+.documents-policy h2,
+.documents-library h2,
+.prices-related h2,
+.contact-wizard h2 {
+  font-family: var(--f-min);
+  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
+  letter-spacing: .06em;
+  color: var(--ink);
+}
+.items-rebuild-heading p,
+.prices-grade-heading p { max-width: 46rem; color: var(--text-sub); font-size: .9375rem; }
+
+/* ---------- 相場情報 ---------- */
+.prices-print-sheet { background: var(--paper); }
+.prices-intro__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  min-height: clamp(320px, 30vw, 440px);
+}
+.prices-intro__copy { padding-block: clamp(56px, 6vw, 88px); }
+.prices-intro__updated {
+  margin-top: 18px;
+  font-family: var(--f-lat);
+  font-size: 1.0625rem;
+  letter-spacing: .04em;
+  color: var(--gold-lt);
+}
+.prices-print-logo,
+.prices-print-generated,
+.prices-grade-print-name { display: none; }
+.prices-intro__media {
+  align-self: stretch;
+  margin-right: calc(var(--gutter) * -1);
+  position: relative;
+}
+.prices-intro__media picture,
+.prices-intro__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 40%);
+  mask-image: linear-gradient(to right, transparent, #000 40%);
+}
+.prices-intro__media img { position: absolute; inset: 0; }
+@media (max-width: 820px) {
+  .prices-intro__inner { grid-template-columns: 1fr; gap: 0; }
+  .prices-intro__media { order: -1; height: 46vw; max-height: 300px; margin-inline: calc(var(--gutter) * -1); }
+  .prices-intro__media img {
+    -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent);
+    mask-image: linear-gradient(to bottom, #000 50%, transparent);
+  }
+  .prices-intro__copy { padding-block: 0 44px; margin-top: -16px; }
+}
+
+.prices-body-background { position: relative; background: var(--paper); }
+.prices-market { padding-block: clamp(48px, 6vw, 88px) clamp(56px, 7vw, 104px); }
+.prices-market-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.prices-typeTabs { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.prices-typeTab {
+  position: relative;
+  min-height: 48px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-sub);
+  font-family: var(--f-min);
+  font-size: 1.0625rem;
+  letter-spacing: .04em;
+  cursor: pointer;
+}
+.prices-typeTab::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -21px;
+  height: 2px;
+  background: transparent;
+}
+.prices-typeTab:hover { color: var(--ink); }
+.prices-typeTab.is-active,
+.prices-typeTab[aria-selected="true"] { color: var(--ink); }
+.prices-typeTab.is-active::after,
+.prices-typeTab[aria-selected="true"]::after { background: var(--gold); }
+.prices-updated-screen {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-sub);
+}
+.prices-updated-screen > span[aria-hidden="true"] { display: none; }
+.prices-updated-ja-mobile { display: none; }
+.prices-market-actions { display: flex; align-items: center; }
+.prices-document-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.prices-print-orientation { display: flex; align-items: center; gap: 8px; font-size: .8125rem; color: var(--text-sub); }
+.prices-action-status { font-size: .75rem; color: var(--text-sub); }
+.prices-type-description { margin: 22px 0 28px; font-size: .9375rem; color: var(--text-sub); }
+.prices-empty { padding: 32px 0; color: var(--text-sub); }
+.prices-card__grade {
+  font-family: var(--f-lat);
+  font-size: 1.125rem;
+  letter-spacing: .08em;
+  color: var(--gold-dk);
+}
+.prices-market-disclaimer { margin-top: 16px; font-size: .75rem; color: var(--text-sub); }
+
+.prices-grade-heading { margin-top: clamp(72px, 9vw, 128px); }
+.prices-grade-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 5vw, 64px) clamp(28px, 4vw, 56px);
+}
+.prices-grade-panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  font-family: var(--f-min);
+  font-size: 1.375rem;
+  color: var(--ink);
+}
+.prices-grade-panel__metal-icon {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  transform: rotate(45deg);
+  background: var(--gold);
+}
+.prices-grade-panel__metal-icon--silver { background: #a9a7a1; }
+.prices-grade-panel__metal-icon--platinum { background: #cfccc4; box-shadow: inset 0 0 0 1px #8f8c85; }
+.prices-grade-panel__metal-icon--palladium { background: #77746d; }
+.prices-grade-table-wrap { overflow-x: auto; }
+.prices-grade-table {
+  width: 100%;
+  font-size: .9375rem;
+  font-variant-numeric: tabular-nums;
+  border-top: 1px solid var(--line-strong);
+}
+.prices-grade-table th,
+.prices-grade-table td {
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+.prices-grade-table thead th {
+  font-size: .75rem;
+  font-weight: 400;
+  letter-spacing: .06em;
+  color: var(--text-sub);
+}
+.prices-grade-table th:first-child,
+.prices-grade-table td:first-child { text-align: left; padding-left: 0; }
+.prices-grade-table tbody th { font-weight: 500; font-family: var(--f-lat); font-size: 1.0625rem; letter-spacing: .04em; }
+.prices-grade-table td { font-family: var(--f-lat); font-size: 1.125rem; font-weight: 500; color: var(--ink); }
+.prices-grade-table td.prices-col-change { font-family: var(--f-sans); font-size: .8125rem; font-weight: 400; color: var(--text-sub); }
+.prices-grade-table td.prices-col-change.is-positive { color: var(--gold-dk); }
+.prices-grade-table td.prices-col-change.is-negative { color: #4f5a63; }
+.prices-noscript { padding-block: 24px; font-size: .875rem; }
+
+.prices-notes { padding-block: clamp(48px, 6vw, 88px); background: linear-gradient(to bottom, var(--paper), var(--paper-2) 120px, var(--paper-2) calc(100% - 120px), var(--paper)); }
+.prices-notes__inner { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 24px 56px; }
+.prices-notes h2 {
+  font-family: var(--f-min);
+  font-size: 1.375rem;
+  color: var(--ink);
+}
+.prices-notes h2 > span[aria-hidden="true"] { display: none; }
+.prices-notes ul { display: grid; gap: 14px; list-style: none; }
+.prices-notes li { position: relative; padding-left: 22px; font-size: .9375rem; }
+.prices-notes li::before { content: ""; position: absolute; left: 0; top: .9em; width: 10px; height: 1px; background: var(--gold); }
+.prices-notes__customs { display: grid; gap: 10px; justify-items: start; }
+.prices-notes__customs-link { color: var(--gold-dk); font-size: .875rem; }
+@media (max-width: 820px) {
+  .prices-notes__inner { grid-template-columns: 1fr; }
+}
+
+.prices-related { padding-block: clamp(56px, 7vw, 104px); }
+.prices-related__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px;
+  margin-top: 32px;
+  background: var(--line-strong);
+  border-block: 1px solid var(--line-strong);
+}
+.prices-related-card {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-height: 140px;
+  padding: 26px 24px;
+  background: var(--paper);
+  text-decoration: none;
+  transition: background-color .2s ease;
+}
+.prices-related-card:hover { background: var(--white); }
+.prices-related-card strong,
+.prices-related-card h3 { font-family: var(--f-min); font-size: 1.125rem; font-weight: 500; color: var(--ink); }
+.prices-related-card p,
+.prices-related-card small,
+.prices-related-card span { font-size: .8125rem; color: var(--text-sub); }
+.prices-related-card svg { width: 22px; height: 22px; color: var(--gold); }
+
+@media (max-width: 900px) {
+  .prices-grade-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .prices-market-header { align-items: flex-start; flex-direction: column; }
+  .prices-typeTabs { width: 100%; gap: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .prices-typeTab { font-size: .8125rem; text-align: center; padding-inline: 4px; }
+  .prices-typeTab::after { bottom: -1px; }
+  .prices-market-header { border-bottom: 0; }
+  .prices-typeTabs { border-bottom: 1px solid var(--line-strong); }
+  body[data-page="prices"][data-locale="ja"] .prices-updated-screen.has-ja-mobile-date .prices-updated-default { display: none; }
+  body[data-page="prices"][data-locale="ja"] .prices-updated-screen.has-ja-mobile-date .prices-updated-ja-mobile { display: inline; }
+  .prices-card__grade { display: block; }
+}
+
+/* ---------- 買取品目 ---------- */
+.items-rebuild-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(40px, 5vw, 64px) clamp(20px, 2.5vw, 36px);
+}
+.items-rebuild-card { display: grid; align-content: start; gap: 20px; }
+.items-rebuild-card > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.items-rebuild-card__body { display: grid; gap: 10px; justify-items: start; }
+.items-rebuild-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--f-min);
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+.items-rebuild-card h3 > span[aria-hidden="true"] { display: none; }
+.items-rebuild-card p { font-size: .9375rem; color: var(--text-sub); }
+.items-rebuild-card__note {
+  padding: 3px 12px;
+  border: 1px solid rgb(184 134 59 / .55);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: var(--gold-dk);
+}
+
+.items-rebuild-unavailable,
+.process-rebuild-unavailable {
+  background: linear-gradient(to bottom, var(--paper), var(--paper-2) 100px, var(--paper-2) calc(100% - 100px), var(--paper));
+}
+.items-rebuild-unavailable__inner,
+.process-rebuild-unavailable__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 24px 56px;
+}
+.items-rebuild-unavailable h2,
+.process-rebuild-unavailable h2 {
+  font-family: var(--f-min);
+  font-size: clamp(1.375rem, 1.1rem + .8vw, 1.875rem);
+  color: var(--ink);
+}
+.items-rebuild-unavailable h2 > span[aria-hidden="true"],
+.process-rebuild-unavailable h2 > span[aria-hidden="true"] { display: none; }
+.items-rebuild-unavailable ul,
+.process-rebuild-unavailable ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 32px;
+  list-style: none;
+}
+.items-rebuild-unavailable li,
+.process-rebuild-unavailable li { position: relative; padding-left: 22px; font-size: .9375rem; }
+.items-rebuild-unavailable li::before,
+.process-rebuild-unavailable li::before { content: ""; position: absolute; left: 0; top: .9em; width: 10px; height: 1px; background: var(--gold); }
+.items-rebuild-unavailable p { margin-top: 18px; font-size: .8125rem; color: var(--text-sub); }
+
+.items-rebuild-faq__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
+.items-rebuild-faq__grid > div:first-child,
+.items-rebuild-faq__grid > :first-child { display: grid; gap: 24px; justify-items: start; }
+.items-rebuild-faq__list,
+.faq-master-list { display: grid; width: 100%; border-top: 1px solid var(--line-strong); }
+.items-rebuild-faq__list details,
+.faq-master-list details { border-bottom: 1px solid var(--line); }
+.items-rebuild-faq__list summary,
+.faq-master-list summary {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding: 20px 44px 20px 0;
+  list-style: none;
+  font-family: var(--f-min);
+  font-size: 1.0625rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+.items-rebuild-faq__list summary::-webkit-details-marker,
+.faq-master-list summary::-webkit-details-marker { display: none; }
+.items-rebuild-faq__list summary > span,
+.faq-master-list summary > span { font-family: var(--f-lat); font-size: 1.25rem; line-height: 1.3; color: var(--gold); }
+.items-rebuild-faq__list summary::after,
+.faq-master-list summary::after {
+  content: "";
+  position: absolute;
+  right: 8px; top: 50%;
+  width: 14px; height: 1px;
+  background: var(--text-sub);
+  box-shadow: none;
+}
+.items-rebuild-faq__list summary::before,
+.faq-master-list summary::before {
+  content: "";
+  position: absolute;
+  right: 14.5px; top: calc(50% - 6.5px);
+  width: 1px; height: 14px;
+  background: var(--text-sub);
+  transition: transform .2s ease;
+}
+.items-rebuild-faq__list details[open] summary::before,
+.faq-master-list details[open] summary::before { transform: scaleY(0); }
+.items-rebuild-faq__list details > p,
+.faq-master-list details > p,
+.faq-master-list details > div {
+  padding: 0 44px 24px 38px;
+  font-size: .9375rem;
+  color: var(--text-sub);
+}
+
+.items-rebuild-bottom { padding-block: clamp(56px, 7vw, 96px) 0; }
+.items-rebuild-faq__grid .public-container { padding-inline: 0; }
+.items-rebuild-bottom__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px;
+  margin-top: 28px;
+  background: var(--line-strong);
+  border-block: 1px solid var(--line-strong);
+}
+.items-rebuild-bottom__grid > * {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 22px 22px 24px;
+  background: var(--paper);
+}
+.items-rebuild-bottom__grid svg { width: 26px; height: 26px; color: var(--gold); }
+.items-rebuild-bottom__grid strong { font-family: var(--f-min); font-size: 1.0625rem; font-weight: 500; color: var(--ink); }
+.items-rebuild-bottom__grid small { font-size: .8125rem; color: var(--text-sub); }
+
+@media (max-width: 900px) {
+  .items-rebuild-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .items-rebuild-unavailable__inner,
+  .process-rebuild-unavailable__inner { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .items-rebuild-grid { grid-template-columns: 1fr; }
+  .items-rebuild-unavailable ul,
+  .process-rebuild-unavailable ul { grid-template-columns: 1fr; }
+}
+
+/* ---------- お取引の流れ ---------- */
+.process-rebuild-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(48px, 6vw, 80px) clamp(20px, 2.5vw, 36px);
+}
+.process-rebuild-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  column-gap: 16px;
+  row-gap: 14px;
+}
+.process-rebuild-step__number {
+  grid-row: 1;
+  font-family: var(--f-lat);
+  font-size: 3rem;
+  font-weight: 300;
+  line-height: .9;
+  color: var(--gold);
+}
+.process-rebuild-step__icon { display: none; }
+.process-rebuild-step h3 {
+  grid-row: 1;
+  align-self: end;
+  font-family: var(--f-min);
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+.process-rebuild-step > img,
+.process-rebuild-step > p,
+.process-rebuild-step__point { grid-column: 1 / -1; }
+.process-rebuild-step > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.process-rebuild-step > p { font-size: .9375rem; color: var(--text-sub); }
+.process-rebuild-step__point {
+  display: grid;
+  gap: 2px;
+  padding: 12px 16px;
+  background: var(--paper-2);
+  font-size: .8125rem;
+}
+.process-rebuild-step__point strong { font-family: var(--f-lat); font-size: .875rem; letter-spacing: .2em; color: var(--gold-dk); }
+
+.process-rebuild-information__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line-strong);
+  background-clip: content-box;
+}
+.process-rebuild-panel {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  padding: clamp(28px, 3.5vw, 48px) clamp(20px, 3vw, 44px);
+  background: var(--paper);
+  box-shadow: 0 -1px 0 var(--line-strong), 0 1px 0 var(--line-strong);
+}
+.process-rebuild-panel h2 { font-size: clamp(1.25rem, 1.05rem + .6vw, 1.625rem); }
+.process-rebuild-panel > p { font-size: .9375rem; color: var(--text-sub); }
+.process-rebuild-panel ul { display: grid; gap: 12px; list-style: none; }
+.process-rebuild-panel li { position: relative; padding-left: 22px; font-size: .9375rem; }
+.process-rebuild-panel li::before { content: ""; position: absolute; left: 0; top: .9em; width: 10px; height: 1px; background: var(--gold); }
+.process-rebuild-panel li strong { display: block; font-family: var(--f-min); font-weight: 500; color: var(--ink); }
+.process-rebuild-panel li span { font-size: .875rem; color: var(--text-sub); }
+.process-rebuild-panel__mark { display: none; }
+
+@media (max-width: 900px) {
+  .process-rebuild-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .process-rebuild-information__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .process-rebuild-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- 会社情報 ---------- */
+.company-about__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px clamp(40px, 6vw, 96px);
+}
+.company-about__head { display: grid; gap: 18px; align-content: start; }
+.company-about__lead {
+  font-family: var(--f-min);
+  font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem);
+  line-height: 1.8;
+  color: var(--gold-dk);
+}
+.company-about__body { display: grid; gap: 20px; font-size: .9375rem; max-width: 40rem; }
+
+.company-rebuild-overview { padding-top: 0; }
+.company-rebuild-overview__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(40px, 5vw, 80px);
+}
+.company-rebuild-profile { border-top: 1px solid var(--line-strong); }
+.company-rebuild-profile > div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.company-rebuild-profile dt { font-size: .8125rem; letter-spacing: .06em; color: var(--text-sub); }
+.company-rebuild-profile dd { font-size: .9375rem; color: var(--ink); white-space: pre-line; }
+.company-rebuild-overview__grid article > p { font-size: .9375rem; margin-bottom: 18px; }
+.company-rebuild-access__media { aspect-ratio: 4 / 3; background: var(--paper-2); }
+.company-rebuild-map { width: 100%; height: 100%; border: 0; filter: grayscale(.85) contrast(1.02); }
+@media (max-width: 900px) {
+  .company-about__inner,
+  .company-rebuild-overview__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .company-rebuild-profile > div { grid-template-columns: 1fr; gap: 4px; }
+}
+
+/* ---------- お知らせ ---------- */
+.news-rebuild-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+.news-rebuild-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px; }
+.news-rebuild-filters button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  font-size: .8125rem;
+  letter-spacing: .06em;
+  cursor: pointer;
+}
+.news-rebuild-filters button:hover { background: rgb(27 26 24 / .05); }
+.news-rebuild-filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.news-rebuild-list { display: grid; border-top: 1px solid var(--line-strong); margin-top: 16px; }
+.news-rebuild-row {
+  display: grid;
+  grid-template-columns: 7.5rem auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px 18px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+.news-rebuild-row time { font-family: var(--f-lat); font-size: 1.0625rem; color: var(--text-sub); }
+.news-rebuild-row__category { font-size: .6875rem; padding: 1px 8px; border: 1px solid var(--line-strong); color: var(--text-sub); white-space: nowrap; }
+.news-rebuild-row__category.is-important { border-color: rgb(184 134 59 / .6); color: var(--gold-dk); }
+.news-rebuild-row__title { font-size: .9375rem; color: var(--ink); }
+.news-rebuild-row:hover .news-rebuild-row__title { text-decoration: underline; text-underline-offset: 4px; }
+.news-rebuild-row__important {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 0 6px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: .625rem;
+  letter-spacing: .1em;
+  vertical-align: 2px;
+}
+.news-rebuild-pagination { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 28px; }
+.news-rebuild-pagination button,
+.news-rebuild-pagination a {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  font-family: var(--f-lat);
+  font-size: 1.0625rem;
+  cursor: pointer;
+}
+.news-rebuild-pagination .is-current,
+.news-rebuild-pagination [aria-current="page"] { background: var(--ink); border-color: var(--ink); color: var(--white); }
+
+.news-rebuild-sidebar { display: grid; gap: 40px; }
+.news-rebuild-sidebar h2 { font-family: var(--f-min); font-size: 1.125rem; color: var(--ink); margin-bottom: 14px; }
+.news-rebuild-calendar h3 { font-family: var(--f-lat); font-size: 1.125rem; font-weight: 500; margin-bottom: 10px; }
+.calendar-grid { display: grid; gap: 0; font-variant-numeric: tabular-nums; }
+.calendar-grid > div,
+.calendar-grid [role="row"] { display: grid; grid-template-columns: repeat(7, 1fr); }
+.calendar-grid strong,
+.calendar-grid span {
+  display: grid;
+  place-items: center;
+  min-height: 36px;
+  font-size: .8125rem;
+}
+.calendar-grid strong { font-weight: 400; font-size: .6875rem; color: var(--text-sub); border-bottom: 1px solid var(--line-strong); }
+.calendar-grid span { font-family: var(--f-lat); font-size: 1rem; }
+.calendar-grid .calendar-muted { opacity: .35; }
+.calendar-grid .is-closed,
+.calendar-grid [data-closed="true"] { background: var(--paper-2); color: var(--gold-dk); }
+.calendar-grid .is-today { box-shadow: inset 0 0 0 1px var(--gold); }
+.calendar-notes { margin-top: 10px; font-size: .75rem; color: var(--text-sub); }
+.news-rebuild-side-card { padding: 24px 22px; background: var(--paper-2); }
+.news-rebuild-side-card p { font-size: .875rem; color: var(--text-sub); }
+.news-rebuild-side-card a { display: inline-block; margin-top: 14px; font-size: .8125rem; color: var(--gold-dk); }
+.news-rebuild-related { display: grid; }
+.news-rebuild-related a {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .875rem;
+  text-decoration: none;
+}
+.news-rebuild-related a::after { content: "→"; color: var(--gold); }
+@media (max-width: 900px) {
+  .news-rebuild-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .news-rebuild-row { grid-template-columns: auto minmax(0, 1fr); }
+  .news-rebuild-row__title { grid-column: 1 / -1; }
+}
+
+.news-detail-rebuild__inner { max-width: calc(48rem + var(--gutter) * 2); }
+.news-detail-rebuild__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+  padding-bottom: 20px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.news-detail-rebuild__meta time { font-family: var(--f-lat); font-size: 1.125rem; color: var(--text-sub); }
+.news-detail-rebuild__meta span { font-size: .75rem; color: var(--text-sub); }
+.news-detail-rebuild__body { display: grid; gap: 18px; font-size: 1rem; line-height: 2; }
+.news-detail-rebuild__inner > p:last-child { margin-top: 48px; }
+
+/* ---------- お問い合わせ ---------- */
+.contact-rebuild-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(260px, 4fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+.contact-steps {
+  display: flex;
+  gap: 0;
+  margin-bottom: 40px;
+  list-style: none;
+  counter-reset: none;
+}
+.contact-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: .8125rem;
+  letter-spacing: .08em;
+  color: var(--text-sub);
+}
+.contact-step__number { font-family: var(--f-lat); font-size: 1.5rem; line-height: 1; color: var(--text-sub); }
+.contact-step.is-active,
+.contact-step[aria-current="step"] { color: var(--ink); border-bottom: 2px solid var(--gold); }
+.contact-step.is-active .contact-step__number,
+.contact-step[aria-current="step"] .contact-step__number { color: var(--gold); }
+
+.contact-form { display: grid; gap: 28px; }
+.contact-form > div:first-child { display: grid; gap: 8px; }
+.contact-form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+.field { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.field > label,
+.field > legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+.field > legend { margin-bottom: 8px; }
+.required {
+  padding: 0 6px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: .625rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+}
+.field__hint { font-size: .75rem; font-weight: 400; color: var(--text-sub); }
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="tel"],
+.field input:not([type]),
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.field select {
+  appearance: none;
+  padding-right: 40px;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%235f5b54'/%3E%3C/svg%3E") no-repeat right 14px center;
+}
+.field textarea { min-height: 200px; resize: vertical; }
+.field input:focus,
+.field select:focus,
+.field textarea:focus { border-color: var(--gold); outline: 1px solid var(--gold); outline-offset: 0; }
+.field [aria-invalid="true"],
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"],
+.field textarea[aria-invalid="true"] { border-color: #8b3a2b; }
+.field__error { font-size: .8125rem; color: #8b3a2b; }
+.choice-list { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.choice-list label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: .9375rem; cursor: pointer; }
+.choice-list input,
+.contact-privacy-consent input { width: 20px; height: 20px; margin: 0; accent-color: var(--gold-dk); }
+
+/* accent-color が効かない古いブラウザ向け。入力欄そのもの（JS が描く HTML）は変えずに見た目だけ合わせる */
+@supports not (accent-color: auto) {
+  .choice-list input,
+  .contact-privacy-consent input {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-grid;
+    place-content: center;
+    border: 1px solid var(--line-strong);
+    background: var(--white);
+  }
+  .choice-list input[type="radio"] { border-radius: 50%; }
+  .choice-list input:checked,
+  .contact-privacy-consent input:checked {
+    background: var(--gold-dk);
+    border-color: var(--gold-dk);
+    box-shadow: inset 0 0 0 4px var(--white);
+  }
+}
+
+.contact-privacy-consent { display: flex; align-items: flex-start; gap: 12px; }
+.contact-privacy-consent input { margin-top: 4px; flex: none; }
+.contact-privacy-copy { display: grid; gap: 6px; }
+.contact-privacy-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px; font-size: .9375rem; }
+.contact-privacy-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gold-dk);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.contact-privacy-review-helper { font-size: .75rem; color: var(--text-sub); }
+
+.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
+.contact-actions .button { min-width: 240px; }
+.contact-send-disabled { font-size: .8125rem; color: #8b3a2b; }
+
+.error-summary {
+  display: grid;
+  gap: 8px;
+  padding: 18px 20px;
+  border-left: 2px solid #8b3a2b;
+  background: rgb(139 58 43 / .06);
+  font-size: .875rem;
+}
+.error-summary ul { padding-left: 1.2em; }
+.error-summary a { color: #8b3a2b; }
+.fixture-badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 2px 10px;
+  border: 1px solid var(--line-strong);
+  font-size: .6875rem;
+  letter-spacing: .1em;
+  color: var(--text-sub);
+}
+.confirm-list { margin: 24px 0; border-top: 1px solid var(--line-strong); }
+.confirm-list__row,
+.confirm-list > div {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.confirm-list dt { font-size: .8125rem; color: var(--text-sub); }
+.confirm-list dd { font-size: .9375rem; white-space: pre-wrap; }
+.section-box { margin: 8px 0 20px; }
+.complete-panel { display: grid; gap: 16px; justify-items: start; padding: 24px 0; }
+.complete-panel__mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 1.25rem;
+}
+.complete-panel__notice { width: 100%; }
+
+.contact-rebuild-aside { display: grid; gap: 40px; }
+.contact-rebuild-aside > h2,
+.contact-rebuild-precheck h2 { font-family: var(--f-min); font-size: 1.125rem; color: var(--ink); }
+.contact-rebuild-methods { display: grid; gap: 1px; margin-top: -24px; background: var(--line-strong); border-block: 1px solid var(--line-strong); }
+.contact-rebuild-methods > a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 20px 4px;
+  background: var(--paper);
+  text-decoration: none;
+}
+.contact-rebuild-methods > a > span:first-child { display: grid; place-items: center; width: 32px; }
+.contact-rebuild-methods > a > span:first-child img { width: 28px; }
+.contact-rebuild-methods > a > span:first-child svg { width: 24px; height: 24px; color: var(--gold); }
+.contact-rebuild-methods strong { display: block; font-family: var(--f-min); font-weight: 500; font-size: 1rem; color: var(--ink); }
+.contact-rebuild-methods small { display: block; font-size: .75rem; color: var(--text-sub); }
+.contact-rebuild-methods > a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.contact-rebuild-line-qr { grid-column: 1 / -1; }
+.contact-rebuild-line-qr img { width: 132px; height: 132px; margin-top: 6px; }
+.contact-rebuild-precheck { display: grid; gap: 14px; justify-items: start; }
+.contact-rebuild-precheck ul { display: grid; gap: 10px; list-style: none; }
+.contact-rebuild-precheck li { position: relative; padding-left: 20px; font-size: .875rem; }
+.contact-rebuild-precheck li::before { content: ""; position: absolute; left: 0; top: .9em; width: 10px; height: 1px; background: var(--gold); }
+.contact-rebuild-precheck a { font-size: .8125rem; color: var(--gold-dk); }
+
+@media (max-width: 900px) {
+  .contact-rebuild-shell { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .contact-form__row { grid-template-columns: 1fr; }
+  .confirm-list__row,
+  .confirm-list > div { grid-template-columns: 1fr; gap: 4px; }
+  .contact-actions .button { width: 100%; min-width: 0; }
+  .contact-rebuild-line-qr { display: none; }
+}
+
+/* プライバシーポリシーの小窓 */
+.privacy-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 330;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.privacy-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgb(15 14 13 / .72);
+  cursor: pointer;
+}
+.privacy-modal__panel {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(760px, 100%);
+  max-height: min(86vh, 900px);
+  background: var(--white);
+}
+.privacy-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.privacy-modal__header h2 { font-family: var(--f-min); font-size: 1.25rem; color: var(--ink); }
+.privacy-modal__close {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.privacy-modal__body { overflow-y: auto; overscroll-behavior: contain; padding: 24px; }
+.privacy-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--line-strong);
+}
+
+/* ---------- 規約・FAQ・書類 ---------- */
+.legal-hero {
+  background:
+    linear-gradient(to right, rgb(27 26 24 / .96) 30%, rgb(27 26 24 / .7)),
+    url("../images/astra/facet-wall-1600.webp") right 30% / cover,
+    var(--ink);
+}
+.legal-hero__inner { padding-block: clamp(64px, 8vw, 112px); }
+.legal-hero__inner > p { max-width: 40rem; }
+
+.faq-master-page__inner,
+.privacy-page-shell,
+.terms-page-shell,
+.documents-page-shell { max-width: calc(52rem + var(--gutter) * 2); }
+.faq-master-page__inner { display: grid; gap: clamp(48px, 6vw, 80px); }
+.faq-master-category { display: grid; gap: 20px; }
+
+.documents-page-shell { display: grid; gap: clamp(56px, 7vw, 88px); }
+.documents-policy { display: grid; gap: 20px; }
+.documents-policy > div,
+.documents-policy { border-top: 0; }
+.documents-policy__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 4px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--f-min);
+  font-size: 1.0625rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+.documents-policy h2 + .documents-policy__link { border-top: 1px solid var(--line-strong); }
+.documents-policy__link > span[aria-hidden="true"] { color: var(--gold); }
+.documents-policy__link:hover > span:first-child { text-decoration: underline; text-underline-offset: 4px; }
+.documents-library { display: grid; gap: 20px; }
+.documents-library__heading .eyebrow { margin-bottom: 8px; }
+.documents-library__empty { padding: 28px 0; border-block: 1px solid var(--line); color: var(--text-sub); font-size: .9375rem; }
+.documents-library a { color: var(--gold-dk); }
+
+.legal-document { display: grid; gap: 40px; font-size: .9375rem; line-height: 2; }
+.legal-document__introduction { display: grid; gap: 14px; }
+.legal-document__section { display: grid; gap: 14px; }
+.legal-document__section h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--f-min);
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+.legal-document__section h2 > span { font-family: var(--f-lat); font-size: 1.5rem; color: var(--gold); }
+.legal-document__section h3 { font-family: var(--f-min); font-size: 1.0625rem; color: var(--ink); }
+.legal-document ul,
+.legal-document ol { padding-left: 1.4em; display: grid; gap: 4px; }
+.legal-document dl > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.legal-document dt { color: var(--text-sub); font-size: .8125rem; }
+.legal-document__dates { color: var(--text-sub); font-size: .8125rem; text-align: right; }
+@media (max-width: 480px) {
+  .legal-document dl > div { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* ---------- 404 ---------- */
+.public-section--soft { background: var(--paper); }
+.section-heading { display: grid; gap: 14px; max-width: 40rem; }
+.section-heading h1 {
+  font-family: var(--f-min);
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem);
+  color: var(--ink);
+}
+.section-lead { color: var(--text-sub); }
+.public-section .page-hero__actions { margin-top: 40px; }
+
+/* ---------- 仕上げ（jillion.co.jp を測って取り入れた細部, 2026-12-19） ----------
+ * 測った値: 地 #e3e3e3 / 暗い面 #242424・角丸 10px・画面の端から 40px 内側 / 上に浮いた丸いメニュー /
+ *           160px の丸いボタン / 見出しの前の小さな斜線 / お知らせは細い罫＋白い丸札 /
+ *           フッターは大きなロゴを真ん中に、角にマークを大きく切り取って置く / 写真はゆっくり遅れて動く。
+ * KUKA では書体（明朝＋Cormorant）と金は変えず、地・面・部品の作りを合わせる。文言は変えていない。
+ */
+:root {
+  --paper: #e6e5e1;
+  --paper-2: #dcdad5;
+  --panel: #1d1c1a;
+  --inset: clamp(10px, 2.8vw, 40px);
+  --radius: 12px;
+}
+
+/* 浮いた丸いメニュー（PC だけ。スマホのメニューは今のまま） */
+@media (min-width: 1081px) {
+  :root { --header-h: 0px; }
+  html { scroll-padding-top: 112px; }
+  .site-header {
+    position: fixed;
+    inset: 20px 0 auto;
+    background: transparent;
+    pointer-events: none;
+  }
+  .site-header__inner {
+    pointer-events: auto;
+    width: fit-content;
+    max-width: calc(100% - var(--inset) * 2);
+    min-height: 64px;
+    margin-inline: auto;
+    padding: 8px 8px 8px 28px;
+    gap: clamp(28px, 3vw, 56px);
+    border-radius: 999px;
+    background: rgb(15 14 13 / .74);
+    -webkit-backdrop-filter: blur(16px) saturate(1.15);
+    backdrop-filter: blur(16px) saturate(1.15);
+    box-shadow: inset 0 0 0 1px rgb(251 250 246 / .12), 0 18px 40px rgb(0 0 0 / .16);
+  }
+  .site-header .site-brand img { height: 36px; }
+  .desktop-nav { gap: clamp(18px, 1.8vw, 30px); font-size: .8125rem; }
+  .desktop-nav a[aria-current="page"]::after { bottom: 2px; }
+  .desktop-nav .nav-contact {
+    margin-left: 4px;
+    padding: 13px 26px;
+    clip-path: none;
+    border-radius: 999px;
+  }
+  /* メニューの下に隠れないよう、ファーストビューと下層の見出しの文字を下げる */
+  .home-visual-hero__content { padding-top: calc(var(--hero-pad-top, 0px) + 96px); }
+  .page-hero__inner { padding-top: calc(clamp(56px, 7vw, 96px) + 84px); }
+  .prices-intro__copy,
+  .legal-hero__inner { padding-top: 112px; }
+  main > .public-section:first-child { padding-top: calc(clamp(64px, 8vw, 120px) + 84px); }
+}
+
+/* 見出しの前の小さな金の斜線は「全体的にこれいらない」（12-19）で外した。 */
+
+/* 丸いボタン（測った大きさ 160px、細い線、上に乗ると塗りつぶし） */
+.home-section-cta,
+.home-visual-outline-link {
+  display: inline-grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  width: clamp(124px, 11vw, 160px);
+  aspect-ratio: 1;
+  padding: 18px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  text-align: center;
+  font-size: .8125rem;
+  line-height: 1.6;
+  letter-spacing: .08em;
+  word-break: auto-phrase;
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease;
+}
+.home-section-cta::after,
+.home-visual-outline-link::after { width: 16px; }
+.home-section-cta:hover,
+.home-visual-outline-link:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.home-section-cta:hover::after,
+.home-visual-outline-link:hover::after { width: 16px; }
+.home-visual-items .home-section-cta:hover { background: var(--gold-lt); border-color: var(--gold-lt); color: var(--ink); }
+
+/* 価格の「詳しく見る」: 文字＋黒い丸の矢印 */
+.home-price-link { border-bottom: 0; padding-bottom: 0; gap: 12px; }
+.home-price-link::after {
+  content: "→";
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: .6875rem;
+  line-height: 1;
+  transition: transform .3s ease;
+}
+.home-price-link:hover::after { width: 24px; transform: translateX(3px); }
+
+/* 本文の組み（測った値 15px / 行送り 2 / 字間 .04em） */
+:is(.home-visual-reason-card, .home-visual-store__copy, .home-visual-intro--items, .home-visual-process-card) p {
+  font-size: .9375rem;
+  line-height: 2;
+  letter-spacing: .04em;
+}
+
+/* 写真とボタンの角: 八角形の切り欠きをやめ、測った値の角丸（写真 10px、ボタンは丸い札）にそろえる */
+.astra-cut,
+.astra-lookbook img,
+.home-visual-reason-card > img,
+.home-visual-item-card > img,
+.home-visual-store > img,
+.items-rebuild-card > img,
+.process-rebuild-step > img,
+.company-rebuild-access__media { clip-path: none; border-radius: 10px; }
+.button { clip-path: none; border-radius: 999px; }
+.kuka-footer__contact-primary { border-radius: 999px; padding-inline: 22px; }
+
+/* 買取品目: 画面の端から内側に置いた、角丸の暗い面 */
+.home-visual-items {
+  margin-inline: var(--inset);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(ellipse 60% 36% at 50% 0%, rgb(184 134 59 / .12), transparent 70%),
+    var(--panel);
+}
+@media (max-width: 900px) {
+  .home-visual-items { margin-inline: var(--inset); border-radius: var(--radius); }
+}
+
+/* お知らせ: 細い罫の上に、日付と白い丸札、その下に題 */
+.home-visual-news__list a {
+  border-top: 1px solid rgb(27 26 24 / .16);
+  border-bottom: 0;
+  padding-top: 22px;
+}
+.home-visual-news__list a::before {
+  content: "";
+  grid-column: 1 / -1;
+  width: 14px;
+  height: 1px;
+  margin-bottom: 4px;
+  background: var(--ink);
+}
+.home-visual-news__list span,
+.home-visual-hero__news-category {
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 13px;
+  line-height: 1.2;
+  background: var(--white);
+  color: var(--ink);
+}
+.home-visual-hero__news-category { background: rgb(251 250 246 / .12); color: var(--text-on-dark); }
+
+/* 相談の帯: 紙の地の上に置いた、角丸の暗い面。見出し｜縦の細線｜案内とボタン */
+.cta-footer-scene { background: var(--paper); color: var(--text); }
+.cta-footer-scene::after { top: clamp(-120px, -7vw, -40px); right: calc(var(--inset) + clamp(16px, 3vw, 48px)); border-radius: 10px; }
+.cta-band {
+  position: relative;
+  margin: 0 var(--inset) clamp(80px, 9vw, 140px);
+  padding-block: clamp(64px, 8vw, 112px);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(ellipse 50% 60% at 0% 100%, rgb(184 134 59 / .16), transparent 70%),
+    var(--panel);
+}
+.cta-band::before { content: none; }
+.cta-footer-scene .site-footer,
+.cta-footer-scene .kuka-footer { background: var(--panel); }
+
+/* フッター: 大きなロゴを真ん中に。右下にマークを大きく切り取って置く */
+.kuka-footer { position: relative; overflow: clip; }
+.kuka-footer::before {
+  content: "";
+  position: absolute;
+  right: clamp(-180px, -9vw, -60px);
+  bottom: clamp(-200px, -10vw, -60px);
+  width: clamp(320px, 38vw, 560px);
+  aspect-ratio: 834 / 978;
+  background: url("../images/brand/kuka-footer-logo.webp") 50% 0 / contain no-repeat;
+  opacity: .05;
+  pointer-events: none;
+}
+.kuka-footer__main {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  border-top: 0;
+  padding-top: clamp(88px, 10vw, 150px);
+}
+.kuka-footer__brand { display: grid; justify-items: center; text-align: center; }
+.kuka-footer__logo img { width: clamp(150px, 15vw, 220px); }
+.kuka-footer__information { width: min(100%, 1040px); margin-top: clamp(24px, 4vw, 56px); }
+
+/* 写真がゆっくり遅れて動く（見開きの2枚で速さを変える）。動きを控える設定では動かさない */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .astra-lookbook { view-timeline: --lookbook; }
+    .astra-lookbook__a,
+    .astra-lookbook__b {
+      animation: astra-drift linear both;
+      animation-timeline: --lookbook;
+    }
+    .astra-lookbook__a { --drift: 36px; }
+    .astra-lookbook__b { --drift: 110px; }
+    .home-visual-store { view-timeline: --store; }
+    .home-visual-store__copy {
+      animation: astra-drift linear both;
+      animation-timeline: --store;
+      --drift: 48px;
+    }
+  }
+}
+@keyframes astra-drift {
+  from { transform: translateY(var(--drift)); }
+  to { transform: translateY(calc(var(--drift) * -1)); }
+}
+
+/* ---------- 日本語ページは日本語だけで読めるように（12-19） ---------- */
+body[data-locale="ja"] :is(.home-visual-price-card__toggle-name small, .home-visual-price-card__name small, .prices-card__toggle-name small, .prices-metal-english, .prices-grade-name small) { display: none; }
+.astra-giant { font-family: var(--f-min); font-weight: 400; letter-spacing: .06em; line-height: 1; }
+.astra-giant--prices, .astra-giant--items { opacity: .5; }
+body[data-page="process"] .store-photo-header img { object-position: 82% 50%; }
+body[data-page="items"] .store-photo-header img { object-position: 50% 40%; }
+.astra-giant--prices { writing-mode: vertical-rl; right: var(--gutter); top: clamp(24px, 4vw, 64px); font-size: clamp(4.5rem, 1rem + 7vw, 9rem); }
+@media (max-width: 760px) { .astra-giant--prices { display: none; } }
+
+/* ---------- ファーストビュー: 店内の写真を主役に（12-19） ----------
+ * 店内の写真（金色の凹凸の壁・花の形の照明・相談テーブル）を画面いっぱいに見せる。
+ * 写真の上に載せるのは縦組みの見出しと題字だけ。説明・4つの安心・相談の入口は写真の下の黒い帯に横並びで置く。
+ * 「面が写真を邪魔している」（12-19）を受けて、写真に重ねる面はやめた。
+ */
+.home-visual-hero__media .astra-hero__bg { object-position: 30% 58%; }
+@media (min-width: 1101px) and (min-height: 700px) {
+  .home-visual-hero {
+    grid-template-columns: var(--gutter) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.05fr) var(--gutter);
+    grid-template-rows: minmax(0, 1fr) auto auto auto auto;
+    min-height: calc(100svh + 68px);
+  }
+  .home-visual-hero__media { grid-column: 1 / -1; grid-row: 1; }
+  .home-visual-hero__media .astra-hero__bg { -webkit-mask-image: none; mask-image: none; }
+  .home-visual-hero__media::after {
+    background:
+      linear-gradient(to top, #0f0e0d 0, rgb(15 14 13 / .55) 16%, transparent 42%),
+      linear-gradient(to left, rgb(15 14 13 / .72), transparent 30%),
+      linear-gradient(to bottom, rgb(15 14 13 / .4), transparent 20%);
+  }
+  .home-visual-hero__inner,
+  .home-visual-hero__content,
+  .home-visual-hero__lower { display: contents; }
+
+  .home-visual-hero h1 {
+    grid-column: 4;
+    grid-row: 1;
+    justify-self: end;
+    align-self: start;
+    margin: 112px 0 76px;
+    font-size: clamp(1.625rem, calc((100svh - 440px) / 15.5), 2.75rem);
+    text-shadow: 0 2px 24px rgb(0 0 0 / .35);
+  }
+  .home-visual-hero__brand {
+    position: relative;
+    inset: auto;
+    grid-column: 2 / 4;
+    grid-row: 1;
+    align-self: end;
+    width: auto;
+    margin: 0 0 28px;
+    font-size: clamp(3.25rem, 6vw, 6.5rem);
+    text-shadow: 0 2px 32px rgb(0 0 0 / .4);
+  }
+
+  /* 写真の下の帯: 左に説明、中に4つの安心、右に相談の入口 */
+  .home-visual-hero__eyebrow { grid-column: 2; grid-row: 2; padding-top: 30px; }
+  .home-visual-hero__lead { grid-column: 2; grid-row: 3; margin-top: 8px; font-size: 1rem; line-height: 1.9; }
+  .home-visual-hero__note { grid-column: 2; grid-row: 4; margin: 10px 0 0; padding-bottom: 32px; }
+  .home-visual-hero__trust {
+    grid-column: 3;
+    grid-row: 2 / 5;
+    align-self: center;
+    margin-inline: clamp(28px, 3vw, 56px);
+    padding-block: 28px;
+  }
+  .home-visual-hero__actions { grid-column: 4; grid-row: 2 / 5; align-self: center; padding-block: 28px; }
+  .home-visual-hero__news-bar {
+    grid-row: 5;
+    background: #0f0e0d;
+    border-top: 1px solid rgb(255 255 255 / .1);
+  }
+}
+
+/* ---------- ファーストビューの写真の切り替え（12-19） ----------
+ * 参考サイト（jillion）を測った動き: 1枚あたり約7秒、新しい写真が1.5秒かけて上に重なり、表示中はゆっくり寄る（約1.08倍）。
+ * 4枚・1周28秒。1枚目は常に下に敷いたまま、2〜4枚目が順に上に重なる。最後の4枚目だけ薄れて1枚目に戻る。
+ * JS は使わない。動きを控える設定では1枚目のまま。止めるスイッチ（写真の右下）を押すと、その場で止まる。
+ */
+.home-visual-hero__media { overflow: clip; }
+.home-visual-hero__media .astra-hero__slide { opacity: 0; }
+.home-visual-hero__media .astra-hero__slide:nth-child(2) { object-position: 60% 60%; }
+.home-visual-hero__media .astra-hero__slide:nth-child(3) { object-position: 40% 62%; }
+.home-visual-hero__media .astra-hero__slide:nth-child(4) { object-position: 40% 60%; }
+
+/* 写真の下端の細い金の線: 1枚ぶんの時間で左から伸びる */
+.home-visual-hero__media::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--gold-lt);
+  opacity: .8;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.astra-hero__pause {
+  position: absolute;
+  z-index: 2;
+  right: var(--gutter);
+  bottom: 18px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgb(255 255 255 / .45);
+  border-radius: 50%;
+  background: rgb(15 14 13 / .35);
+  color: var(--white);
+  cursor: pointer;
+}
+.astra-hero__pause::before {
+  content: "";
+  width: 10px;
+  height: 12px;
+  border-inline: 3px solid currentColor;
+}
+.astra-hero__pause:has(:checked)::before {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-block: 6px solid transparent;
+  border-inline: 10px solid currentColor;
+  border-right-width: 0;
+}
+.astra-hero__pause:hover { border-color: var(--gold-lt); color: var(--gold-lt); }
+.astra-hero__pause:has(:focus-visible) { outline: 2px solid var(--gold-lt); outline-offset: 3px; }
+.astra-hero__pause-input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.astra-hero__pause-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-visual-hero__media .home-visual-hero__image { animation: astra-fv-first 28s linear -1.5s infinite; }
+  .home-visual-hero__media .astra-hero__slide { animation: astra-fv-slide 28s linear infinite; }
+  .home-visual-hero__media .astra-hero__slide:nth-child(2) { animation-delay: 5.5s; }
+  .home-visual-hero__media .astra-hero__slide:nth-child(3) { animation-delay: 12.5s; }
+  .home-visual-hero__media .astra-hero__slide:nth-child(4) { animation-name: astra-fv-last; animation-delay: 19.5s; }
+  .home-visual-hero__media::before { animation: astra-fv-line 7s linear infinite; }
+  .home-visual-hero__media:has(.astra-hero__pause-input:checked) :is(img, .astra-hero__slide),
+  .home-visual-hero__media:has(.astra-hero__pause-input:checked)::before { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .astra-hero__pause { display: none; }
+}
+@keyframes astra-fv-first {
+  0% { scale: 1; }
+  30.36% { scale: 1.08; }
+  35% { scale: 1; }
+  100% { scale: 1; }
+}
+@keyframes astra-fv-slide {
+  0% { opacity: 0; scale: 1; }
+  5.36% { opacity: 1; }
+  30.36% { opacity: 1; scale: 1.08; }
+  30.5% { opacity: 0; scale: 1.08; }
+  100% { opacity: 0; scale: 1; }
+}
+@keyframes astra-fv-last {
+  0% { opacity: 0; scale: 1; }
+  5.36% { opacity: 1; }
+  25% { opacity: 1; }
+  30.36% { opacity: 0; scale: 1.08; }
+  100% { opacity: 0; scale: 1; }
+}
+@keyframes astra-fv-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ---------- 本日の買取参考価格: 改修前の4枚のカードの形で仕上げる（12-19） ----------
+ * 「改修前みたいな感じにして」を受けて、改修前と同じ並び（中央の見出し＋左右の線、同じ大きさの4枚のカード、
+ * 中央ぞろえの価格、面で塗った推移、下に「詳細を見る」）に戻し、紙の地・明朝・Cormorant・角丸で仕上げる。
+ * カードの上の細い線と、上からのごく淡い色は、金属ごとの色（データの accent）。データ・開閉・文言はそのまま。
+ */
+.astra-giant--prices { display: none; }
+/* 「シンプルなデザインだね」（12-19）: 改修前の葉の写真の背景にあたるものとして、店の金色の壁の写真を淡くぼかして敷き、
+ * カードはその上に浮くすりガラスにする。画面に入るとき4枚が順に上がる（対応ブラウザだけ・動きを控える設定では無し）。 */
+.home-visual-prices { background: radial-gradient(ellipse 70% 42% at 50% 68%, rgb(184 134 59 / .08), transparent 70%); }
+.home-visual-prices::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 var(--inset) auto;
+  height: min(86%, 980px);
+  border-radius: var(--radius);
+  background: url("../images/astra/shop-lounge-1600.webp") 50% 38% / cover no-repeat;
+  opacity: .34;
+  filter: blur(3px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, rgb(0 0 0 / .85) 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, rgb(0 0 0 / .85) 45%, transparent 100%);
+  pointer-events: none;
+}
+.home-visual-heading--prices { text-align: center; }
+#home-prices-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 3vw, 40px);
+  font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3rem);
+  letter-spacing: .1em;
+}
+#home-prices-title::before,
+#home-prices-title::after {
+  content: "";
+  flex: none;
+  display: block;
+  width: clamp(32px, 9vw, 140px);
+  height: 1px;
+  margin: 0;
+  background: var(--gold);
+}
+.home-visual-prices-subhead { justify-items: center; gap: 22px; text-align: center; }
+.home-visual-prices-lead-row { flex-direction: column; align-items: center; gap: 22px; }
+.home-visual-prices-lead { font-family: var(--f-min); font-size: 1rem; letter-spacing: .06em; }
+.home-visual-prices .home-visual-outline-link {
+  grid-auto-flow: column;
+  width: auto;
+  aspect-ratio: auto;
+  min-height: 48px;
+  padding: 10px 30px;
+  border-radius: 999px;
+  font-family: var(--f-min);
+  font-size: .9375rem;
+}
+.home-prices-print { justify-content: center; }
+.home-prices-print__field { justify-items: start; text-align: left; }
+.home-prices-print select { border-radius: 999px; padding-left: 16px; }
+.home-prices-print__button { border-radius: 999px; padding-inline: 20px; }
+
+.home-visual-prices__layout { margin-top: clamp(36px, 4vw, 56px); }
+.home-visual-price-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 24px);
+  background: none;
+  border: 0;
+}
+.home-visual-price-card,
+.home-visual-price-card:first-child {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: clamp(26px, 2.4vw, 36px) clamp(18px, 1.8vw, 28px) clamp(20px, 2vw, 28px);
+  border: 0;
+  border-radius: var(--radius);
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--metal-accent, var(--gold)) 10%, transparent), transparent 42%),
+    rgb(251 250 247 / .84);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+  box-shadow: 0 1px 2px rgb(27 26 24 / .06), 0 22px 44px -28px rgb(27 26 24 / .38);
+}
+.home-visual-price-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--metal-accent, var(--gold));
+}
+.home-visual-price-card__details {
+  flex: 1;
+  grid-template-rows: auto auto auto auto 1fr auto;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.home-visual-price-card__head { justify-content: center; gap: 10px; }
+.home-visual-price-card__mark { width: 44px; height: 44px; }
+.home-visual-price-card__name h3 { font-size: 1.375rem; letter-spacing: .08em; }
+.home-visual-price-card__grade { margin-top: 6px; font-family: var(--f-min); font-size: .875rem; letter-spacing: .06em; color: var(--text); }
+.home-visual-price-card__value {
+  margin-top: 4px;
+  font-weight: 500;
+  font-size: clamp(2.5rem, 1.5rem + 2.1vw, 4rem);
+  line-height: 1;
+  letter-spacing: 0;
+}
+.home-visual-price-card .change { justify-content: center; font-weight: 500; letter-spacing: .04em; }
+.home-visual-price-card .home-daily-trend { justify-self: stretch; align-self: end; margin-top: 14px; gap: 10px; }
+.home-visual-price-card .home-daily-trend figcaption { font-family: var(--f-min); }
+.home-visual-price-card .home-daily-trend__plot { height: 84px; border-bottom: 0; color: color-mix(in srgb, var(--metal-accent, var(--gold)) 78%, var(--ink)); }
+.home-visual-price-card .home-daily-trend__plot polygon { opacity: 1; }
+.home-visual-price-card .home-price-link {
+  justify-self: stretch;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink);
+  font-family: var(--f-min);
+  font-size: .9375rem;
+  letter-spacing: .08em;
+  transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+}
+.home-visual-price-card .home-price-link:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.home-visual-price-card .home-price-link:hover::after { background: var(--paper); color: var(--ink); }
+.home-middle-price-footer { margin-top: 24px; text-align: center; }
+
+@media (max-width: 1100px) and (min-width: 601px) {
+  .home-visual-price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-visual-price-card:nth-child(n) { margin-top: 0; padding-left: clamp(18px, 1.8vw, 28px); border-left: 0; }
+}
+@media (max-width: 600px) {
+  .home-visual-price-grid { grid-template-columns: 1fr; gap: 10px; border: 0; }
+  .home-visual-price-card,
+  .home-visual-price-card:first-child { padding: 0; }
+  .home-visual-price-card__details { padding: 4px 18px 22px; }
+  .home-visual-price-card__toggle { min-height: 76px; padding-inline: 18px; }
+  #home-prices-title { gap: 10px; font-size: clamp(1.5rem, 7vw, 1.75rem); letter-spacing: .06em; }
+  #home-prices-title::before,
+  #home-prices-title::after { width: 16px; }
+}
+
+/* 価格のカード: 画面に入るとき順に上がる（飾り。対応ブラウザだけ） */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-visual-price-card {
+      animation: astra-card-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .home-visual-price-card:nth-child(2) { animation-range: entry 8% entry 78%; }
+    .home-visual-price-card:nth-child(3) { animation-range: entry 16% entry 86%; }
+    .home-visual-price-card:nth-child(4) { animation-range: entry 24% entry 94%; }
+  }
+}
+@keyframes astra-card-rise {
+  from { opacity: 0; translate: 0 40px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* ---------- 本日の買取参考価格: 高級感（12-19） ----------
+ * 「シンプルなデザインだから高級感ない」を受けて、並びは改修前の4枚のまま、宝飾の箱の仕立てにする。
+ * 区画は角丸の黒い面（店の実物写真の黒いベルベットをごく薄く透かす）。カードは漆黒の箱に内側の細い金の額縁。
+ * 色は金1色だけ。数字は温かい白、金属の色は上端の短い線と推移の線にだけ使う。
+ */
+.home-visual-prices {
+  margin-inline: var(--inset);
+  border-radius: var(--radius);
+  color: var(--text-on-dark);
+  background:
+    radial-gradient(ellipse 60% 34% at 50% 0%, rgb(184 134 59 / .16), transparent 70%),
+    #11100f;
+}
+/* 「背景は別にいらないかな」（12-19）: 先に敷いた店の写真は出さない。黒い面と上からの淡い金だけ */
+.home-visual-prices::before { content: none; }
+#home-prices-title { color: var(--white); }
+.home-visual-prices .home-visual-updated { color: var(--gold-lt); }
+.home-visual-prices .home-visual-prices-lead { color: var(--text-on-dark); }
+.home-visual-prices .home-visual-outline-link { color: var(--white); border-color: rgb(226 195 138 / .55); }
+.home-visual-prices .home-visual-outline-link:hover { background: var(--gold-lt); border-color: var(--gold-lt); color: var(--ink); }
+.home-visual-prices .home-prices-print__field { color: var(--text-on-dark-sub); }
+.home-visual-prices .home-prices-print select {
+  color-scheme: dark;
+  border-color: var(--line-dark);
+  background: rgb(255 255 255 / .05) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23e2c38a'/%3E%3C/svg%3E") no-repeat right 14px center;
+  color: var(--white);
+}
+.home-visual-prices .home-prices-print__button { border-color: var(--line-dark); color: var(--white); }
+.home-visual-prices .home-prices-print__button:hover { background: rgb(255 255 255 / .08); }
+.home-visual-prices .home-visual-price-note { color: var(--text-on-dark-sub); }
+
+.home-visual-price-card,
+.home-visual-price-card:first-child {
+  background:
+    radial-gradient(ellipse 90% 40% at 50% 0%, color-mix(in srgb, var(--metal-accent, var(--gold)) 16%, transparent), transparent 70%),
+    linear-gradient(165deg, #2a2724, #161514 58%, #121110);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 1px 0 rgb(255 255 255 / .06) inset, 0 30px 60px -34px #000;
+  color: var(--white);
+}
+.home-visual-price-card::before {
+  inset: 0 auto auto 50%;
+  width: 56px;
+  height: 2px;
+  translate: -50% 0;
+}
+.home-visual-price-card::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgb(226 195 138 / .24);
+  border-radius: calc(var(--radius) - 5px);
+  pointer-events: none;
+}
+.home-visual-price-card__name h3 { color: var(--white); }
+.home-visual-price-card__grade { color: var(--text-on-dark-sub); }
+.home-visual-price-card__value { color: #f4efe4; font-weight: 400; }
+.home-visual-price-card__value small { color: var(--text-on-dark-sub); }
+.home-visual-price-card .change { color: var(--text-on-dark-sub); }
+.home-visual-price-card .change--up { color: var(--gold-lt); }
+.home-visual-price-card .change--down { color: #a9b3bb; }
+.home-visual-price-card .home-daily-trend figcaption { color: var(--text-on-dark-sub); }
+.home-visual-price-card .home-daily-trend__plot { color: color-mix(in srgb, var(--metal-accent, var(--gold)) 62%, #fff); }
+.home-visual-price-card .home-daily-trend__plot circle { fill: #161514; }
+.home-visual-price-card__mark:not(.home-visual-price-card__mark--gold) img { filter: brightness(1.7) saturate(.6); }
+.home-visual-price-card .home-price-link { color: var(--white); border-color: rgb(226 195 138 / .45); }
+.home-visual-price-card .home-price-link::after { background: var(--gold-lt); color: var(--ink); }
+.home-visual-price-card .home-price-link:hover { background: var(--gold-lt); border-color: var(--gold-lt); color: var(--ink); }
+.home-visual-price-card .home-price-link:hover::after { background: var(--ink); color: var(--gold-lt); }
+.home-visual-price-card__toggle { color: var(--white); }
+.home-visual-price-card__toggle-price small { color: var(--text-on-dark-sub); }
+
+/* 「FVから背景合わないし横も合わない」（12-19）: ファーストビューの下端（お知らせの帯 #0f0e0d・画面いっぱい）から
+ * 切れ目なく続けるため、内側に寄せた角丸の面をやめて画面いっぱい・同じ黒に。文字と4枚の左右の端は
+ * ファーストビューと同じ（画面の端から --gutter）にそろえる。淡い金はカードの後ろにだけ。 */
+.home-visual-prices {
+  margin-inline: 0;
+  border-radius: 0;
+  background: radial-gradient(ellipse 60% 40% at 50% 72%, rgb(184 134 59 / .07), transparent 70%), #0f0e0d;
+}
+.home-visual-prices > .home-visual-container { max-width: none; padding-inline: var(--gutter); }
+
+/* 「ここの部分が高級感出す形にしたい」（12-19）: 四角い箱をやめ、上が半円のアーチ（宝飾のショーケース・洋館の窓）に。
+ * 外側と内側の2本の細い金の線でアーチを縁取り、金属の印と名前はアーチの頂きに。価格の下に短い金の罫（値札の下線）。
+ * 開閉する一覧のスマホ（600px 以下）は今の形のまま。 */
+@media (min-width: 601px) {
+  .home-visual-price-card,
+  .home-visual-price-card:first-child {
+    border: 1px solid rgb(226 195 138 / .22);
+    border-radius: 9999px 9999px 0 0;
+    padding-top: clamp(52px, 5.2vw, 80px);
+    background:
+      radial-gradient(ellipse 70% 30% at 50% 0%, color-mix(in srgb, var(--metal-accent, var(--gold)) 22%, transparent), transparent 75%),
+      linear-gradient(180deg, #25221e 0, #151413 52%, #100f0e);
+    box-shadow: 0 40px 70px -40px #000;
+  }
+  .home-visual-price-card::after {
+    inset: 8px;
+    border-color: rgb(226 195 138 / .38);
+    border-radius: 9999px 9999px 0 0;
+  }
+  .home-visual-price-card::before {
+    inset: 8px auto auto 50%;
+    width: 9px;
+    height: 9px;
+    translate: -50% -50%;
+    rotate: 45deg;
+    background: var(--metal-accent, var(--gold));
+    box-shadow: 0 0 0 3px #1f1d1a;
+    z-index: 1;
+  }
+  .home-visual-price-card { overflow: visible; }
+  .home-visual-price-card__head { flex-direction: column; gap: 12px; }
+  .home-visual-price-card__mark { width: 40px; height: 40px; }
+  .home-visual-price-card__name h3 { font-size: 1.5rem; letter-spacing: .16em; }
+  .home-visual-price-card__grade { margin-top: 10px; }
+  .home-visual-price-card__value::after {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 1px;
+    margin: 18px auto 2px;
+    background: var(--gold);
+  }
+  .home-visual-price-card .home-daily-trend__plot { -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); }
+}
+
+/* 「背景なくてはどう？」（12-19）: カードの塗りと影を外し、金の二重線のアーチだけを黒い地に立てる。
+ * スマホの開閉一覧も塗りを外し、細い金の線の枠だけにする。 */
+.home-visual-price-card,
+.home-visual-price-card:first-child {
+  background: none;
+  box-shadow: none;
+}
+@media (max-width: 600px) {
+  .home-visual-price-card,
+  .home-visual-price-card:first-child { border: 1px solid rgb(226 195 138 / .3); }
+  .home-visual-price-card::after { content: none; }
+}
+
+/* 「セクションの背景無しは？」（12-19）: 区画の黒をやめ、ページの紙の地のまま。文字は墨、金は濃い金に戻す。
+ * カードは塗りなしの金の二重線のアーチのまま。 */
+.home-visual-prices { background: none; color: var(--text); }
+#home-prices-title { color: var(--ink); }
+.home-visual-prices .home-visual-updated { color: var(--gold-dk); }
+.home-visual-prices .home-visual-prices-lead { color: var(--text); }
+.home-visual-prices .home-visual-outline-link { color: var(--ink); border-color: var(--line-strong); }
+.home-visual-prices .home-visual-outline-link:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.home-visual-prices .home-prices-print__field { color: var(--text-sub); }
+.home-visual-prices .home-prices-print select {
+  color-scheme: light;
+  border-color: var(--line-strong);
+  background: rgb(255 255 255 / .55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%237d5820'/%3E%3C/svg%3E") no-repeat right 14px center;
+  color: var(--text);
+}
+.home-visual-prices .home-prices-print__button { border-color: var(--line-strong); color: var(--text); }
+.home-visual-prices .home-prices-print__button:hover { background: rgb(27 26 24 / .06); }
+.home-visual-prices .home-visual-price-note { color: var(--text-sub); }
+
+.home-visual-price-card { color: var(--ink); }
+.home-visual-price-card,
+.home-visual-price-card:first-child { border-color: rgb(125 88 32 / .35); }
+.home-visual-price-card::after { border-color: rgb(125 88 32 / .5); }
+.home-visual-price-card::before { box-shadow: 0 0 0 3px var(--paper); }
+.home-visual-price-card__name h3 { color: var(--ink); }
+.home-visual-price-card__grade { color: var(--text-sub); }
+.home-visual-price-card__value { color: var(--ink); }
+.home-visual-price-card__value small { color: var(--text-sub); }
+.home-visual-price-card .change { color: var(--text-sub); }
+.home-visual-price-card .change--up { color: var(--gold-dk); }
+.home-visual-price-card .change--down { color: #4f5a63; }
+.home-visual-price-card .home-daily-trend figcaption { color: var(--text-sub); }
+.home-visual-price-card .home-daily-trend__plot { color: color-mix(in srgb, var(--metal-accent, var(--gold)) 72%, var(--ink)); }
+.home-visual-price-card .home-daily-trend__plot circle { fill: var(--paper); }
+.home-visual-price-card__mark:not(.home-visual-price-card__mark--gold) img { filter: none; }
+.home-visual-price-card .home-price-link { color: var(--ink); border-color: rgb(125 88 32 / .45); }
+.home-visual-price-card .home-price-link::after { background: var(--ink); color: var(--paper); }
+.home-visual-price-card .home-price-link:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.home-visual-price-card .home-price-link:hover::after { background: var(--gold-lt); color: var(--ink); }
+.home-visual-price-card__toggle { color: var(--ink); }
+.home-visual-price-card__toggle-price small { color: var(--text-sub); }
+@media (max-width: 600px) {
+  .home-visual-price-card,
+  .home-visual-price-card:first-child { border-color: rgb(125 88 32 / .4); }
+}
+
+/* 「セクションの背景だけ白だけだよ」（12-19）: 区画の地は真っ白だけ。カードはそのまま（塗りなし・金の二重線のアーチ）。 */
+.home-visual-prices { background: #fff; }
+.home-visual-price-card::before { box-shadow: 0 0 0 3px #fff; }
+.home-visual-price-card .home-daily-trend__plot circle { fill: #fff; }
+.home-visual-prices .home-prices-print select { background-color: #fff; }
+
+/* 「カードの背景は黒のほうが良いじゃん」（12-19）: 区画は白のまま、カードだけ黒（アーチ形・金の二重線はそのまま）。
+ * カードの中の文字は温かい白、差し色は金。 */
+.home-visual-price-card,
+.home-visual-price-card:first-child {
+  color: var(--text-on-dark);
+  border-color: rgb(184 134 59 / .6);
+  background:
+    radial-gradient(ellipse 70% 30% at 50% 0%, color-mix(in srgb, var(--metal-accent, var(--gold)) 22%, transparent), transparent 75%),
+    linear-gradient(180deg, #25221e 0, #151413 52%, #100f0e);
+  box-shadow: 0 34px 60px -34px rgb(0 0 0 / .5);
+}
+.home-visual-price-card::after { border-color: rgb(226 195 138 / .38); }
+.home-visual-price-card::before { box-shadow: 0 0 0 3px #25221e; }
+.home-visual-price-card__name h3 { color: var(--white); }
+.home-visual-price-card__grade { color: var(--text-on-dark-sub); }
+.home-visual-price-card__value { color: #f4efe4; }
+.home-visual-price-card__value small { color: var(--text-on-dark-sub); }
+.home-visual-price-card .change { color: var(--text-on-dark-sub); }
+.home-visual-price-card .change--up { color: var(--gold-lt); }
+.home-visual-price-card .change--down { color: #a9b3bb; }
+.home-visual-price-card .home-daily-trend figcaption { color: var(--text-on-dark-sub); }
+.home-visual-price-card .home-daily-trend__plot { color: color-mix(in srgb, var(--metal-accent, var(--gold)) 62%, #fff); }
+.home-visual-price-card .home-daily-trend__plot circle { fill: #161514; }
+.home-visual-price-card__mark:not(.home-visual-price-card__mark--gold) img { filter: brightness(1.7) saturate(.6); }
+.home-visual-price-card .home-price-link { color: var(--white); border-color: rgb(226 195 138 / .5); }
+.home-visual-price-card .home-price-link::after { background: var(--gold-lt); color: var(--ink); }
+.home-visual-price-card .home-price-link:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.home-visual-price-card .home-price-link:hover::after { background: var(--ink); color: var(--gold-lt); }
+.home-visual-price-card__toggle { color: var(--white); }
+.home-visual-price-card__toggle-price small { color: var(--text-on-dark-sub); }
+@media (max-width: 600px) {
+  .home-visual-price-card,
+  .home-visual-price-card:first-child { border-color: rgb(184 134 59 / .5); }
+}
+
+/* 「セクションの高さが高いから全体が見えてない」（12-19）: 1249px → 一画面に収める。
+ * 上下の余白を詰め、更新日・説明＋ボタン・印刷を3段に（説明とボタンは横並び、印刷の見出しは選択欄の左）、
+ * カードの上の余白・推移の高さ・すき間を詰める。スマホの開閉一覧はそのまま。 */
+@media (min-width: 601px) {
+  .home-visual-prices { padding-block: clamp(40px, 6.5svh, 64px) clamp(36px, 6svh, 56px); }
+  .home-visual-prices .home-visual-prices-subhead { gap: 12px; margin-top: 10px; }
+  .home-visual-prices .home-visual-prices-lead-row { flex-flow: row wrap; justify-content: center; align-items: center; gap: 12px 24px; }
+  .home-visual-prices .home-prices-print { align-items: center; }
+  .home-visual-prices .home-prices-print__field { grid-auto-flow: column; align-items: center; gap: 10px; }
+  .home-visual-prices .home-visual-prices__layout { margin-top: clamp(20px, 3.4svh, 32px); }
+  .home-visual-prices .home-middle-price-footer { margin-top: 16px; }
+  .home-visual-price-card,
+  .home-visual-price-card:first-child { padding-top: clamp(30px, 4.6svh, 44px); padding-bottom: 20px; }
+  .home-visual-price-card__head { gap: 4px; }
+  .home-visual-price-card__mark { width: 30px; height: 30px; }
+  .home-visual-price-card__grade { margin-top: 4px; }
+  .home-visual-price-card__value::after { margin: 8px auto 0; }
+  .home-visual-price-card .home-daily-trend { margin-top: 6px; gap: 6px; }
+  .home-visual-price-card .home-daily-trend__plot { height: clamp(44px, 6.4svh, 60px); }
+  .home-visual-price-card .home-daily-trend__plot svg { height: 100%; }
+  .home-visual-price-card .home-price-link { margin-top: 10px; min-height: 42px; }
+}
+
+/* 「ヘッダーが邪魔してくるからPC側でいいデザインに変えて」（12-19）:
+ * 画面の真ん中に浮く丸いメニューは、中央ぞろえの見出しにかぶっていた。PC では画面の上端に沿う細い帯に。
+ * ロゴは左・メニューは右（ファーストビューと同じ左右の端）、地は透ける黒、下に細い金の罫。高さ 60px。 */
+@media (min-width: 1081px) {
+  html { scroll-padding-top: 84px; }
+  .site-header {
+    inset: 0 0 auto;
+    pointer-events: auto;
+    background: rgb(15 14 13 / .8);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    backdrop-filter: blur(14px) saturate(1.1);
+    box-shadow: inset 0 -1px 0 rgb(184 134 59 / .3);
+  }
+  .site-header__inner {
+    width: auto;
+    max-width: none;
+    min-height: 60px;
+    margin: 0;
+    padding: 0 var(--gutter);
+    justify-content: space-between;
+    border-radius: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .site-header .site-brand img { height: 34px; }
+  .desktop-nav { gap: clamp(20px, 2.2vw, 36px); }
+  .desktop-nav a[aria-current="page"]::after { bottom: 0; }
+  .desktop-nav .nav-contact { margin-left: 8px; padding: 10px 24px; }
+}
+
+/* 「立体な形のカードにしてみて」（12-19）: 黒い板に厚みを付ける（金の縁が下へ6段の層になって板の厚みに見える）。
+ * 外周 8px は光を受けて盛り上がった縁、内側の額縁から中はくぼんだ面（内側の影）。上から光が当たる向きにそろえる。
+ * 頂きの菱形は面を切った宝石に。動かさない（ホバーで揺らさない）。 */
+.home-visual-price-card,
+.home-visual-price-card:first-child {
+  border-color: rgb(236 208 150 / .85) rgb(184 134 59 / .7) rgb(125 88 32 / .9);
+  background:
+    linear-gradient(180deg, rgb(255 244 220 / .07), transparent 26%),
+    radial-gradient(ellipse 70% 30% at 50% 0%, color-mix(in srgb, var(--metal-accent, var(--gold)) 22%, transparent), transparent 75%),
+    linear-gradient(180deg, #25221e 0, #151413 52%, #100f0e);
+  box-shadow:
+    inset 0 0 0 8px rgb(58 50 40 / .9),
+    inset 0 9px 10px -6px rgb(255 236 200 / .22),
+    inset 0 -9px 10px -6px rgb(0 0 0 / .6),
+    0 1px 0 #8a6a36,
+    0 2px 0 #765a2c,
+    0 3px 0 #634a24,
+    0 4px 0 #523d1d,
+    0 5px 0 #433217,
+    0 6px 0 #352812,
+    0 8px 2px rgb(0 0 0 / .35),
+    0 30px 44px -18px rgb(0 0 0 / .6);
+}
+.home-visual-price-card::after {
+  border-color: rgb(226 195 138 / .5);
+  box-shadow:
+    inset 0 10px 18px rgb(0 0 0 / .55),
+    inset 0 -2px 6px rgb(0 0 0 / .3),
+    0 1px 0 rgb(255 236 200 / .12);
+}
+@media (min-width: 601px) {
+  .home-visual-price-card::before {
+    width: 14px;
+    height: 14px;
+    background:
+      conic-gradient(from 45deg, color-mix(in srgb, var(--metal-accent, var(--gold)) 55%, #fff) 0 25%, var(--metal-accent, var(--gold)) 0 50%, color-mix(in srgb, var(--metal-accent, var(--gold)) 60%, #000) 0 75%, color-mix(in srgb, var(--metal-accent, var(--gold)) 80%, #fff) 0);
+    box-shadow: 0 0 0 3px #2b2620, 0 0 0 4px rgb(226 195 138 / .55), 0 3px 6px rgb(0 0 0 / .6);
+  }
+}
+@media (max-width: 600px) {
+  .home-visual-price-card,
+  .home-visual-price-card:first-child {
+    box-shadow:
+      inset 0 1px 0 rgb(255 236 200 / .16),
+      0 1px 0 #8a6a36,
+      0 2px 0 #634a24,
+      0 3px 0 #433217,
+      0 4px 0 #352812,
+      0 14px 24px -12px rgb(0 0 0 / .5);
+  }
+}
+
+/* 「もっと立体感を強くして」（12-19）: 厚みを 6 → 12 段に、縁は上の光と下の影の差を大きく、内側をもっと深くくぼませ、
+ * 床に落ちる影を濃く広く。数字と名前は彫り込んだように、「詳細を見る」は盛り上がった台に。動きはなし。 */
+.home-visual-price-card,
+.home-visual-price-card:first-child {
+  margin-bottom: 14px;
+  border-color: rgb(250 228 178 / .95) rgb(196 148 70 / .8) rgb(110 78 28 / .95);
+  background:
+    radial-gradient(ellipse 55% 22% at 32% 4%, rgb(255 240 210 / .13), transparent 70%),
+    linear-gradient(180deg, rgb(255 244 220 / .08), transparent 24%),
+    radial-gradient(ellipse 70% 30% at 50% 0%, color-mix(in srgb, var(--metal-accent, var(--gold)) 22%, transparent), transparent 75%),
+    linear-gradient(180deg, #27231f 0, #151413 52%, #0d0c0b);
+  box-shadow:
+    inset 0 0 0 9px #3e3529,
+    inset 0 12px 10px -6px rgb(255 232 190 / .38),
+    inset 10px 0 10px -8px rgb(255 232 190 / .14),
+    inset -10px 0 10px -8px rgb(0 0 0 / .5),
+    inset 0 -12px 12px -6px rgb(0 0 0 / .75),
+    0 1px 0 #b08a4a,
+    0 2px 0 #a07c40,
+    0 3px 0 #917038,
+    0 4px 0 #836431,
+    0 5px 0 #76592b,
+    0 6px 0 #6a4f26,
+    0 7px 0 #5e4621,
+    0 8px 0 #533d1d,
+    0 9px 0 #493519,
+    0 10px 0 #3f2e15,
+    0 11px 0 #362712,
+    0 12px 0 #2d210f,
+    0 14px 4px -2px rgb(0 0 0 / .45),
+    0 44px 50px -20px rgb(0 0 0 / .7),
+    0 70px 80px -40px rgb(0 0 0 / .45);
+}
+.home-visual-price-card::after {
+  inset: 9px;
+  border-color: rgb(236 208 150 / .6) rgb(196 148 70 / .45) rgb(255 236 200 / .2);
+  box-shadow:
+    inset 0 16px 24px rgb(0 0 0 / .7),
+    inset 0 4px 4px rgb(0 0 0 / .5),
+    inset 0 -3px 8px rgb(0 0 0 / .35),
+    0 1px 0 rgb(255 236 200 / .22),
+    0 -1px 0 rgb(0 0 0 / .5);
+}
+.home-visual-price-card__name h3 { text-shadow: 0 -1px 0 rgb(0 0 0 / .9), 0 1px 0 rgb(255 236 200 / .18); }
+.home-visual-price-card__value { text-shadow: 0 -1px 0 rgb(0 0 0 / .9), 0 1px 0 rgb(255 236 200 / .16), 0 6px 14px rgb(0 0 0 / .55); }
+.home-visual-price-card .home-price-link {
+  background: linear-gradient(180deg, #2c2722, #171513);
+  box-shadow: inset 0 1px 0 rgb(255 236 200 / .22), inset 0 -1px 0 rgb(0 0 0 / .6), 0 1px 0 #5e4621, 0 2px 0 #3f2e15, 0 3px 0 #2d210f, 0 8px 12px -4px rgb(0 0 0 / .6);
+}
+.home-visual-price-card .home-price-link::after { box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), inset 0 -2px 3px rgb(125 88 32 / .5), 0 2px 3px rgb(0 0 0 / .5); }
+@media (min-width: 601px) {
+  .home-visual-price-card::before {
+    width: 16px;
+    height: 16px;
+    box-shadow: 0 0 0 3px #3e3529, 0 0 0 4px rgb(250 228 178 / .7), 0 4px 8px rgb(0 0 0 / .7), inset 0 0 0 1px rgb(255 255 255 / .25);
+  }
+}
+@media (max-width: 600px) {
+  .home-visual-price-card,
+  .home-visual-price-card:first-child {
+    margin-bottom: 8px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 236 200 / .25),
+      inset 0 -2px 4px rgb(0 0 0 / .5),
+      0 1px 0 #b08a4a,
+      0 2px 0 #a07c40,
+      0 3px 0 #917038,
+      0 4px 0 #836431,
+      0 5px 0 #533d1d,
+      0 6px 0 #493519,
+      0 7px 0 #3f2e15,
+      0 18px 26px -12px rgb(0 0 0 / .6);
+  }
+}
+
+/* 「安心してご相談いただける理由のセクションも高さ高いのとリデザインして」（12-19）: 1569px の互い違いの見開きをやめ、
+ * 縦長の写真の札を 4 枚横に並べ、番号・見出し・本文は写真の下の暗がりに白で重ねる（2・4 枚目は少し下げて調子を付ける）。
+ * PC は縦組みの見出しを左に置き、写真の高さで 2 行に折り返す。タブレットは 2 列、スマホは 1 列で低い札に。文言は同じ。 */
+.home-visual-reasons {
+  --reason-h: clamp(380px, calc(100svh - 380px), 500px);
+  padding-block: clamp(48px, 7svh, 72px);
+}
+.home-visual-reason-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.home-visual-reason-card:nth-child(n) {
+  grid-column: auto;
+  margin-top: 0;
+  position: relative;
+  display: grid;
+  grid-template: "a" var(--reason-h) / minmax(0, 1fr);
+  gap: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 10px;
+  background: #151413;
+  box-shadow: 0 24px 40px -28px rgb(0 0 0 / .55);
+}
+.home-visual-reason-card:nth-child(n) > img {
+  grid-area: a;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  border-radius: 0;
+}
+.home-visual-reason-card::after {
+  content: "";
+  grid-area: a;
+  z-index: 1;
+  background:
+    linear-gradient(to bottom, rgb(12 11 10 / .32), transparent 22%),
+    linear-gradient(to top, rgb(12 11 10 / .94) 0, rgb(12 11 10 / .72) 34%, transparent 66%);
+  pointer-events: none;
+}
+.home-visual-reason-card::before {
+  grid-area: a;
+  align-self: start;
+  justify-self: start;
+  position: relative;
+  z-index: 2;
+  margin: 14px 20px;
+  transform: none;
+  font-size: clamp(2.75rem, 2rem + 1.6vw, 3.75rem);
+  color: var(--gold-lt);
+  text-shadow: 0 2px 12px rgb(0 0 0 / .45);
+}
+.home-visual-reason-card__copy {
+  grid-area: a;
+  align-self: end;
+  z-index: 2;
+  padding: 0 22px 24px;
+}
+.home-visual-reason-card__copy h3 {
+  font-size: clamp(1.125rem, .95rem + .45vw, 1.375rem);
+  line-height: 1.5;
+  color: var(--white);
+}
+.home-visual-reason-card__copy h3::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 1px;
+  margin: 12px 0 10px;
+  background: var(--gold);
+}
+.home-visual-reasons .home-visual-reason-card__copy p {
+  margin-top: 0;
+  font-size: .875rem;
+  line-height: 1.85;
+  color: rgb(251 250 246 / .84);
+}
+@media (min-width: 1101px) {
+  .home-visual-reasons > .home-visual-container {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(36px, 4vw, 64px);
+  }
+  .home-visual-reasons .home-visual-heading {
+    grid-column: 1;
+    grid-row: 1;
+    height: calc(var(--reason-h) + 40px);
+    writing-mode: vertical-rl;
+  }
+  .home-visual-reasons .home-visual-heading h2 {
+    font-size: clamp(1.75rem, 1rem + 1.3vw, 2.5rem);
+    letter-spacing: .16em;
+    line-height: 1.6;
+  }
+  .home-visual-reason-grid { grid-column: 2; grid-row: 1; }
+  .home-visual-reason-card:nth-child(even) { margin-top: 40px; }
+}
+@media (max-width: 1100px) {
+  .home-visual-reasons > .home-visual-container { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .home-visual-reasons .home-visual-heading { grid-column: 1; grid-row: 1; height: auto; writing-mode: horizontal-tb; }
+  .home-visual-reasons .home-visual-heading h2 { letter-spacing: .08em; }
+  .home-visual-reason-grid { grid-column: 1; grid-row: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-visual-reasons { --reason-h: 300px; }
+}
+@media (max-width: 600px) {
+  .home-visual-reason-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .home-visual-reasons { --reason-h: 250px; }
+  .home-visual-reasons .home-visual-heading h2 { font-size: clamp(1.5rem, 6.4vw, 1.75rem); }
+  .home-visual-reason-card::before { margin: 10px 16px; font-size: 2.5rem; }
+  .home-visual-reason-card__copy { padding: 0 18px 18px; }
+}
+
+/* 「ゴールドだけ切れてるよ」（12-19）: 金のカード（1枚目）だけ前の版の overflow: hidden が残り、頂きの宝石と厚みが切れていた。 */
+.home-visual-price-card:first-child { overflow: visible; }
+
+/* 「シンプルすぎて遊び感ないし高級感出したいな」（12-19）: 理由の区画を、宝飾店の飾り窓の黒い舞台に。
+ * 4 つの理由は金の額縁（参考価格のカードと同じ厚みの付け方）＋生成りのマットに入れた写真と、金の縁の黒い名札。
+ * 額は手で掛けたように少しずつ違う向きに傾け、角に大きな金の中抜きの番号を重ねる。傾きは止まったまま（揺らさない）。 */
+.home-visual-reasons {
+  --reason-h: 440px;
+  color: var(--text-on-dark);
+  background:
+    radial-gradient(ellipse 50% 60% at 50% 0%, rgb(184 134 59 / .16), transparent 70%),
+    radial-gradient(ellipse 80% 70% at 50% 110%, rgb(0 0 0 / .6), transparent 70%),
+    #0f0e0d;
+}
+.home-visual-reasons .home-visual-heading h2 { color: var(--white); }
+.home-visual-reason-grid { gap: clamp(20px, 2.4vw, 36px); padding-top: 18px; }
+.home-visual-reason-card:nth-child(n) {
+  grid-template: auto 1fr / minmax(0, 1fr);
+  overflow: visible;
+  isolation: auto;
+  padding: 9px;
+  border-radius: 4px;
+  background:
+    linear-gradient(135deg, #f3dca6 0%, #b8863b 22%, #7d5820 48%, #d9b56f 70%, #8a6428 100%);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 240 200 / .55),
+    inset 0 0 0 3px rgb(90 62 22 / .55),
+    0 1px 0 #6a4f26, 0 2px 0 #5e4621, 0 3px 0 #533d1d, 0 4px 0 #493519, 0 5px 0 #3f2e15, 0 6px 0 #362712,
+    0 30px 40px -18px rgb(0 0 0 / .8),
+    0 0 60px -10px rgb(184 134 59 / .18);
+}
+.home-visual-reason-card:nth-child(4n + 1) { rotate: -2.2deg; }
+.home-visual-reason-card:nth-child(4n + 2) { rotate: 1.6deg; }
+.home-visual-reason-card:nth-child(4n + 3) { rotate: -1deg; }
+.home-visual-reason-card:nth-child(4n + 4) { rotate: 2.4deg; }
+.home-visual-reason-card:nth-child(n) > img {
+  grid-area: auto;
+  height: auto;
+  grid-row: 1;
+  aspect-ratio: 5 / 4;
+  border: 10px solid #efe8d8;
+  border-radius: 1px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12);
+  outline: 1px solid rgb(90 62 22 / .6);
+}
+.home-visual-reason-card::after { content: none; }
+.home-visual-reason-card::before {
+  grid-area: auto;
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  margin: 0;
+  translate: -18% -58%;
+  font-size: clamp(3.75rem, 2.6rem + 2.4vw, 5.5rem);
+  font-weight: 400;
+  color: #0f0e0d;
+  -webkit-text-stroke: 1.4px var(--gold-lt);
+  paint-order: stroke fill;
+  text-shadow: none;
+  filter: drop-shadow(0 3px 6px rgb(0 0 0 / .7));
+}
+.home-visual-reason-card__copy {
+  grid-area: auto;
+  grid-row: 2;
+  align-self: stretch;
+  margin-top: 8px;
+  padding: 18px 18px 20px;
+  border: 1px solid rgb(226 195 138 / .55);
+  border-radius: 1px;
+  text-align: center;
+  background: linear-gradient(180deg, #1f1c19, #100f0e);
+  box-shadow: inset 0 1px 0 rgb(255 236 200 / .14), inset 0 -8px 16px rgb(0 0 0 / .45);
+}
+.home-visual-reason-card__copy h3 { color: #f4efe4; text-shadow: 0 -1px 0 #000; }
+.home-visual-reason-card__copy h3::after { margin: 10px auto 10px; }
+.home-visual-reasons .home-visual-reason-card__copy p { color: var(--text-on-dark-sub); font-size: .8125rem; line-height: 1.8; }
+@media (min-width: 1101px) {
+  .home-visual-reasons .home-visual-heading { height: var(--reason-h); }
+  .home-visual-reason-card:nth-child(even) { margin-top: 36px; }
+}
+@media (max-width: 1100px) {
+  .home-visual-reason-grid { gap: 40px 28px; }
+  .home-visual-reason-card:nth-child(even) { margin-top: 0; }
+  .home-visual-reason-card:nth-child(n) > img { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 600px) {
+  .home-visual-reason-grid { gap: 36px; padding-inline: 6px; }
+  .home-visual-reason-card:nth-child(odd) { rotate: -1.2deg; }
+  .home-visual-reason-card:nth-child(even) { rotate: 1.2deg; }
+  .home-visual-reason-card:nth-child(n) > img { aspect-ratio: 2 / 1; }
+  .home-visual-reason-card::before { font-size: 3.5rem; translate: -10% -55%; }
+}
+
+/* 「数字が見にくいのとセクション高さ低いかな」（12-19）: 番号は額にかぶせず、額の上の黒い地に金の無地で置く。
+ * 写真を正方形に近く大きくし、上下の余白も広げて区画を高く（PC で一画面に収まる範囲）。 */
+.home-visual-reasons {
+  --reason-h: 600px;
+  padding-block: clamp(64px, 10svh, 104px);
+}
+.home-visual-reasons .home-visual-heading h2 { font-size: clamp(2rem, 1.1rem + 1.6vw, 2.875rem); }
+.home-visual-reason-grid { padding-top: clamp(64px, 8svh, 84px); }
+.home-visual-reason-card::before {
+  top: 0;
+  left: 2px;
+  translate: 0 calc(-100% - 10px);
+  font-size: clamp(3.5rem, 2.4rem + 2.2vw, 5rem);
+  font-weight: 400;
+  line-height: .8;
+  color: transparent;
+  -webkit-text-stroke: 0;
+  background: linear-gradient(180deg, #f6e2b2 0%, #d9b56f 45%, #a8782f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / .6));
+}
+.home-visual-reason-card:nth-child(n) > img { aspect-ratio: 1 / 1; }
+.home-visual-reason-card__copy { padding: 22px 20px 24px; }
+@media (max-width: 1100px) {
+  .home-visual-reasons { --reason-h: auto; padding-block: 64px; }
+  .home-visual-reason-grid { gap: 84px 28px; }
+  .home-visual-reason-card:nth-child(n) > img { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 600px) {
+  .home-visual-reason-grid { gap: 76px; padding-top: 60px; }
+  .home-visual-reason-card:nth-child(n) > img { aspect-ratio: 16 / 10; }
+  .home-visual-reason-card::before { font-size: 3.25rem; translate: 0 calc(-100% - 8px); }
+}
+
+/* 「改行も自然に」（12-19）: 名札の見出しは 2 行・言葉の切れ目で折る大きさに。本文も言葉の切れ目で折る。 */
+.home-visual-reason-card__copy { padding-inline: 14px; }
+.home-visual-reason-card__copy h3 {
+  font-size: clamp(1.0625rem, .86rem + .38vw, 1.25rem);
+  letter-spacing: .04em;
+  line-height: 1.6;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+.home-visual-reasons .home-visual-reason-card__copy p {
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+/* 「ここもリデザインして高級感なくシンプルなので」（12-19）: 買取の流れ。
+ * 首飾りのように垂れる金の鎖に、6 枚の金のメダル（番号を刻む）を吊るす。手順の見出しと説明はメダルの下に。
+ * 詳しく見るボタンは見出しの右に上げて、区画を低くする。 */
+.home-visual-process {
+  padding-block: clamp(56px, 8svh, 88px);
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 38%, rgb(255 255 255 / .7), transparent 70%),
+    #f2efe8;
+}
+.home-visual-process-grid { gap: 0; margin-top: clamp(28px, 4svh, 44px); }
+.home-visual-process-card { justify-items: center; gap: 0; padding-inline: clamp(6px, 1vw, 14px); text-align: center; }
+.home-visual-process-card__number {
+  position: relative;
+  justify-self: center;
+  display: grid;
+  place-content: center;
+  width: clamp(64px, 4.4rem + 1vw, 84px);
+  aspect-ratio: 1;
+  margin-top: 14px;
+  padding: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff4d6 0%, #e9cf96 22%, #c39446 52%, #8a6226 82%, #6b4a1b 100%);
+  box-shadow:
+    inset 0 0 0 3px rgb(255 238 196 / .55),
+    inset 0 0 0 4px #7d5820,
+    inset 0 -6px 10px rgb(80 52 14 / .45),
+    0 10px 18px -8px rgb(60 40 10 / .55);
+  font-size: clamp(1.625rem, 1.2rem + .8vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1;
+  color: #4a3311;
+  text-shadow: 0 1px 0 rgb(255 240 205 / .7), 0 -1px 0 rgb(60 38 8 / .35);
+}
+/* 鎖にかける小さな輪 */
+.home-visual-process-card__number::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  width: 12px;
+  height: 16px;
+  translate: -50% 0;
+  border: 2px solid #b8863b;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(255 236 190 / .6);
+}
+.home-visual-process-card h3 { margin-top: 18px; font-size: clamp(1rem, .9rem + .25vw, 1.1875rem); letter-spacing: .06em; word-break: auto-phrase; }
+.home-visual-process-card p { margin-top: 8px; max-width: 16em; font-size: .8125rem; line-height: 1.9; color: var(--text-sub); word-break: auto-phrase; text-wrap: balance; }
+@media (min-width: 1101px) {
+  .home-visual-process > .home-visual-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: 40px;
+  }
+  .home-visual-process .home-visual-heading { grid-column: 1; grid-row: 1; }
+  .home-visual-process .home-visual-section-link { grid-column: 2; grid-row: 1; margin: 0; }
+  .home-visual-process-grid { grid-column: 1 / -1; grid-row: 2; }
+  /* 垂れる鎖: 左右の端から中央へ下がる弧（各メダルの輪がこの弧の上に来る高さに下げる） */
+  .home-visual-process-grid::before {
+    top: 0;
+    left: calc(100% / 12);
+    right: calc(100% / 12);
+    height: 76px;
+    background: none;
+    border-bottom: 2px solid #b8863b;
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    filter: drop-shadow(0 1px 0 rgb(255 240 200 / .8)) drop-shadow(0 4px 4px rgb(60 40 10 / .18));
+  }
+  .home-visual-process-card:nth-child(1), .home-visual-process-card:nth-child(6) { margin-top: -8px; }
+  .home-visual-process-card:nth-child(2), .home-visual-process-card:nth-child(5) { margin-top: 52px; }
+  .home-visual-process-card:nth-child(3), .home-visual-process-card:nth-child(4) { margin-top: 68px; }
+}
+@media (max-width: 1100px) {
+  .home-visual-process-grid { row-gap: 44px; }
+  .home-visual-process-card { border-top: 0; padding-top: 0; }
+  .home-visual-process-card__number { background: radial-gradient(circle at 34% 28%, #fff4d6 0%, #e9cf96 22%, #c39446 52%, #8a6226 82%, #6b4a1b 100%); }
+}
+@media (max-width: 600px) {
+  .home-visual-process-grid { row-gap: 0; }
+  .home-visual-process-card {
+    position: relative;
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
+    column-gap: 18px;
+    padding: 14px 0 18px;
+    border-bottom: 0;
+    text-align: left;
+  }
+  .home-visual-process-card__number { width: 60px; margin-top: 0; font-size: 1.5rem; align-self: start; }
+  .home-visual-process-card__number::before { display: none; }
+  /* 縦に下がる鎖 */
+  .home-visual-process-card::before {
+    content: "";
+    position: absolute;
+    left: 29px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #b8863b;
+    z-index: -1;
+  }
+  .home-visual-process-card:first-child::before { top: 44px; }
+  .home-visual-process-card:last-child::before { bottom: auto; height: 14px; }
+  .home-visual-process-card { isolation: isolate; }
+  .home-visual-process-card h3 { margin-top: 4px; }
+  .home-visual-process-card p { max-width: none; text-wrap: pretty; }
+}
+
+/* 「買取できるもののセクションが高いしデザイン気に食わないし改修前の画像を使って」（12-19）:
+ * 写真は改修前のもの（明るい生成りの地の品物写真、ジュエリーは店の実物のネックレス）に戻した。
+ * 区画は宝飾店のショーケース。黒い棚に品物を一列に並べ、1 つずつ上から小さな照明を当て、ガラスの棚に写り込ませる。 */
+.home-visual-items {
+  margin-inline: 0;
+  border-radius: 0;
+  padding-block: clamp(56px, 8svh, 88px) clamp(48px, 7svh, 76px);
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgb(184 134 59 / .1), transparent 70%),
+    linear-gradient(180deg, #121110, #0b0a09);
+}
+.home-visual-items { overflow-x: clip; }
+.home-visual-items__layout { gap: clamp(28px, 4svh, 44px); }
+.home-visual-intro--items { grid-template-columns: auto minmax(0, 1fr); align-items: end; column-gap: clamp(32px, 4vw, 64px); }
+.home-visual-intro--items h2 { font-size: clamp(2rem, 1.2rem + 2vw, 3.25rem); line-height: 1.3; }
+.home-visual-intro--items p { font-size: .9375rem; padding-bottom: .5em; }
+.home-visual-item-grid {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: clamp(14px, 2vw, 28px);
+  margin-bottom: clamp(40px, 6svh, 64px);
+}
+.home-visual-item-grid::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgb(226 195 138 / .75) 15%, rgb(255 240 210 / .9) 50%, rgb(226 195 138 / .75) 85%, transparent);
+  box-shadow: 0 0 18px rgb(226 195 138 / .35);
+}
+.home-visual-item-card:nth-child(n) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  grid-column: auto;
+  grid-row: auto;
+  margin-top: 0;
+}
+/* 品物ごとの照明 */
+.home-visual-item-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: -40px;
+  width: 140%;
+  height: calc(100% + 40px);
+  translate: -50% 0;
+  background: radial-gradient(ellipse 50% 46% at 50% 46%, rgb(255 236 200 / .15), rgb(255 236 200 / .05) 55%, transparent 100%);
+  pointer-events: none;
+}
+.home-visual-item-grid { isolation: isolate; }
+.home-visual-item-card h3 {
+  order: -1;
+  justify-content: center;
+  margin: 0 0 14px;
+  font-size: clamp(.875rem, .8rem + .25vw, 1.0625rem);
+  letter-spacing: .06em;
+  text-align: center;
+  word-break: auto-phrase;
+}
+.home-visual-item-card h3::before { font-size: .875rem; }
+.home-visual-item-card:nth-child(n) > img {
+  height: auto;
+  min-height: 0;
+  margin-top: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  outline: 1px solid rgb(226 195 138 / .55);
+  outline-offset: -7px;
+  box-shadow: 0 18px 30px -16px rgb(0 0 0 / .9);
+  -webkit-box-reflect: below 2px linear-gradient(transparent 72%, rgb(0 0 0 / .22));
+}
+.home-visual-items .home-visual-section-link { margin: 0; }
+@media (min-width: 901px) {
+  .home-visual-items__layout { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 40px; }
+  .home-visual-intro--items { grid-column: 1; grid-row: 1; }
+  .home-visual-items .home-visual-section-link { grid-column: 2; grid-row: 1; }
+  .home-visual-item-grid { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 900px) {
+  .home-visual-items { margin-inline: 0; border-radius: 0; }
+  .home-visual-intro--items { grid-template-columns: 1fr; }
+  .home-visual-item-grid { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 32px; margin-bottom: 0; }
+  .home-visual-item-grid::after { display: none; }
+  .home-visual-item-card:nth-child(n) { grid-column: span 2; }
+  .home-visual-item-card:nth-child(4), .home-visual-item-card:nth-child(5) { grid-column: span 3; }
+  .home-visual-item-card:nth-child(4) > img, .home-visual-item-card:nth-child(5) > img { aspect-ratio: 3 / 2; }
+  .home-visual-item-card:nth-child(n) > img { -webkit-box-reflect: none; }
+}
+@media (max-width: 600px) {
+  .home-visual-item-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  .home-visual-item-card:nth-child(n) { grid-column: span 1; }
+  .home-visual-item-card:nth-child(1) { grid-column: 1 / -1; }
+  .home-visual-item-card:nth-child(1) > img { aspect-ratio: 16 / 9; }
+  .home-visual-item-card:nth-child(4) > img, .home-visual-item-card:nth-child(5) > img { aspect-ratio: 1 / 1; }
+  .home-visual-item-card h3 { margin-bottom: 10px; }
+}
+
+/* 「セクション高さ低いかな」（12-19）: 流れと買取できるものを、PC でほぼ一画面の高さに。 */
+@media (min-width: 1101px) {
+  .home-visual-process { padding-block: clamp(88px, 12svh, 120px); }
+  .home-visual-process-grid { margin-top: clamp(44px, 6svh, 64px); }
+  .home-visual-process-card__number { width: 100px; font-size: 2.375rem; }
+  .home-visual-process-grid::before { height: 100px; }
+  .home-visual-process-card:nth-child(1), .home-visual-process-card:nth-child(6) { margin-top: -8px; }
+  .home-visual-process-card:nth-child(2), .home-visual-process-card:nth-child(5) { margin-top: 72px; }
+  .home-visual-process-card:nth-child(3), .home-visual-process-card:nth-child(4) { margin-top: 90px; }
+  .home-visual-process-card h3 { margin-top: 22px; font-size: 1.25rem; }
+  .home-visual-process-card p { margin-top: 10px; font-size: .875rem; }
+}
+@media (min-width: 901px) {
+  .home-visual-items { padding-block: clamp(88px, 12svh, 120px) clamp(72px, 10svh, 100px); }
+  .home-visual-items__layout { row-gap: clamp(44px, 6svh, 60px); }
+  .home-visual-item-card:nth-child(n) > img { aspect-ratio: 4 / 5; }
+  .home-visual-item-card h3 { white-space: nowrap; font-size: clamp(.875rem, .7rem + .3vw, 1.0625rem); letter-spacing: .04em; }
+}
+
+/* 「ここのデザインがつまらないからリデザイン」（12-19）: 店舗のご案内とお知らせ。
+ * 店舗は大きな店内写真に、金の二重罫の生成りの「ご案内状」を右下へ重ねる。アクセスのボタンは金の札。
+ * お知らせはホテルのロビーの掲示板のような黒い板（金の縁、日付は金、区分は金の縁取りの札）。 */
+.home-visual-information {
+  padding-block: clamp(88px, 12svh, 128px) clamp(104px, 14svh, 150px);
+  background:
+    radial-gradient(ellipse 50% 60% at 30% 40%, rgb(255 255 255 / .75), transparent 70%),
+    #f2efe8;
+}
+@media (min-width: 1101px) {
+  .home-visual-information__layout { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(40px, 5vw, 80px); }
+}
+@media (max-width: 1100px) {
+  .home-visual-information__layout { grid-template-columns: minmax(0, 1fr); row-gap: clamp(96px, 12vw, 128px); }
+  .home-visual-news { margin-top: 0; }
+}
+.home-visual-store { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
+.home-visual-store > img {
+  grid-column: 1 / 11;
+  grid-row: 1;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  box-shadow: 0 34px 60px -34px rgb(40 30 15 / .55);
+}
+.home-visual-store__copy {
+  grid-column: 7 / -1;
+  grid-row: 1;
+  align-self: end;
+  gap: 16px;
+  margin: 0 calc(clamp(16px, 2vw, 32px) * -1) clamp(-72px, -5vw, -40px) 0;
+  padding: clamp(32px, 3.2vw, 48px) clamp(28px, 3vw, 44px);
+  border-radius: 4px;
+  background: linear-gradient(160deg, #fffdf8, #f7f2e7);
+  box-shadow:
+    inset 0 0 0 1px rgb(184 134 59 / .55),
+    0 28px 50px -22px rgb(40 30 15 / .45);
+  --drift: 20px;
+}
+/* 内側の細い金の罫（二重罫） */
+.home-visual-store__copy::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgb(184 134 59 / .4);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.home-visual-store__copy h2 { font-size: clamp(1.75rem, 1.1rem + 1.6vw, 2.75rem); }
+.home-visual-store__copy p { font-size: .9375rem; }
+.home-visual-store .home-visual-outline-link {
+  width: auto;
+  aspect-ratio: auto;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+  padding: 15px 30px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e6c98c 0%, #c39446 45%, #9a6f2c 100%);
+  box-shadow: inset 0 1px 0 rgb(255 240 205 / .7), inset 0 -2px 0 rgb(90 60 20 / .35), 0 10px 20px -10px rgb(90 60 20 / .6);
+  color: #1b1a18;
+  font-weight: 600;
+  letter-spacing: .1em;
+}
+.home-visual-store .home-visual-outline-link::after { content: ""; width: 18px; height: 1px; background: currentColor; }
+.home-visual-store .home-visual-outline-link:hover { background: #1b1a18; color: var(--gold-lt); }
+
+.home-visual-news {
+  align-self: start;
+  padding: clamp(28px, 2.6vw, 40px) clamp(24px, 2.4vw, 36px) clamp(20px, 2vw, 28px);
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgb(184 134 59 / .2), transparent 70%),
+    linear-gradient(180deg, #1d1b18, #121110);
+  box-shadow:
+    inset 0 0 0 1px rgb(226 195 138 / .4),
+    inset 0 0 0 6px #121110,
+    inset 0 0 0 7px rgb(226 195 138 / .18),
+    0 30px 60px -30px rgb(0 0 0 / .55);
+  color: var(--text-on-dark);
+}
+.home-visual-news > header { border-bottom-color: rgb(226 195 138 / .4); }
+.home-visual-news h2 { color: var(--white); }
+.home-visual-news > header a { color: var(--gold-lt); text-decoration-color: rgb(226 195 138 / .5); }
+.home-visual-news > header a:hover { color: var(--white); }
+.home-visual-news__list a { border-top-color: rgb(255 255 255 / .1); color: var(--white); }
+.home-visual-news__list a:first-child { border-top: 0; }
+.home-visual-news__list a::before { background: var(--gold); }
+.home-visual-news__list time { color: var(--gold-lt); font-size: 1.25rem; }
+.home-visual-news__list span { background: transparent; border: 1px solid rgb(226 195 138 / .55); color: var(--gold-lt); }
+.home-visual-news__list strong { color: #f4efe4; }
+.home-visual-news .home-visual-news__empty { color: var(--text-on-dark-sub); }
+@media (min-width: 1101px) {
+  .home-visual-news { margin-top: clamp(24px, 4vw, 64px); }
+}
+.home-visual-store .home-visual-outline-link { white-space: nowrap; }
+@media (max-width: 900px) {
+  .home-visual-store__copy { grid-column: 3 / -1; margin-right: 0; }
+}
+@media (max-width: 600px) {
+  .home-visual-store > img { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+  .home-visual-store__copy { grid-column: 1 / -1; grid-row: 2; margin: -40px 12px 0; }
+  .home-visual-information__layout { row-gap: 48px; }
+}
+
+/* 「ここもリデザインねシンプルなのと面白さがない」（12-19）: 相談の帯（全ページ共通）。
+ * 帯は金の縁の黒いビロードの宝飾トレー。店の実物のブレスレットの写真は、査定に使う「ルーペ」のレンズの中に拡大して見せ、
+ * 金の枠・ガラスの光・持ち手を付けてトレーの角に置く。主ボタンは金の札。 */
+.cta-footer-scene {
+  --loupe: clamp(210px, 25vw, 360px);
+  --loupe-top: clamp(-130px, -7.5vw, -48px);
+  --loupe-right: calc(var(--inset) + clamp(40px, 6vw, 110px));
+}
+.cta-footer-scene::after {
+  top: var(--loupe-top);
+  right: var(--loupe-right);
+  width: var(--loupe);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgb(255 255 255 / .42), rgb(255 255 255 / .08) 22%, transparent 42%),
+    radial-gradient(circle at 50% 50%, transparent 62%, rgb(0 0 0 / .35) 100%),
+    url("../images/astra/real-strand-1200.webp") 46% 40% / 170% auto;
+  box-shadow:
+    0 0 0 9px #c79a4c,
+    0 0 0 11px #7d5820,
+    0 0 0 12px rgb(255 236 190 / .7),
+    inset 0 0 0 2px rgb(255 240 205 / .6),
+    0 40px 70px -24px rgb(0 0 0 / .7);
+}
+/* ルーペの持ち手（レンズの左下から斜めに） */
+.cta-footer-scene::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--loupe-top) + var(--loupe) * .8536);
+  right: calc(var(--loupe-right) + var(--loupe) * .8536 - 15px);
+  width: 30px;
+  height: calc(var(--loupe) * .55);
+  transform-origin: 50% 0;
+  rotate: 45deg;
+  border-radius: 4px 4px 16px 16px;
+  background:
+    linear-gradient(180deg, #f0d9a4, #b8863b 45%, #7d5820) top / 100% 22px no-repeat,
+    linear-gradient(90deg, #0b0a09, #3b3026 42%, #18140f 70%, #0b0a09);
+  box-shadow: 0 24px 34px -14px rgb(0 0 0 / .7);
+  pointer-events: none;
+}
+.cta-band {
+  background:
+    radial-gradient(ellipse 34% 60% at 88% 18%, rgb(226 195 138 / .16), transparent 70%),
+    radial-gradient(ellipse 70% 90% at 30% 60%, #26221d, transparent 75%),
+    #12100e;
+  box-shadow:
+    inset 0 0 0 1px rgb(226 195 138 / .5),
+    inset 0 0 0 10px #12100e,
+    inset 0 0 0 11px rgb(226 195 138 / .2),
+    inset 0 0 90px rgb(0 0 0 / .7),
+    0 40px 80px -40px rgb(0 0 0 / .5);
+}
+.cta-band h2 {
+  background: linear-gradient(180deg, #fffaf0 30%, #e7cf9c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.cta-band p { color: var(--text-on-dark); letter-spacing: .06em; }
+.cta-band .consultation-cta { border-radius: 999px; clip-path: none; }
+.cta-band .consultation-cta--primary {
+  background: linear-gradient(135deg, #e6c98c 0%, #c39446 45%, #9a6f2c 100%);
+  box-shadow: inset 0 1px 0 rgb(255 240 205 / .7), inset 0 -2px 0 rgb(90 60 20 / .35), 0 12px 24px -12px rgb(0 0 0 / .8);
+  color: #1b1a18;
+}
+.cta-band .consultation-cta--primary:hover { background: var(--gold-lt); }
+.cta-band .consultation-cta--line { box-shadow: inset 0 0 0 1px rgb(226 195 138 / .5); }
+@media (min-width: 601px) {
+  .cta-footer-scene .cta-band__inner { padding-right: calc(var(--loupe) + var(--loupe) * .4 + 40px); }
+}
+@media (max-width: 600px) {
+  .cta-footer-scene { --loupe: 40vw; --loupe-top: -44px; --loupe-right: calc(var(--inset) + 28px); }
+  .cta-footer-scene::after { width: var(--loupe); top: var(--loupe-top); }
+  .cta-footer-scene .cta-band { padding-top: calc(var(--loupe) * 1.15 + 16px); }
+  .cta-footer-scene::before { width: 18px; right: calc(var(--loupe-right) + var(--loupe) * .8536 - 9px); }
+}
+
+/* 「虫眼鏡変な場所にあるぞ」（12-19）: 相場情報・買取品目などのページでは、相談の帯がフッターの包みの外にあり、
+ * 包みに付けたルーペがフッターの上に浮いていた。ルーペは相談の帯そのものに付け直す（帯のないページには出ない）。 */
+.cta-footer-scene::after,
+.cta-footer-scene::before { content: none; }
+.cta-band {
+  --loupe: clamp(210px, 25vw, 360px);
+  --loupe-top: clamp(-130px, -7.5vw, -48px);
+  --loupe-right: clamp(40px, 6vw, 110px);
+}
+.cta-band::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: var(--loupe-top);
+  right: var(--loupe-right);
+  width: var(--loupe);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgb(255 255 255 / .42), rgb(255 255 255 / .08) 22%, transparent 42%),
+    radial-gradient(circle at 50% 50%, transparent 62%, rgb(0 0 0 / .35) 100%),
+    url("../images/astra/real-strand-1200.webp") 46% 40% / 170% auto;
+  box-shadow:
+    0 0 0 9px #c79a4c,
+    0 0 0 11px #7d5820,
+    0 0 0 12px rgb(255 236 190 / .7),
+    inset 0 0 0 2px rgb(255 240 205 / .6),
+    0 40px 70px -24px rgb(0 0 0 / .7);
+  pointer-events: none;
+}
+.cta-band::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--loupe-top) + var(--loupe) * .8536);
+  right: calc(var(--loupe-right) + var(--loupe) * .8536 - 15px);
+  width: 30px;
+  height: calc(var(--loupe) * .55);
+  transform-origin: 50% 0;
+  rotate: 45deg;
+  border-radius: 4px 4px 16px 16px;
+  background:
+    linear-gradient(180deg, #f0d9a4, #b8863b 45%, #7d5820) top / 100% 22px no-repeat,
+    linear-gradient(90deg, #0b0a09, #3b3026 42%, #18140f 70%, #0b0a09);
+  box-shadow: 0 24px 34px -14px rgb(0 0 0 / .7);
+  pointer-events: none;
+}
+@media (min-width: 601px) {
+  .cta-band .cta-band__inner { padding-right: calc(var(--loupe) * 1.4 + 40px); }
+}
+@media (max-width: 600px) {
+  .cta-band { --loupe: 40vw; --loupe-top: -44px; --loupe-right: 28px; }
+  .cta-band.cta-band { padding-top: calc(var(--loupe) * 1.15 + 16px); }
+  .cta-band::before { width: 18px; right: calc(var(--loupe-right) + var(--loupe) * .8536 - 9px); }
+}
+
+/* 「フッターはかっこよく組み合わせてフッターもセクション高いからちょうどよく」（12-19）:
+ * いただいた神田川の写真（赤れんがのアーチと朝の川）をフッター全体に敷き、下へ向かって黒く沈める（色味は足さない）。
+ * ロゴと一文は左上に写真の上へ、案内と問い合わせは右に一列。高さはおよそ半分に。 */
+.cta-footer-scene .kuka-footer,
+.kuka-footer {
+  background:
+    linear-gradient(180deg, rgb(12 11 10 / .5) 0%, rgb(12 11 10 / .66) 38%, rgb(12 11 10 / .9) 72%, #0c0b0a 100%),
+    url("../images/astra/footer-river-2000.webp") 50% 62% / cover no-repeat,
+    #0c0b0a;
+}
+.kuka-footer::before { content: none; }
+.kuka-footer::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(226 195 138 / .7) 20%, rgb(226 195 138 / .7) 80%, transparent);
+  pointer-events: none;
+}
+@media (min-width: 901px) {
+  .kuka-footer__main {
+    grid-template-columns: minmax(200px, 3fr) minmax(0, 9fr);
+    justify-items: stretch;
+    align-items: start;
+    gap: clamp(40px, 5vw, 88px);
+    padding-block: clamp(72px, 9svh, 104px) clamp(48px, 6svh, 72px);
+  }
+  .kuka-footer__brand { justify-items: start; text-align: left; }
+  .kuka-footer__logo img { width: clamp(108px, 9vw, 140px); filter: drop-shadow(0 6px 18px rgb(0 0 0 / .55)); }
+  .kuka-footer__brand-copy { margin-top: 20px; font-size: 1rem; letter-spacing: .08em; text-shadow: 0 2px 10px rgb(0 0 0 / .7); word-break: auto-phrase; text-wrap: balance; }
+  .kuka-footer__specialty { text-shadow: 0 2px 8px rgb(0 0 0 / .7); }
+  .kuka-footer__information { width: auto; margin-top: clamp(8px, 1vw, 16px); }
+}
+.kuka-footer__bottom { border-top-color: rgb(226 195 138 / .22); }
+.kuka-footer-group summary,
+.kuka-footer__contact h3 { text-shadow: 0 2px 8px rgb(0 0 0 / .6); }
+.kuka-footer-group__links a { color: rgb(251 250 246 / .82); }
+.kuka-footer__contact-primary { background: rgb(12 11 10 / .35); backdrop-filter: blur(6px); }
+@media (max-width: 900px) {
+  .cta-footer-scene .kuka-footer,
+  .kuka-footer {
+    background:
+      linear-gradient(180deg, rgb(12 11 10 / .45) 0%, rgb(12 11 10 / .8) 30%, #0c0b0a 62%),
+      url("../images/astra/footer-river-1000.webp") 50% 0 / 100% auto no-repeat,
+      #0c0b0a;
+  }
+  .kuka-footer__main { padding-top: clamp(56px, 10vw, 80px); }
+  .kuka-footer__logo img { width: 120px; }
+}
+
+/* 「TOPページのセクション切れ目がわかるのがいまいちなので底を良い感じに高級感出したい」（12-19）
+ * ＋「グラデーションかけろってことでもないぞ」: ぼかしではなく形で。
+ * 区画の底を、相場のカードと同じアーチの形に浅く垂らす（次の区画の上の余白に、上の区画の地の色で弧を描く）。
+ * 弧に沿って金の細線、弧の一番下に相場のカードの頂きと同じ金の菱形を一つ。文字には重ならない（余白の高さの中だけ）。 */
+:is(.home-visual-prices, .home-visual-reasons, .home-visual-process, .home-visual-items, .home-visual-information) {
+  --arch-h: clamp(22px, 3.4vw, 52px);
+  --arch-line: rgb(184 134 59 / .7);
+}
+.home-visual-prices { --seam-from: 15 14 13; --arch-line: rgb(226 195 138 / .75); --arch-h: clamp(20px, 2.6vw, 38px); }
+.home-visual-reasons { --seam-from: 255 255 255; }
+.home-visual-process { --seam-from: 15 14 13; --arch-line: rgb(226 195 138 / .75); }
+.home-visual-items { --seam-from: 242 239 232; }
+.home-visual-information { --seam-from: 11 10 9; --arch-line: rgb(226 195 138 / .75); }
+:is(.home-visual-prices, .home-visual-reasons, .home-visual-process, .home-visual-items, .home-visual-information)::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: var(--arch-h);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  background: rgb(var(--seam-from));
+  box-shadow: 0 1.5px 0 var(--arch-line);
+  pointer-events: none;
+}
+:is(.home-visual-prices, .home-visual-reasons, .home-visual-process, .home-visual-items, .home-visual-information)::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--arch-h) - 6px);
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  translate: -50% 0;
+  rotate: 45deg;
+  background: linear-gradient(135deg, #f6e2b0, #c39446 50%, #8a6428);
+  box-shadow: 0 0 0 3px rgb(var(--seam-from)), 0 0 0 4px var(--arch-line);
+  pointer-events: none;
+}
+/* お知らせの区画と相談の帯の地の色をそろえ、ここでは境を出さない */
+:root:has(.home-visual-information) .cta-footer-scene { background: #f2efe8; }
+
+/* 「ヘッダーももう少し高級感出して」（12-19）: PC の上の帯。
+ * トップではファーストビューの写真の上で透け、下へ進むと黒く満ちる（スクロールに合わせて地の濃さだけが変わる）。
+ * 下の縁は両端が消える金の細線。文字は字間を広げ、今いるページは下に小さな金の菱形。お問い合わせは金の札。 */
+@media (min-width: 1081px) {
+  html { scroll-padding-top: 96px; }
+  .site-header {
+    background:
+      linear-gradient(90deg, transparent, rgb(226 195 138 / .55) 18%, rgb(226 195 138 / .55) 82%, transparent) 0 100% / 100% 1px no-repeat,
+      linear-gradient(180deg, rgb(0 0 0 / .4), rgb(0 0 0 / .08));
+    background-color: rgb(12 11 10 / .9);
+    box-shadow: 0 10px 30px -18px rgb(0 0 0 / .8);
+  }
+  .site-header__inner { min-height: 72px; }
+  .site-header .site-brand img { height: 40px; }
+  .desktop-nav { gap: clamp(22px, 2.4vw, 40px); font-size: .8125rem; letter-spacing: .16em; }
+  .desktop-nav a { color: rgb(251 250 246 / .8); }
+  .desktop-nav a:hover { color: var(--gold-lt); }
+  .desktop-nav a[aria-current="page"] { color: var(--white); }
+  .desktop-nav a[aria-current="page"]::after {
+    left: 50%;
+    right: auto;
+    bottom: -3px;
+    width: 5px;
+    height: 5px;
+    translate: -50% 0;
+    rotate: 45deg;
+    background: var(--gold-lt);
+    box-shadow: 0 0 8px rgb(226 195 138 / .7);
+  }
+  .desktop-nav .nav-contact {
+    margin-left: 12px;
+    padding: 11px 28px;
+    clip-path: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #e6c98c 0%, #c39446 45%, #9a6f2c 100%);
+    box-shadow: inset 0 1px 0 rgb(255 240 205 / .7), inset 0 -2px 0 rgb(90 60 20 / .35), 0 8px 18px -10px rgb(0 0 0 / .9);
+    color: #1b1a18;
+    font-weight: 600;
+    letter-spacing: .14em;
+  }
+  .desktop-nav .nav-contact:hover { background: var(--gold-lt); color: #1b1a18; }
+}
+/* トップの最初の画面では写真の上で透け、少し下へ進むと黒く満ちる */
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 1081px) {
+    :root:has(.home-visual-hero) .site-header {
+      animation: kuka-header-fill linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 320px;
+    }
+  }
+}
+@keyframes kuka-header-fill {
+  from { background-color: rgb(12 11 10 / 0); -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0); }
+  to { background-color: rgb(12 11 10 / .9); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1); box-shadow: 0 10px 30px -18px rgb(0 0 0 / .8); }
+}
+
+/* 「ここもう少しかっこよさ出したいな」（12-19）: 相談の帯の右半分に、店の実物のブレスレットを黒いビロードごと敷く。
+ * ルーペは帯の中、その実物の上にかざし、レンズの中だけ同じブレスレットが大きく見える（査定の手元をそのまま見せる）。
+ * 写真は左の文字側へ向かって帯の黒に沈める。 */
+.cta-band {
+  --loupe: clamp(220px, 22vw, 330px);
+  --loupe-top: calc(50% - var(--loupe) * .66);
+  --loupe-right: clamp(56px, 9vw, 170px);
+  overflow: clip;
+  background:
+    linear-gradient(90deg, #12100e 0%, #12100e 34%, rgb(18 16 14 / .82) 46%, rgb(18 16 14 / .35) 60%, rgb(18 16 14 / .08) 76%, transparent 100%),
+    url("../images/astra/real-strand-1200.webp") 100% 34% / auto 165% no-repeat,
+    #12100e;
+}
+.cta-band::after {
+  background:
+    radial-gradient(circle at 32% 26%, rgb(255 255 255 / .38), rgb(255 255 255 / .06) 22%, transparent 42%),
+    radial-gradient(circle at 50% 50%, transparent 64%, rgb(0 0 0 / .4) 100%),
+    url("../images/astra/real-strand-1200.webp") 62% 18% / 330% auto;
+  box-shadow:
+    0 0 0 8px #c79a4c,
+    0 0 0 10px #7d5820,
+    0 0 0 11px rgb(255 236 190 / .7),
+    inset 0 0 0 2px rgb(255 240 205 / .6),
+    0 30px 60px -10px rgb(0 0 0 / .85);
+}
+.cta-band h2 { font-size: clamp(2.25rem, 1.2rem + 3vw, 4.25rem); letter-spacing: .06em; }
+@media (min-width: 601px) {
+  .cta-band .cta-band__inner { padding-right: 46%; }
+}
+@media (max-width: 600px) {
+  .cta-band { --loupe: 46vw; --loupe-top: 28px; --loupe-right: 22px;
+    background:
+      linear-gradient(180deg, transparent 0, rgb(18 16 14 / .2) 30%, rgb(18 16 14 / .85) calc(var(--loupe) * 1.05), #12100e calc(var(--loupe) * 1.3)),
+      url("../images/astra/real-strand-1200.webp") 50% 0 / 130% auto no-repeat,
+      #12100e; }
+  .cta-band.cta-band { padding-top: calc(var(--loupe) * 1.3 + 40px); }
+  .cta-band h2 { font-size: clamp(1.625rem, 8.2vw, 2.25rem); letter-spacing: .03em; }
+  .cta-band .cta-band__inner > * { min-width: 0; }
+}
+@media (max-width: 380px) {
+  .cta-band p { font-size: .8125rem; }
+}
+
+/* 「フッターの部分だけセクションデザイン切れててもったいない」（12-19）: フッターの上も、トップの各区画と同じ
+ * アーチの底と金の細線・金の菱形で受ける（上の紙の地を浅く垂らす）。 */
+.cta-footer-scene .kuka-footer { --foot-arch: var(--paper); --arch-h: clamp(22px, 3.4vw, 52px); }
+:root:has(.home-visual-information) .cta-footer-scene .kuka-footer { --foot-arch: #f2efe8; }
+.cta-footer-scene .kuka-footer::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: var(--arch-h);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  right: auto;
+  bottom: auto;
+  opacity: 1;
+  background: var(--foot-arch);
+  box-shadow: 0 1.5px 0 rgb(226 195 138 / .8);
+  pointer-events: none;
+}
+.cta-footer-scene .kuka-footer::after {
+  inset: auto;
+  top: calc(var(--arch-h) - 6px);
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  translate: -50% 0;
+  rotate: 45deg;
+  background: linear-gradient(135deg, #f6e2b0, #c39446 50%, #8a6428);
+  box-shadow: 0 0 0 3px rgb(12 11 10 / .9), 0 0 0 4px rgb(226 195 138 / .8);
+}
+.cta-footer-scene .kuka-footer > * { position: relative; z-index: 1; }
+
+/* =====================================================================
+ * 「あとは各種ページもデザイン良くしたいので修正して」（12-19）: 下層ページ。トップと同じ言葉で仕上げる。
+ * 地は生成り、写真の見出しとの境はアーチ＋金の細線＋金の菱形、金の二重罫の札・黒い掲示板・金のメダル番号。文言は変えない。
+ * ===================================================================== */
+body:not(:has(.home-visual-hero)) { --paper: #f2efe8; --paper-2: #e9e3d6; --sheet: #fbf9f4; }
+body:not(:has(.home-visual-hero)) :is(.reference-scene, .hq-scene, .reference-body, .hq-body) { background-color: var(--paper); }
+
+/* 写真の見出し（暗い面）から本文への境: 見出しの地を浅いアーチで垂らす */
+:is(.reference-body, .hq-body, .faq-master-page, .documents-page-section, .privacy-page-section, .news-detail-rebuild) {
+  position: relative;
+  --arch-h: clamp(22px, 3.4vw, 52px);
+}
+:is(.reference-body, .hq-body, .faq-master-page, .documents-page-section, .privacy-page-section, .news-detail-rebuild)::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: auto;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: var(--arch-h);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  background: #0f0e0d;
+  box-shadow: 0 1.5px 0 rgb(226 195 138 / .75);
+  opacity: 1;
+  pointer-events: none;
+}
+:is(.reference-body, .hq-body, .faq-master-page, .documents-page-section, .privacy-page-section, .news-detail-rebuild)::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: auto;
+  top: calc(var(--arch-h) - 6px);
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  translate: -50% 0;
+  rotate: 45deg;
+  background: linear-gradient(135deg, #f6e2b0, #c39446 50%, #8a6428);
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px rgb(226 195 138 / .75);
+  opacity: 1;
+  pointer-events: none;
+}
+/* 規約などの見出しも、写真の見出しと同じ黒に金の光（茶色い面をやめる） */
+.legal-hero {
+  background:
+    radial-gradient(ellipse 50% 120% at 88% 0%, rgb(184 134 59 / .2), transparent 62%),
+    radial-gradient(ellipse 40% 80% at 10% 120%, rgb(184 134 59 / .08), transparent 70%),
+    #0f0e0d;
+}
+/* 相談の帯のまわりの茶色い壁をやめ、生成りの地に置く */
+.reference-consultation { background: var(--paper); padding-block: clamp(40px, 5vw, 72px) 0; }
+.reference-consultation::before { content: none; }
+
+/* 見出しの大きさ */
+body:not(:has(.home-visual-hero)) :is(.items-rebuild-heading h2, .process-rebuild-heading h2, .prices-grade-heading h2, #prices-related-title, #items-faq-title, #items-bottom-title, .company-rebuild-title h2, .news-rebuild-list-title) {
+  font-family: var(--f-min);
+  font-size: clamp(1.75rem, 1.2rem + 1.3vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--ink);
+}
+
+/* 金の二重罫の札（共通の面） */
+:is(.prices-notes__inner, .items-rebuild-unavailable__inner, .process-rebuild-unavailable__inner, .process-rebuild-panel, .company-rebuild-overview article, .contact-rebuild-form, .privacy-document, .documents-page-shell, .news-detail-rebuild__inner, .faq-master-category) {
+  position: relative;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fdfbf7, var(--sheet));
+  box-shadow:
+    inset 0 0 0 1px rgb(184 134 59 / .55),
+    inset 0 0 0 7px var(--sheet),
+    inset 0 0 0 8px rgb(184 134 59 / .28),
+    0 30px 60px -36px rgb(40 30 15 / .45);
+}
+
+/* ---------- 相場情報 ---------- */
+.prices-typeTabs { gap: 6px; padding: 5px; border-radius: 999px; background: rgb(27 26 24 / .06); box-shadow: inset 0 0 0 1px rgb(184 134 59 / .3); }
+.prices-typeTab { padding: 9px 20px !important; border-radius: 999px; transition: background-color .2s, color .2s; }
+.prices-typeTab::after { content: none !important; }
+.prices-typeTab.is-active { background: #12100e; color: #f6e2b0 !important; box-shadow: inset 0 0 0 1px rgb(226 195 138 / .6); }
+.prices-card-grid { gap: 18px; border: 0; background: none; }
+.prices-card {
+  border-radius: 16px;
+  color: var(--text-on-dark);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgb(226 195 138 / .14), transparent 70%),
+    linear-gradient(180deg, #23201c, #12100e);
+  box-shadow:
+    inset 0 0 0 1px rgb(226 195 138 / .55),
+    inset 0 0 0 6px #171512,
+    inset 0 0 0 7px rgb(226 195 138 / .18),
+    0 26px 50px -26px rgb(0 0 0 / .7);
+}
+.prices-card :is(strong, .prices-card__price, .prices-card__toggle-price) { color: #fbf7ee; }
+.prices-card :is(.prices-card__grade, small, figcaption, .prices-card__change) { color: rgb(251 250 246 / .7); }
+.prices-card .prices-card__change.is-positive { color: #e7cf9c; }
+.prices-card .prices-card__detail-link { color: #e7cf9c; text-decoration-color: rgb(226 195 138 / .5); }
+.prices-card .home-daily-trend__plot { filter: brightness(1.35) saturate(1.1); }
+.prices-card .prices-card__symbol img { filter: drop-shadow(0 2px 6px rgb(0 0 0 / .5)); }
+.prices-grade-grid { gap: clamp(20px, 2.4vw, 32px); }
+.prices-grade-panel {
+  padding: clamp(22px, 2.4vw, 34px);
+  border-radius: 14px;
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 1px rgb(184 134 59 / .4), 0 24px 50px -34px rgb(40 30 15 / .4);
+}
+.prices-grade-table { border-top-color: rgb(184 134 59 / .55); }
+.prices-grade-table tbody tr:nth-child(odd) { background: rgb(184 134 59 / .05); }
+.prices-notes { background: none; }
+.prices-notes__inner { width: min(100% - 2 * var(--gutter), 1100px); padding: clamp(32px, 4vw, 56px) clamp(24px, 4vw, 64px); }
+.prices-related-card {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 1px rgb(184 134 59 / .35), 0 20px 40px -30px rgb(40 30 15 / .45);
+}
+.prices-related__grid { gap: 18px; border: 0; }
+.prices-related-card img { border-radius: 10px; }
+
+/* ---------- 買取品目: トップと同じ黒い陳列台 ---------- */
+.items-rebuild-categories {
+  position: relative;
+  overflow-x: clip;
+  color: var(--text-on-dark);
+  background:
+    radial-gradient(70% 50% at 50% 100%, rgb(184 134 59 / .1), transparent 70%),
+    linear-gradient(180deg, #121110, #0b0a09);
+}
+.items-rebuild-categories :is(h2, h3) { color: #fbf7ee !important; }
+.items-rebuild-categories p { color: var(--text-on-dark); }
+.items-rebuild-grid { gap: clamp(28px, 3vw, 44px) clamp(20px, 2.4vw, 32px); }
+.items-rebuild-card { position: relative; background: none; }
+.items-rebuild-card::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -30px -20% auto;
+  height: 80%;
+  background: radial-gradient(ellipse 50% 46% at 50% 46%, rgb(255 236 200 / .14), rgb(255 236 200 / .04) 55%, transparent 100%);
+  pointer-events: none;
+}
+.items-rebuild-card > * { position: relative; }
+.items-rebuild-card img {
+  border-radius: 12px;
+  outline: 1px solid rgb(226 195 138 / .55);
+  outline-offset: -7px;
+  box-shadow: 0 30px 50px -26px rgb(0 0 0 / .9);
+}
+.items-rebuild-card__note {
+  border: 0 !important;
+  border-radius: 999px;
+  padding: 5px 14px !important;
+  color: #e7cf9c !important;
+  background: rgb(226 195 138 / .08) !important;
+  box-shadow: inset 0 0 0 1px rgb(226 195 138 / .5);
+}
+.items-rebuild-categories a { color: #e7cf9c; }
+.items-rebuild-unavailable { background: none; }
+.items-rebuild-unavailable__inner,
+.process-rebuild-unavailable__inner { width: min(100% - 2 * var(--gutter), 1100px); padding: clamp(32px, 4vw, 52px) clamp(24px, 4vw, 56px); }
+.items-rebuild-faq__list details,
+.faq-master-list details {
+  margin-bottom: 10px;
+  border: 0 !important;
+  border-radius: 12px;
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 1px rgb(184 134 59 / .3);
+}
+.items-rebuild-faq__list summary,
+.faq-master-list summary { padding-left: 20px !important; }
+.items-rebuild-faq__list details > p,
+.faq-master-list details > p { padding: 0 24px 22px 20px; }
+.items-rebuild-bottom__grid { gap: 14px; border: 0 !important; }
+.items-rebuild-bottom__grid > p {
+  border: 0 !important;
+  border-radius: 12px;
+  padding: 22px 20px !important;
+  background: var(--sheet);
+  box-shadow: inset 0 2px 0 rgb(184 134 59 / .7), inset 0 0 0 1px rgb(184 134 59 / .25);
+}
+
+/* ---------- お取引の流れ: 番号は金のメダル ---------- */
+.process-rebuild-grid { gap: clamp(36px, 4vw, 56px) clamp(20px, 2.4vw, 32px); }
+.process-rebuild-step { position: relative; }
+.process-rebuild-step__number {
+  display: inline-grid;
+  place-items: center;
+  width: 58px;
+  aspect-ratio: 1;
+  margin-right: 10px;
+  border-radius: 50%;
+  font-family: var(--f-min) !important;
+  font-size: 1.25rem !important;
+  font-weight: 600;
+  color: #3a2a12 !important;
+  background: radial-gradient(circle at 34% 28%, #fff3d2, #e3c27f 32%, #b8863b 62%, #7d5820 100%);
+  box-shadow: inset 0 0 0 3px rgb(255 240 205 / .55), inset 0 0 0 4px rgb(125 88 32 / .5), 0 10px 20px -8px rgb(80 55 20 / .6);
+  text-shadow: 0 1px 0 rgb(255 245 220 / .6);
+}
+.process-rebuild-step img { border-radius: 12px; box-shadow: 0 24px 44px -28px rgb(40 30 15 / .6); }
+.process-rebuild-step__point {
+  border-radius: 10px;
+  background: var(--sheet) !important;
+  box-shadow: inset 3px 0 0 #c39446, inset 0 0 0 1px rgb(184 134 59 / .25);
+}
+.process-rebuild-information__grid { gap: clamp(18px, 2.4vw, 32px); border: 0 !important; }
+.process-rebuild-panel { padding: clamp(28px, 3.4vw, 48px) !important; border: 0 !important; }
+.process-rebuild-unavailable { background: none; }
+
+/* 下層ページ（続き）: カードの間に見えていた灰色の線（並べ方の地の色）を消す */
+.prices-related__grid,
+.items-rebuild-bottom__grid,
+.process-rebuild-information__grid,
+.company-rebuild-overview__grid { background: none !important; border: 0 !important; }
+
+/* ---------- 会社情報 ---------- */
+.company-about__lead { color: var(--gold-dk, #8a6428); font-family: var(--f-min); }
+.company-rebuild-overview__grid { gap: clamp(20px, 2.6vw, 36px); align-items: start; }
+.company-rebuild-overview article { padding: clamp(28px, 3.4vw, 48px); }
+.company-rebuild-profile > div { border-color: rgb(184 134 59 / .25) !important; }
+.company-rebuild-profile dt { color: var(--gold-dk, #8a6428); letter-spacing: .12em; }
+.company-rebuild-access__media,
+.company-rebuild-map { border-radius: 12px; overflow: hidden; }
+.company-rebuild-access__media { box-shadow: inset 0 0 0 1px rgb(184 134 59 / .35); }
+
+/* ---------- お知らせ: 一覧は金の縁の黒い掲示板 ---------- */
+.news-rebuild-layout { gap: clamp(24px, 3vw, 48px); align-items: start; }
+.news-rebuild-layout > section {
+  padding: clamp(28px, 3.4vw, 48px);
+  border-radius: 14px;
+  color: var(--text-on-dark);
+  background:
+    radial-gradient(ellipse 70% 40% at 20% 0%, rgb(226 195 138 / .1), transparent 70%),
+    linear-gradient(180deg, #1d1a17, #12100e);
+  box-shadow:
+    inset 0 0 0 1px rgb(226 195 138 / .55),
+    inset 0 0 0 7px #151310,
+    inset 0 0 0 8px rgb(226 195 138 / .2),
+    0 30px 60px -34px rgb(0 0 0 / .7);
+}
+.news-rebuild-layout > section .news-rebuild-list-title { color: #fbf7ee !important; }
+.news-rebuild-filters button { border-radius: 999px !important; border: 0 !important; color: var(--text-on-dark) !important; background: transparent !important; box-shadow: inset 0 0 0 1px rgb(226 195 138 / .4); }
+.news-rebuild-filters button[aria-pressed="true"],
+.news-rebuild-filters button.is-active,
+.news-rebuild-filters button:first-child:not([aria-pressed="false"]) { color: #1b1a18 !important; background: linear-gradient(135deg, #e6c98c, #c39446 50%, #9a6f2c) !important; box-shadow: none; }
+.news-rebuild-list { border-color: rgb(226 195 138 / .3) !important; }
+.news-rebuild-row { border-color: rgb(226 195 138 / .2) !important; color: var(--text-on-dark) !important; }
+.news-rebuild-row time { color: #e7cf9c !important; }
+.news-rebuild-row__title { color: #fbf7ee !important; }
+.news-rebuild-row__category { border-radius: 999px !important; color: #e7cf9c !important; background: transparent !important; border: 0 !important; box-shadow: inset 0 0 0 1px rgb(226 195 138 / .5); }
+.news-rebuild-pagination button { border-radius: 50% !important; border: 0 !important; color: var(--text-on-dark) !important; background: transparent !important; box-shadow: inset 0 0 0 1px rgb(226 195 138 / .4); }
+.news-rebuild-pagination button.is-current { color: #1b1a18 !important; background: linear-gradient(135deg, #e6c98c, #c39446 50%, #9a6f2c) !important; box-shadow: none; }
+.news-rebuild-calendar,
+.news-rebuild-related {
+  padding: 26px 24px;
+  border-radius: 14px;
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 1px rgb(184 134 59 / .45), 0 24px 44px -32px rgb(40 30 15 / .45);
+}
+.news-rebuild-calendar h2,
+.news-rebuild-related h2 { font-family: var(--f-min); font-weight: 600; letter-spacing: .08em; color: var(--ink); }
+.news-rebuild-calendar h3 { color: var(--gold-dk, #8a6428); }
+.news-rebuild-side-card {
+  margin-block: 18px;
+  padding: 26px 24px !important;
+  border-radius: 14px;
+  color: var(--text-on-dark);
+  background: linear-gradient(180deg, #1d1a17, #12100e) !important;
+  box-shadow: inset 0 0 0 1px rgb(226 195 138 / .55);
+}
+.news-rebuild-side-card h2 { color: #fbf7ee !important; }
+.news-rebuild-side-card p { color: var(--text-on-dark) !important; }
+.news-rebuild-side-card a { color: #e7cf9c !important; }
+.news-rebuild-related a { border-color: rgb(184 134 59 / .25) !important; }
+
+/* ---------- お問い合わせ: 用紙は金の二重罫の札、入力欄は白い角丸 ---------- */
+.contact-rebuild-shell { gap: clamp(24px, 3vw, 48px); align-items: start; }
+.contact-rebuild-form { padding: clamp(28px, 3.6vw, 56px); }
+.contact-form :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea) {
+  border: 1px solid rgb(184 134 59 / .4) !important;
+  border-radius: 10px !important;
+  background-color: #fff !important;
+  box-shadow: inset 0 1px 2px rgb(40 30 15 / .06);
+}
+.contact-form :is(input, select, textarea):focus-visible { outline: 2px solid #c39446; outline-offset: 1px; border-color: #c39446 !important; }
+.contact-form .required { border-radius: 999px; padding-inline: 8px; background: #12100e !important; color: #e7cf9c !important; }
+.contact-actions .button {
+  border: 0 !important;
+  border-radius: 999px !important;
+  clip-path: none !important;
+  color: #1b1a18 !important;
+  background: linear-gradient(135deg, #e6c98c 0%, #c39446 45%, #9a6f2c 100%) !important;
+  box-shadow: inset 0 1px 0 rgb(255 240 205 / .7), inset 0 -2px 0 rgb(90 60 20 / .35), 0 12px 24px -12px rgb(0 0 0 / .6);
+}
+.contact-step__number {
+  display: inline-grid !important;
+  place-items: center;
+  width: 26px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #3a2a12 !important;
+  background: radial-gradient(circle at 34% 28%, #fff3d2, #e3c27f 32%, #b8863b 62%, #7d5820 100%);
+}
+.contact-rebuild-aside {
+  padding: clamp(26px, 3vw, 40px);
+  border-radius: 14px;
+  color: var(--text-on-dark);
+  background:
+    radial-gradient(ellipse 70% 40% at 20% 0%, rgb(226 195 138 / .1), transparent 70%),
+    linear-gradient(180deg, #1d1a17, #12100e);
+  box-shadow:
+    inset 0 0 0 1px rgb(226 195 138 / .55),
+    inset 0 0 0 7px #151310,
+    inset 0 0 0 8px rgb(226 195 138 / .2),
+    0 30px 60px -34px rgb(0 0 0 / .7);
+}
+.contact-rebuild-aside :is(h2, strong) { color: #fbf7ee !important; }
+.contact-rebuild-aside :is(p, small, li, span) { color: var(--text-on-dark) !important; }
+.contact-rebuild-aside a { color: #e7cf9c; border-color: rgb(226 195 138 / .25) !important; }
+.contact-rebuild-aside .contact-rebuild-methods > a { border-color: rgb(226 195 138 / .25) !important; }
+
+/* ---------- よくあるご質問: 項目ごとに金の二重罫の札、中は細い罫 ---------- */
+.faq-master-page__inner { display: grid; gap: clamp(20px, 2.4vw, 32px); }
+.faq-master-category { padding: clamp(26px, 3.4vw, 48px); }
+.faq-master-category h2 { font-family: var(--f-min); font-weight: 600; letter-spacing: .08em; }
+.faq-master-category .faq-master-list details {
+  margin: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: inset 0 -1px 0 rgb(184 134 59 / .25);
+}
+.faq-master-category .faq-master-list summary { padding-left: 0 !important; }
+.faq-master-category .faq-master-list details > p { padding: 0 24px 22px 0; }
+
+/* ---------- 各種書類・規約、プライバシーポリシー、買取規約、お知らせの本文: 1 枚の書状 ---------- */
+.documents-page-shell,
+.privacy-document,
+.news-detail-rebuild__inner { padding: clamp(28px, 4.4vw, 72px) clamp(22px, 5vw, 80px); }
+.privacy-page-shell { width: min(100% - 2 * var(--gutter), 1000px); }
+.documents-page-shell { width: min(100% - 2 * var(--gutter), 900px); }
+.news-detail-rebuild__inner { width: min(100% - 2 * var(--gutter), 900px); }
+.legal-document__section h2 > span,
+.privacy-document__section h2 > span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  margin-right: 10px;
+  padding-inline: 6px;
+  border-radius: 999px;
+  font-size: .875rem;
+  color: #3a2a12 !important;
+  background: radial-gradient(circle at 34% 28%, #fff3d2, #e3c27f 32%, #b8863b 62%, #7d5820 100%);
+  box-shadow: inset 0 0 0 1px rgb(255 240 205 / .55);
+}
+.legal-document__section h2 { border-color: rgb(184 134 59 / .35) !important; }
+.documents-policy__link { border-color: rgb(184 134 59 / .3) !important; }
+.documents-policy__link span:last-child { color: #b8863b; }
+
+/* お問い合わせの右の黒い掲示板: 中の明るい面を外して黒地に文字を乗せる */
+.contact-rebuild-aside :is(.contact-rebuild-methods, .contact-rebuild-methods > a, .contact-rebuild-precheck, .contact-rebuild-line-qr) { background: transparent !important; box-shadow: none; }
+.contact-rebuild-aside .contact-rebuild-methods > a { border-top: 1px solid rgb(226 195 138 / .25) !important; border-radius: 0; }
+.contact-rebuild-aside .contact-rebuild-line-qr img { border-radius: 8px; background: #fff; }
+
+/* スマホでは相場の3つの切り替えを角丸の四角に（丸い札だと3行に折れて形が崩れる） */
+@media (max-width: 600px) {
+  .prices-typeTabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; border-radius: 14px; }
+  .prices-typeTab { border-radius: 10px; padding: 9px 6px !important; font-size: .75rem; line-height: 1.45; text-align: center; }
+}
+
+/* 「黒背景の単調な黒からその黒木目調を採用して」（12-19）: 黒一色の面を、車内の黒木目（クリア塗装のつや）に替える。
+ * 金の光・陰のグラデーションはそのまま上に残し、いちばん下の黒一色だけを木目に。相談の帯とフッターは写真の面なので替えない。
+ * 素材は上下左右に継ぎ目なく並ぶ画像（images/astra/kuro-mokume-*.webp）。 */
+:root {
+  --moku: url("../images/astra/kuro-mokume-1534.webp");
+  --moku-size: 1100px auto;
+  --moku-layer: var(--moku) 0 0 / var(--moku-size) repeat;
+  /* つや: 上からの広い映り込み（実車のパネルの照り） */
+  --moku-gloss: radial-gradient(ellipse 60% 26% at 30% 0%, rgb(255 255 255 / .09), transparent 75%);
+}
+@media (max-width: 700px) {
+  :root { --moku: url("../images/astra/kuro-mokume-767.webp"); --moku-size: 640px auto; }
+}
+
+/* 大きな黒い区画 */
+.home-visual-hero,
+.page-hero,
+.prices-intro { background: var(--moku-layer), #0f0e0d; }
+.home-visual-reasons {
+  background:
+    radial-gradient(ellipse 50% 60% at 50% 0%, rgb(184 134 59 / .16), transparent 70%),
+    radial-gradient(ellipse 80% 70% at 50% 110%, rgb(0 0 0 / .6), transparent 70%),
+    var(--moku-layer),
+    #0f0e0d;
+}
+.home-visual-items.home-visual-items,
+.items-rebuild-categories.items-rebuild-categories {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgb(184 134 59 / .1), transparent 70%),
+    var(--moku-layer),
+    #0e0d0c;
+}
+.legal-hero {
+  background:
+    radial-gradient(ellipse 50% 120% at 88% 0%, rgb(184 134 59 / .2), transparent 62%),
+    radial-gradient(ellipse 40% 80% at 10% 120%, rgb(184 134 59 / .08), transparent 70%),
+    var(--moku-layer),
+    #0f0e0d;
+}
+
+/* 黒い札・掲示板（つやを乗せた木目のパネルに） */
+.home-visual-price-card.home-visual-price-card {
+  background:
+    radial-gradient(ellipse 55% 22% at 32% 4%, rgb(255 240 210 / .13), transparent 70%),
+    linear-gradient(rgb(255 244 220 / .08), transparent 24%),
+    radial-gradient(ellipse 70% 30% at 50% 0%, rgb(209 139 18 / .22), transparent 75%),
+    linear-gradient(rgb(39 35 31 / .45), rgb(13 12 11 / .25)),
+    var(--moku-layer),
+    #0f0e0d;
+}
+.home-visual-reason-card__copy.home-visual-reason-card__copy {
+  background: var(--moku-gloss), linear-gradient(rgb(31 28 25 / .45), rgb(16 15 14 / .2)), var(--moku-layer), #0f0e0d;
+}
+.home-visual-news.home-visual-news {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgb(184 134 59 / .2), transparent 70%),
+    var(--moku-gloss),
+    var(--moku-layer),
+    #0f0e0d;
+}
+.prices-card.prices-card {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgb(226 195 138 / .14), transparent 70%),
+    var(--moku-gloss),
+    linear-gradient(rgb(35 32 28 / .35), transparent),
+    var(--moku-layer),
+    #0f0e0d;
+}
+.news-rebuild-layout > section,
+.contact-rebuild-aside {
+  background:
+    radial-gradient(ellipse 70% 40% at 20% 0%, rgb(226 195 138 / .1), transparent 70%),
+    var(--moku-gloss),
+    var(--moku-layer),
+    #0f0e0d !important;
+}
+.news-rebuild-side-card { background: var(--moku-gloss), var(--moku-layer), #0f0e0d !important; }
+
+/* 区画の境のアーチ: 上が木目の区画なら、アーチも同じ木目に */
+:is(.home-visual-prices, .home-visual-process, .home-visual-information)::after {
+  background: var(--moku) 50% 100% / var(--moku-size) repeat, rgb(var(--seam-from));
+}
+:is(.reference-body, .hq-body, .faq-master-page, .documents-page-section, .privacy-page-section, .news-detail-rebuild)::after {
+  background: var(--moku) 50% 100% / var(--moku-size) repeat, #0f0e0d;
+}
+
+/* 上の帯（ヘッダー）: 下層ページとスマホでは木目の地に。トップの PC は写真の上で透ける作りのまま */
+@media (max-width: 1080px) {
+  .site-header { background: var(--moku-layer), #141210; }
+}
+@media (min-width: 1081px) {
+  body:not(:has(.home-visual-hero)) .site-header {
+    background-image:
+      linear-gradient(90deg, transparent, rgb(226 195 138 / .55) 18%, rgb(226 195 138 / .55) 82%, transparent),
+      linear-gradient(rgb(0 0 0 / .25), rgb(0 0 0 / .05)),
+      var(--moku);
+    background-size: 100% 1px, auto, var(--moku-size);
+    background-position: 0 100%, 0 0, 0 0;
+    background-repeat: no-repeat, repeat, repeat;
+  }
+}
+
+/* 推移の線: 画面に入るとき左から引かれる（対応ブラウザだけ。飾り） */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-visual-prices .home-daily-trend__plot polyline {
+      stroke-dasharray: 2400;
+      animation: astra-trend-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+  }
+}
+@keyframes astra-trend-draw {
+  from { stroke-dashoffset: 2400; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* ---------- 動きを控える設定 ---------- */
+html[data-hero-motion="pending"] body:is([data-page="prices"], [data-page="items"], [data-page="process"], [data-page="company"], [data-page="news"], [data-page="contact"])[data-locale] [data-hero-content] > * {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  html[data-hero-motion="pending"] [data-hero-content] > * { opacity: 1 !important; }
+}
+
+} /* @media screen */
+
+/* 印刷: 新しく足した飾りは出さない（印刷の見た目は旧 CSS のまま） */
+@media print {
+  .astra-giant,
+  .astra-hero__photo,
+  .astra-hero__caption,
+  .astra-hero__slide,
+  .astra-hero__pause { display: none !important; }
+}

@@ -1,0 +1,436 @@
+{
+    "photo_alts": {
+        "window": "Consultation table and chairs by the window",
+        "necklace": "Close-up of the cut stones and their settings on a necklace",
+        "glass": "Consultation room with black-framed glass partitions",
+        "company": "Entrance to the KUKA store",
+        "news": "Pendant lights against a gold wall",
+        "contact": "Consultation seating by the window",
+        "items": "Necklace on display",
+        "process": "Glass-partitioned consultation room"
+    },
+    "locale": {
+        "label": "English",
+        "short_label": "English",
+        "review_label": ""
+    },
+    "meta": {
+        "notice": "",
+        "review_banner": ""
+    },
+    "publication": {
+        "translation_status": "approved",
+        "pages": {
+            "home": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "prices": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "items": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "process": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "company": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "news": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "news_show": {
+                "page_status": "published",
+                "is_indexable": true
+            },
+            "contact": {
+                "page_status": "published",
+                "is_indexable": true
+            }
+        }
+    },
+    "brand": {
+        "name": "KUKA",
+        "tagline": "Precious metals purchase service",
+        "description": "A public precious-metals purchasing site that explains each appraisal clearly and carefully."
+    },
+    "navigation": [
+        {
+            "page_key": "home",
+            "label": "Home",
+            "home_label": "Home page"
+        },
+        {
+            "page_key": "prices",
+            "label": "Market Prices"
+        },
+        {
+            "page_key": "items",
+            "label": "Items"
+        },
+        {
+            "page_key": "process",
+            "label": "Process"
+        },
+        {
+            "page_key": "company",
+            "label": "Company"
+        },
+        {
+            "page_key": "news",
+            "label": "News"
+        },
+        {
+            "page_key": "contact",
+            "label": "Contact"
+        }
+    ],
+    "assurances": [
+        {
+            "title": "No appraisal fee",
+            "description": "No appraisal fee is planned."
+        },
+        {
+            "title": "Clear explanations",
+            "description": "We explain the appraisal approach in plain language."
+        },
+        {
+            "title": "Privacy minded",
+            "description": "We aim to provide a calm consultation environment."
+        }
+    ],
+    "seo": {
+        "home": {
+            "title": "Gold, Platinum and Precious-Metal Purchases | Kuka Precious Metals Japan",
+            "description": "Based in Kanda-Nishikicho, Chiyoda, Tokyo, Kuka Precious Metals Japan handles gold, silver, platinum and palladium purchases and transactions. We refer to published market prices and carefully assess purity, weight and condition for individuals and businesses."
+        },
+        "prices": {
+            "title": "Today's Gold, Silver, Platinum and Palladium Prices | Kuka Precious Metals Japan",
+            "description": "View today's market information and reference purchase prices for gold, silver, platinum and palladium, including business purchase, general purchase and selling prices."
+        },
+        "items": {
+            "title": "Precious Metals We Purchase: Ingots, Coins and Jewellery | Kuka Precious Metals Japan",
+            "description": "We handle ingots, coins and medals, jewellery, precious-metal products, damaged items, scrap and industrial materials, checking purity, weight and condition."
+        },
+        "process": {
+            "title": "Precious-Metal Purchase Process | Kuka Precious Metals Japan",
+            "description": "Learn the six steps from visit and consultation to reception, appraisal, presentation of the amount, identity verification and payment."
+        },
+        "company": {
+            "title": "Company Information and Access | Kuka Precious Metals Japan",
+            "description": "Learn about Kuka Precious Metals Japan in Kanda-Nishikicho, Chiyoda, Tokyo, including its company information, location and Google Map access."
+        },
+        "news": {
+            "title": "News and Updates | Kuka Precious Metals Japan",
+            "description": "Read Kuka Precious Metals Japan news and updates on business information, precious-metal transactions, market prices and services."
+        },
+        "contact": {
+            "title": "Precious-Metal Purchase Enquiries | Kuka Precious Metals Japan",
+            "description": "Contact Kuka Precious Metals Japan through the enquiry form with questions about gold, silver, platinum, palladium and precious-metal transactions."
+        }
+    },
+    "ui": {
+        "skip_link": "Skip to main content",
+        "state_label": "Site status",
+        "utility_secondary": "",
+        "main_navigation": "Main navigation",
+        "footer_navigation": "Footer navigation",
+        "footer_preview": "",
+        "footer_indexing": "",
+        "mobile_fixed_navigation": "Mobile fixed navigation",
+        "line_unavailable": "LINE\nOffline",
+        "line_unavailable_aria": "LINE is not connected",
+        "line_modal_title": "Contact us on LINE",
+        "line_modal_lead": "Scan the QR code with your smartphone.",
+        "line_modal_qr_alt": "Official LINE QR code",
+        "line_modal_close": "Close",
+        "access": "Access",
+        "contact": "Contact",
+        "language_navigation": "Choose language",
+        "translation_unavailable": "Translation unavailable",
+        "home": "Home",
+        "not_found": {
+            "title": "Page not found",
+            "description": "The page you are looking for may have been moved or deleted. Please check the URL, or use the home page to find what you need.",
+            "home_action": "Back to home",
+            "links_label": "Related pages"
+        },
+        "cta": {
+            "eyebrow": "Contact",
+            "title": "Tell us about\nyour item.",
+            "lead": "See information about visiting the store and the transaction process.",
+            "contact": "Go to contact",
+            "process": "View the process"
+        },
+        "mobile": {
+            "open": "Open menu",
+            "close": "Close menu",
+            "dialog": "Main menu",
+            "navigation": "Mobile navigation"
+        },
+        "common": {
+            "important": "Important",
+            "back_to_news": "Back to news",
+            "tax_included": "tax included",
+            "change": "Daily change"
+        },
+        "line_available": "LINE\nChat",
+        "mobile_fixed_line": "Consult via LINE",
+        "mobile_fixed_prices": "Market Prices"
+    },
+    "home": {
+        "utility": {
+            "text": "Purchasing gold, silver, platinum and palladium"
+        },
+        "hero": {
+            "image": "images/brand/fv-background-global.png",
+            "alt": "",
+            "eyebrow": {
+                "text": "Transparent transactions informed by precious-metal markets in Japan and abroad",
+                "desktop_lines": []
+            },
+            "title": {
+                "text": "Gold, silver, platinum and palladium transactions, guided by clear standards",
+                "desktop_lines": []
+            },
+            "brand": "Kuka Precious Metals Japan",
+            "lead": {
+                "text": "We refer to published market prices and carefully check purity, weight and condition.",
+                "desktop_lines": []
+            },
+            "assurances": [
+                {
+                    "icon": "free-appraisal",
+                    "title": "Appraisal / cancellation",
+                    "description": "Free"
+                },
+                {
+                    "icon": "market-price",
+                    "title": "Published market-based prices",
+                    "description": "Regularly updated"
+                },
+                {
+                    "icon": "line",
+                    "title": "Consult on LINE",
+                    "description": "Before your visit"
+                },
+                {
+                    "icon": "individual-corporate",
+                    "title": "Individuals / businesses",
+                    "description": "Both supported"
+                }
+            ],
+            "actions": [
+                {
+                    "key": "contact",
+                    "label": "Ask about selling precious metals",
+                    "description": "Store information and access guidance"
+                },
+                {
+                    "key": "line",
+                    "label": "Ask first on LINE",
+                    "description": "Just send a photo"
+                }
+            ],
+            "note": {
+                "text": "We handle purchases of precious metals for individuals and businesses.",
+                "desktop_lines": []
+            }
+        },
+        "prices": {
+            "eyebrow": "",
+            "title": {
+                "text": "Today's reference purchase prices",
+                "desktop_lines": []
+            },
+            "lead": {
+                "text": "We refer to published market prices and check purity, weight and condition when appraising each item.",
+                "desktop_lines": []
+            },
+            "link": "Explore market prices",
+            "card_link": "View details",
+            "note": {
+                "text": "* Purchase prices vary with the market, purity, weight, condition and transaction terms. See the prices page for the latest information.",
+                "desktop_lines": []
+            }
+        },
+        "reasons": {
+            "eyebrow": "",
+            "title": {
+                "text": "Why you can consult with confidence",
+                "desktop_lines": []
+            },
+            "items": [
+                {
+                    "title": "Clear indicative purchase prices",
+                    "description": {
+                        "text": "You can review indicative purchase prices based on published market rates.",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "title": "Careful verification of fineness, weight and condition",
+                    "description": {
+                        "text": "We inspect each item carefully during appraisal.",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "title": "A store where first-time customers can consult with confidence",
+                    "description": {
+                        "text": "You can discuss your appraisal in a calm setting.",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "title": "Reliable payment guidance",
+                    "description": {
+                        "text": "After you confirm the agreed transaction details, we will carefully guide you through the payment process.",
+                        "desktop_lines": []
+                    }
+                }
+            ]
+        },
+        "process": {
+            "eyebrow": "",
+            "title": {
+                "text": "The purchase process, with confidence from the start",
+                "desktop_lines": []
+            },
+            "steps": [
+                {
+                    "number": "01",
+                    "title": "Visit and consultation",
+                    "description": {
+                        "text": "Please see the Contact page for information about visits and transactions.",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "number": "02",
+                    "title": "Reception",
+                    "description": {
+                        "text": "We check your item and the necessary documents.",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "number": "03",
+                    "title": "Appraisal",
+                    "description": {
+                        "text": "We check purity, weight and condition with specialist equipment.",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "number": "04",
+                    "title": "Presentation of the amount",
+                    "description": {
+                        "text": "We explain the appraisal result and present the amount.",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "number": "05",
+                    "title": "Identity verification",
+                    "description": {
+                        "text": "We verify identity as required by law.",
+                        "desktop_lines": []
+                    }
+                },
+                {
+                    "number": "06",
+                    "title": "Payment",
+                    "description": {
+                        "text": "After confirming the appraisal details and verifying your identity, payment will be made using the prescribed method.",
+                        "desktop_lines": []
+                    }
+                }
+            ],
+            "link": "Explore the purchase process"
+        },
+        "items": {
+            "eyebrow": "",
+            "title": {
+                "text": "Items we purchase",
+                "desktop_lines": []
+            },
+            "lead": {
+                "text": "We handle a wide range of precious metals, bullion, coins and scrap.",
+                "desktop_lines": []
+            },
+            "link": "View all purchase categories",
+            "cards": [
+                {
+                    "item_id": "ingot",
+                    "label": "Bullion and ingots"
+                },
+                {
+                    "item_id": "coin-medal",
+                    "label": "Coins and medals"
+                },
+                {
+                    "item_id": "jewelry",
+                    "label": "Jewellery"
+                },
+                {
+                    "item_id": "silver-precious-products",
+                    "label": "Precious-metal products"
+                },
+                {
+                    "item_id": "broken-scrap",
+                    "label": "Scrap and industrial materials"
+                }
+            ]
+        },
+        "store": {
+            "eyebrow": "",
+            "title": {
+                "text": "Location & access",
+                "desktop_lines": []
+            },
+            "lead": {
+                "text": "Consult with confidence in a bright, clean store.",
+                "desktop_lines": []
+            },
+            "link": "View access and map"
+        },
+        "news": {
+            "eyebrow": "Latest news",
+            "title": {
+                "text": "Latest notices",
+                "desktop_lines": []
+            },
+            "link": "View all news"
+        },
+        "final_cta": {
+            "eyebrow": "Contact",
+            "title": {
+                "text": "Please feel free to consult us.",
+                "desktop_lines": []
+            },
+            "lead": {
+                "text": "See information about visiting the store and the transaction process.",
+                "desktop_lines": []
+            },
+            "actions": [
+                {
+                    "key": "line",
+                    "label": "Ask first on LINE",
+                    "description": "Just send a photo"
+                },
+                {
+                    "key": "contact",
+                    "label": "Ask about selling precious metals",
+                    "description": "Store information and access guidance"
+                }
+            ]
+        }
+    }
+}

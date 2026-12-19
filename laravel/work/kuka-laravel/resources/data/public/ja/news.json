@@ -1,0 +1,99 @@
+{
+    "copy": {
+        "hero": {
+            "image": "images/pages/hero-news-001.webp",
+            "alt": "紺色の革製フォルダーとペン、グラスに生けた枝葉を配した写真",
+            "eyebrow": "News & updates",
+            "title": "お知らせ",
+            "lead": "当店からの最新情報や営業日のお知らせ、各種ご案内を掲載しております。",
+            "width": 3840,
+            "height": 2160
+        },
+        "breadcrumb": "お知らせ",
+        "notice_title": "営業日のご案内",
+        "notice_suffix": "休業日は下記カレンダーをご確認ください。",
+        "list_title": "お知らせ一覧",
+        "filters_label": "お知らせカテゴリ",
+        "result_empty": "該当するお知らせはありません。",
+        "pagination": "ページネーション",
+        "page_label": "{page}ページ",
+        "important": "重要",
+        "calendar_title": "営業カレンダー",
+        "calendar_aria": "{month}の営業カレンダー",
+        "market_title": "相場の変動に関するお知らせ",
+        "market_text": "買取参考価格は営業日ごとに更新しています。最新の価格は相場情報ページでご確認ください。",
+        "market_link": "相場情報を見る",
+        "related_title": "関連ページ",
+        "detail_eyebrow": "News detail",
+        "back": "お知らせ一覧へ戻る",
+        "all_category": "すべて",
+        "calendar_unconfigured": "営業カレンダーに公開中の情報はありません。",
+        "calendar_empty": "今月の休業日は登録されていません。",
+        "calendar_month_format": "{year}年{month}月",
+        "calendar_closed": "休業日"
+    },
+    "meta": {},
+    "categories": [
+        {
+            "code": "important",
+            "label": "重要なお知らせ",
+            "mark": "INFO"
+        },
+        {
+            "code": "business",
+            "label": "営業日・休業日",
+            "mark": "CAL"
+        },
+        {
+            "code": "market",
+            "label": "価格関連のお知らせ",
+            "mark": "CHART"
+        },
+        {
+            "code": "documents",
+            "label": "書類・手続き関連",
+            "mark": "DOC"
+        },
+        {
+            "code": "service",
+            "label": "システム・サービス",
+            "mark": "TOOL"
+        },
+        {
+            "code": "other",
+            "label": "その他",
+            "mark": "ETC"
+        }
+    ],
+    "related": [
+        {
+            "key": "prices",
+            "label": "相場情報"
+        },
+        {
+            "key": "items",
+            "label": "買取品目"
+        },
+        {
+            "key": "process",
+            "label": "お取引の流れ"
+        },
+        {
+            "key": "company",
+            "label": "会社情報"
+        },
+        {
+            "key": "contact",
+            "label": "お問い合わせ"
+        }
+    ],
+    "calendar_weekdays": [
+        "日",
+        "月",
+        "火",
+        "水",
+        "木",
+        "金",
+        "土"
+    ]
+}

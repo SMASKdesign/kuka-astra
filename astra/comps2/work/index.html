@@ -1,0 +1,199 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><style>
+@import '../../../node_modules/@fontsource/shippori-mincho-b1/500.css';
+@import '../../../node_modules/@fontsource/shippori-mincho-b1/800.css';
+@import '../../../node_modules/@fontsource/cormorant-garamond/latin-300.css';
+@import '../../../node_modules/@fontsource/cormorant-garamond/latin-500.css';
+@import '../../../node_modules/@fontsource/cormorant-garamond/latin-300-italic.css';
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--l:"Cormorant Garamond";--j:"Shippori Mincho B1";--g:#906a2e;--b:#12110f;--w:#faf8f2}
+body{background:var(--w);color:var(--b);font:500 15px/1.9 var(--j);letter-spacing:.045em;overflow:hidden}
+section,header,footer{position:relative}h1,h2,h3,strong{font-weight:800}h2{font-size:50px;letter-spacing:.09em;line-height:1.45}
+img{display:block;object-fit:cover;width:100%;height:100%}
+header,nav,.brand,.actions,.facts,.markets,.filters,button,.rate h3,.newsline{display:flex;align-items:center;justify-content:space-between}
+header{padding:0 56px;height:110px;z-index:5}
+.brand{color:white;gap:15px;font:500 51px/.93 var(--l);letter-spacing:.126em}
+.brand small{display:block;font-size:10px;letter-spacing:.2em;margin-top:6px}
+.brand svg{width:66px}nav{gap:16px;letter-spacing:.015em;font-size:13px;font-weight:800}
+nav span:first-child{color:var(--g)}
+button{background:transparent;font:inherit;color:inherit;letter-spacing:inherit;border:1px solid;padding:0 20px;text-align:left}
+nav button{background:var(--b);color:white;border:0;height:47px;gap:12px;padding:0 14px}
+a,button{cursor:pointer;font-size:14px;font-weight:800}
+a{display:inline-flex;gap:28px;align-items:center;padding-bottom:5px;border-bottom:1px solid #a98850}
+a:after,button:after{content:"";width:27px;height:6px;border-right:1px solid;border-bottom:1px solid;transform:skew(42deg);margin:-4px 4px 0 0}
+.hero{margin-top:-110px;height:1020px}
+.cover{position:absolute;width:50%;height:910px;overflow:hidden}
+.cover img{position:absolute;width:1730px;height:auto;left:-122px;top:-61px}
+.signature{position:absolute;left:52px;top:690px;font:italic 300 77px/.89 var(--l);color:white;letter-spacing:-.055em}
+.signature span{display:block;margin-left:66px}
+.intro{position:absolute;left:55%;top:170px;width:570px}
+.kicker{color:var(--g);letter-spacing:.16em;font-weight:800}
+h1{font-size:67px;line-height:1.28;letter-spacing:.065em;margin:30px 0}
+h1 small{display:block;font-size:28px;letter-spacing:.11em;margin-bottom:14px}
+h1 span{margin-left:1.43em}
+.lead{font-size:17px;letter-spacing:.08em}
+.facts{margin:37px 0 31px;font-size:12px;letter-spacing:.02em}
+.facts strong{display:block;font-size:19px;line-height:1.6}
+.actions{gap:14px;width:570px}.actions button{height:82px;width:278px;line-height:1.6;font-size:17px;padding:0 19px}
+.actions small{display:block;font:500 12px/1.8 var(--j);margin-top:3px}
+.actions button:first-child{background:#d9b976;color:#15110b;border-color:#d9b976}
+.note{font-size:13px;margin-top:19px}
+.inset{position:absolute;top:764px;left:529px;width:238px}
+.inset div{height:238px;overflow:hidden}.inset img{transform:scale(1.81);object-position:63% 50%}
+.inset figcaption{font-size:12px;margin-top:6px}
+.inset b{font:500 23px var(--l);margin-right:14px;color:var(--g)}
+.latest{position:absolute;top:828px;left:820px;width:542px}
+.latest a,.news a{float:right;font-size:13px}.latest strong{font-size:18px}
+.newsline{justify-content:start;gap:21px;font-size:13px;color:var(--g);margin:15px 0 6px}
+time{font:500 21px var(--l)}
+.latest p,.news p{font-weight:800;font-size:17px}
+.prices{margin:150px 100px 0;height:850px}
+.mark{position:absolute;font:300 313px/.9 var(--l);letter-spacing:-.08em;color:#b8975d}
+.prices .mark{right:32px;top:-122px}
+.date{font-size:16px;margin:17px 0 7px;color:var(--g)}
+.prices>a{position:absolute;right:0;top:213px}
+.filters{gap:19px;align-items:end;justify-content:start;margin:31px 0 76px}
+label{font-size:12px}select,.print{display:block;height:42px;border:1px solid #9e9586;color:inherit;background:transparent;padding:0 14px;font:500 14px var(--j);margin-top:5px}
+.print:after{display:none}
+.rate{width:21%}.rate h3{font-size:25px;gap:14px;line-height:1.5;justify-content:start}
+.rate em{font:500 15px var(--l);letter-spacing:.13em;color:var(--g)}
+.rate p{font-size:13px;margin-top:20px}.value{font:500 66px/1.1 var(--l);letter-spacing:-.035em}
+.value small{font:500 15px var(--j);margin-left:9px}
+.rate .diff{margin-top:9px;color:var(--g);font-size:15px}
+.rate svg{width:100%;display:block;margin:10px 0 24px}
+.prices .note{margin-top:50px}
+</style>
+<header><div class="brand"><svg viewBox="-51 -51 102 102" fill="none" stroke="currentColor" stroke-width="3.6"><path d="M-10 -8 Q-26 -25 0 -48 Q26 -25 10 -8 L0 -18Z" transform="rotate(0)" /><path d="M-10 -8 Q-26 -25 0 -48 Q26 -25 10 -8 L0 -18Z" transform="rotate(45)" /><path d="M-10 -8 Q-26 -25 0 -48 Q26 -25 10 -8 L0 -18Z" transform="rotate(90)" /><path d="M-10 -8 Q-26 -25 0 -48 Q26 -25 10 -8 L0 -18Z" transform="rotate(135)" stroke="#d1ab63"/><path d="M-10 -8 Q-26 -25 0 -48 Q26 -25 10 -8 L0 -18Z" transform="rotate(180)" /><path d="M-10 -8 Q-26 -25 0 -48 Q26 -25 10 -8 L0 -18Z" transform="rotate(225)" /><path d="M-10 -8 Q-26 -25 0 -48 Q26 -25 10 -8 L0 -18Z" transform="rotate(270)" /><path d="M-10 -8 Q-26 -25 0 -48 Q26 -25 10 -8 L0 -18Z" transform="rotate(315)" /></svg><div>KUKA<small>PRECIOUS METALS JAPAN</small></div></div>
+<nav><span>トップページ</span><span>相場情報</span><span>買取品目</span><span>お取引の流れ</span><span>会社情報</span><span>お知らせ</span><button>お問い合わせ</button></nav></header>
+<section class="hero">
+<div class="cover"><img src="../ref/IMG_0146.jpg"></div>
+<div class="intro">
+<p class="kicker">国内外の貴金属市場を見据え、<br class="sp">透明性のある取引を</p>
+<h1><small>金・銀・プラチナ・パラジウムの</small>貴金属取引を、<br><span>確かな基準で</span></h1>
+<p class="lead">公表相場を参考に、品位・重量・状態を丁寧に確認。</p>
+<div class="facts"><div>査定料・キャンセル料<strong>無料</strong></div><div>公表相場をもとに<strong>価格を更新</strong></div><div>LINEで<strong>事前相談</strong></div><div>個人・法人の<strong>お取引に対応</strong></div></div>
+<div class="actions"><button><div>買取について相談する<small>店舗情報・アクセスをご案内</small></div></button><button><div>LINEで事前相談する<small>写真を送るだけ・価格相談</small></div></button></div>
+<p class="note">個人のお客様から事業者様まで、<br class="sp">幅広い貴金属の査定・買取に対応します。</p></div>
+<div class="signature">Kuka Precious<span>Metals Japan</span></div>
+<figure class="inset"><div><img src="../ref/IMG_0150.jpg"></div><figcaption><b>K18WG</b>素材・品位を確認</figcaption></figure>
+<div class="latest"><a>一覧を見る</a><strong>最新のお知らせ</strong><div class="newsline"><time>2026.09.25</time>重要なお知らせ</div><p>2026年11月上旬　店舗開店のお知らせ</p></div>
+</section>
+<section class="prices">
+<div class="mark">K24</div><h2>本日の買取参考価格</h2>
+<p class="date">2026年12月18日 12:30 更新</p>
+<p>公表相場を参考に、品位・重量・状態を確認して査定いたします。</p>
+<a>相場情報を詳しく見る</a>
+<div class="filters"><label>価格の種類<select><option>事業者様向け買取価格</option></select></label><label>用紙方向<select><option>A4縦</option></select></label><button class="print" onclick="print()">印刷する</button></div>
+<div class="markets">
+<article class="rate"><h3>金<em>GOLD</em></h3><p>KUKA基準価格</p><div class="value">20,860<small>円/g</small></div><p class="diff">前日比 +85</p><p>日次推移（直近7公表日）</p><svg viewBox="0 0 246 55"><polyline fill="none" stroke="#a67d37" stroke-width="1.6" points="2,4 42,48 82,26 122,40 162,36 202,43 242,39"/><circle cx="242" cy="39" r="3" fill="#936e30"/></svg><a>詳細を見る</a></article>
+<article class="rate"><h3>銀<em>SILVER</em></h3><p>KUKA基準価格</p><div class="value">241<small>円/g</small></div><p class="diff">前日比 +4</p><p>日次推移（直近7公表日）</p><svg viewBox="0 0 246 55"><polyline fill="none" stroke="#a67d37" stroke-width="1.6" points="2,4 42,43 82,30 122,49 162,41 202,41 242,33"/><circle cx="242" cy="33" r="3" fill="#936e30"/></svg><a>詳細を見る</a></article>
+<article class="rate"><h3>プラチナ<em>PLATINUM</em></h3><p>KUKA基準価格</p><div class="value">7,328<small>円/g</small></div><p class="diff">前日比 +86</p><p>日次推移（直近7公表日）</p><svg viewBox="0 0 246 55"><polyline fill="none" stroke="#a67d37" stroke-width="1.6" points="2,4 42,45 82,38 122,49 162,42 202,42 242,34"/><circle cx="242" cy="34" r="3" fill="#936e30"/></svg><a>詳細を見る</a></article>
+<article class="rate"><h3>パラジウム<em>PALLADIUM</em></h3><p>KUKA基準価格</p><div class="value">4,765<small>円/g</small></div><p class="diff">前日比 +171</p><p>日次推移（直近7公表日）</p><svg viewBox="0 0 246 55"><polyline fill="none" stroke="#a67d37" stroke-width="1.6" points="2,4 42,43 82,24 122,49 162,41 202,44 242,19"/><circle cx="242" cy="19" r="3" fill="#936e30"/></svg><a>詳細を見る</a></article></div>
+<p class="note">※買取価格は相場・品位・重量・状態・お取引条件により変動します。最新の価格は相場情報ページをご確認ください。</p></section>
+<style>
+.reasons{height:1660px}
+.reasons h2,.items h2{position:absolute;writing-mode:vertical-rl;right:103px;top:0;font-size:49px;letter-spacing:.13em}
+.reasons figure,.items figure{position:absolute}
+.reasons figcaption{position:relative;padding:23px 0 0 104px}
+.reasons h3{font-size:24px;line-height:1.55;margin-bottom:11px}
+.num{font:italic 300 78px/1 var(--l);color:var(--g);position:absolute;left:0;top:6px;letter-spacing:-.04em}
+.r1{left:100px;top:0px}.r2{left:700px;top:133px}.r3{left:0;top:790px}.r4{left:908px;top:981px}
+.r3 figcaption{margin-left:100px}
+.r4 figcaption{width:435px}.r4 img{height:385px;width:435px;object-position:55% 48%}
+.r2 img{height:465px;width:504px;object-position:52% 50%}
+.r3 img{width:815px;height:501px}
+.reasons .mark{font-size:234px;left:82px;top:550px;z-index:1}
+.flow{height:910px}
+.flow h2{position:absolute;left:101px;top:45px;font-size:38px}
+.flow h2 span{display:block;font-size:75px;margin:10px 0 0 54px}
+.flow>a{position:absolute;left:161px;top:279px}
+.flow ol{position:absolute;left:622px;top:39px;list-style:none}
+.flow li{position:relative;padding:0 0 39px 103px}
+.flow h3{font-size:22px;margin-bottom:4px}
+.flow .num{top:-9px;font-size:63px}
+.detail{position:absolute;overflow:hidden;width:510px;height:636px;top:388px;left:0;z-index:2}
+.detail img{transform:scale(1.57);object-position:56% 49%}
+</style>
+<section class="reasons"><h2>安心してご相談いただける理由</h2>
+<div class="mark">K18</div>
+<figure class="r1"><div style="width:505px;height:393px;background:url(../ref/current-home.jpg) -305.4196428571429px -2342.2098214285716px / 1579.0178571428573px auto no-repeat"></div><figcaption><b class="num">01</b><h3>買取参考価格をわかりやすく掲載</h3><p>公表相場を参考に、買取参考価格をご確認いただけます。</p></figcaption></figure>
+<figure class="r2"><img src="../ref/IMG_0151.jpg"><figcaption><b class="num">02</b><h3>品位・重量・状態を丁寧に確認</h3><p>お品物を一つひとつ確認し、<br>丁寧に査定いたします。</p></figcaption></figure>
+<figure class="r3"><img src="../ref/shop-glass.jpg"><figcaption><b class="num">03</b><h3>初めてでも相談しやすい店舗</h3><p>落ち着いた環境で、<br>査定についてご相談いただけます。</p></figcaption></figure>
+<figure class="r4"><div style="width:435px;height:385px;background:url(../ref/current-home.jpg) -951.3738738738739px -3014.099099099099px / 1560.8108108108108px auto no-repeat"></div><figcaption><b class="num">04</b><h3>安心できるお支払い</h3><p>ご成約内容をご確認いただいたうえで、お支払いまで丁寧にご案内いたします。</p></figcaption></figure></section>
+<section class="flow"><h2>初めての方でも安心　<span>買取の流れ</span></h2>
+<ol><li><b class="num">01</b><h3>ご来店・ご相談</h3><p>ご来店・お取引に関するご案内は、お問い合わせページをご確認ください。</p></li><li><b class="num">02</b><h3>受付</h3><p>お品物と必要書類を確認いたします。</p></li><li><b class="num">03</b><h3>査定</h3><p>品位・重量・状態などを専門の機器で確認します。</p></li><li><b class="num">04</b><h3>金額のご提示</h3><p>査定結果をご説明し、金額をご提示します。</p></li><li><b class="num">05</b><h3>本人確認</h3><p>法令に基づき、本人確認を行わせていただきます。</p></li><li><b class="num">06</b><h3>お支払い</h3><p>査定内容と本人確認後、所定の方法でお支払いします。</p></li></ol>
+<a>お取引の流れを詳しく見る</a><div class="detail"><img src="../ref/IMG_0150.jpg"></div></section>
+<style>
+.items,.consult,footer{background:var(--b);color:var(--w)}
+.items{height:1460px}
+.items h2{left:102px;top:202px;font-size:45px;right:auto}
+.items>p{position:absolute;left:232px;top:212px;line-height:2.25}
+.items figcaption{font-size:17px;margin-top:15px;font-weight:800;letter-spacing:.1em}
+.bars{top:82px;left:620px}
+.coin{top:451px;left:996px}
+.jewel{top:664px;left:101px}
+.jewel div{width:565px;height:510px;overflow:hidden}
+.jewel img:first-child{transform:scale(1.36);object-position:53% 56%}
+.jewel img+img{position:absolute;left:459px;top:-148px;width:329px;height:294px;object-position:50% 60%;object-fit:none;object-position:47% 47%}
+.silver{left:814px;top:832px}
+.scrap{left:1111px;top:942px}
+.items .mark{top:1174px;right:130px;font-size:228px;color:#d7b97e}
+.items>a{position:absolute;left:100px;top:1290px}
+.store{height:880px}
+.facade{position:absolute;top:-97px;left:99px;width:529px;height:480px;object-position:50% 53%}
+.glass{width:601px;height:334px;position:absolute;top:305px;left:0;object-position:75% 50%}
+.storecopy,.news{position:absolute;left:765px;top:90px;width:550px}
+.storecopy p{margin-top:24px}.storecopy a{margin-top:27px}
+.news{top:475px}.news h2{font-size:37px}.news a{margin-top:17px}.newsline{margin-top:26px}
+.consult{height:521px;padding:105px 0 0 99px}
+.consult h2{font-size:46px}.consult p{margin:25px 0 44px}
+.consult>div:first-child{position:absolute;width:527px;height:545px;right:0;top:-114px;overflow:hidden}
+.consult img{transform:scale(1.42);object-position:31% 50%}
+footer{height:659px;display:grid;grid-template-columns:360px 185px 205px 208px 1fr;grid-template-rows:280px 155px 60px;padding:25px 100px 0}
+footer .brand{justify-content:start;margin-bottom:35px}
+footer div{font-size:14px;line-height:2.15}
+footer h3{font-size:17px;letter-spacing:.09em;margin-bottom:12px}
+footer aside{grid-row:1/3}footer aside p{font-size:13px;margin-top:17px;width:288px}
+footer aside strong{display:block;width:245px;font-size:18px}
+footer address{grid-row:1/3;grid-column:5;font-style:normal;font-size:13px}
+footer button{width:100%;margin-top:14px;height:56px;border-color:#8c7652}
+footer>small{grid-column:1/6;margin-top:57px;font:500 17px var(--l)}
+</style>
+<section class="items"><h2>買取できるもの</h2><p>貴金属・地金・コイン・スクラップなど<br>幅広くお取り扱いしています。</p>
+<figure class="bars"><div style="width:716px;height:290px;background:url(../ref/current-home.jpg) -558.6034482758621px -4320.741379310345px / 1388.7931034482758px auto no-repeat"></div><figcaption>地金・インゴット</figcaption></figure>
+<figure class="coin"><div style="width:340px;height:222px;background:url(../ref/current-home.jpg) -587.5547445255474px -4961.78102189781px / 1458.3941605839416px auto no-repeat"></div><figcaption>コイン・メダル</figcaption></figure>
+<figure class="jewel"><div><img src="../ref/IMG_0145.jpg"><img src="../ref/IMG_0151.jpg"></div><figcaption>ジュエリー・アクセサリー</figcaption></figure>
+<figure class="silver"><div style="width:251px;height:229px;background:url(../ref/current-home.jpg) -667.5185185185185px -5548.585185185185px / 1526.6666666666665px auto no-repeat"></div><figcaption>貴金属製品</figcaption></figure>
+<figure class="scrap"><div style="width:277px;height:185px;background:url(../ref/current-home.jpg) -848.1666666666667px -4482.481481481482px / 1233.3333333333335px auto no-repeat"></div><figcaption>スクラップ・工業用素材</figcaption></figure>
+<div class="mark">Pt950</div><a>買取品目をすべて見る</a></section>
+<section class="store"><img class="facade" src="../ref/facade.jpg"><img class="glass" src="../ref/shop-glass.jpg">
+<div class="storecopy"><h2>店舗のご案内</h2><p>明るく清潔な店内で、<br>安心してご相談いただけます。</p><p class="note">※掲載画像は店舗・設備の完成イメージです。</p><a>アクセス・地図を見る</a></div>
+<div class="news"><a>一覧を見る</a><h2>お知らせ</h2><div class="newsline"><time>2026.09.25</time>重要なお知らせ</div><p>2026年11月上旬　店舗開店のお知らせ</p></div></section>
+<section class="consult"><div><img src="../ref/IMG_0146.jpg"></div><h2>まずはお気軽にご相談ください。</h2><p>ご来店方法とお取引の流れをご案内します。</p><div class="actions"><button><div>買取について相談する<small>店舗情報・アクセスをご案内</small></div></button><button><div>LINEで事前相談する<small>写真を送るだけ・価格相談</small></div></button></div></section>
+<footer><aside><div class="brand"><svg viewBox="-51 -51 102 102" fill="none" stroke="currentColor" stroke-width="3.6"><path d="M-10 -8 Q-26 -25 0 -48 Q26 -25 10 -8 L0 -18Z" transform="rotate(0)" /><path d="M-10 -8 Q-26 -25 0 -48 Q26 -25 10 -8 L0 -18Z" transform="rotate(45)" /><path d="M-10 -8 Q-26 -25 0 -48 Q26 -25 10 -8 L0 -18Z" transform="rotate(90)" /><path d="M-10 -8 Q-26 -25 0 -48 Q26 -25 10 -8 L0 -18Z" transform="rotate(135)" stroke="#d1ab63"/><path d="M-10 -8 Q-26 -25 0 -48 Q26 -25 10 -8 L0 -18Z" transform="rotate(180)" /><path d="M-10 -8 Q-26 -25 0 -48 Q26 -25 10 -8 L0 -18Z" transform="rotate(225)" /><path d="M-10 -8 Q-26 -25 0 -48 Q26 -25 10 -8 L0 -18Z" transform="rotate(270)" /><path d="M-10 -8 Q-26 -25 0 -48 Q26 -25 10 -8 L0 -18Z" transform="rotate(315)" /></svg><div>KUKA<small>PRECIOUS METALS JAPAN</small></div></div><strong>大切なお品物を、わかりやすく丁寧に査定する</strong><p>金・銀・プラチナ・パラジウムの買取を専門とする企業です。</p></aside>
+<div><h3>相場情報</h3>本日の買取参考価格</div><div><h3>買取品目</h3>地金・インゴット<br>コイン・メダル<br>ジュエリー・アクセサリー<br>銀製品・貴金属製品<br>壊れた貴金属・スクラップ<br>工業用素材</div><div><h3>お取引の流れ</h3>はじめての方へ<br>お取引の流れ</div><div><h3>会社情報</h3>会社概要<br>アクセス・地図</div><div><h3>お知らせ</h3>お知らせ一覧<br>営業カレンダー</div><div><h3>各種書類・規約</h3>書類一覧<br>プライバシーポリシー<br>買取規約</div>
+<address><h3>お問い合わせ</h3>ご相談・お問い合わせ方法をご案内します。<button>LINEで相談する</button><button>所在地・アクセス</button><button>電話で相談する</button><button>お問い合わせフォーム</button></address>
+<small>© 2026 Kuka Precious Metals Japan. All rights reserved.</small></footer>
+
+<style>.sp{display:none}@media(max-width:600px){
+.sp{display:block}header{height:65px;padding:0 18px}.brand{font-size:27px;gap:7px}.brand svg{width:34px}.brand small{font-size:5.4px;margin-top:3px}
+nav span{display:none}nav{gap:16px}nav button{font-size:11px;padding:0 10px;height:31px;background:transparent;border:1px solid;gap:9px}nav button:after{width:13px;height:4px}
+nav:after{content:"";width:24px;height:7px;border-block:1px solid white}
+.hero{margin-top:-65px;height:836px}
+.cover{width:100%;height:298px}.cover img{width:795px;left:-3px;top:-26px}
+.signature{font-size:33px;left:18px;top:201px}.signature span{margin-left:28px}
+.inset{top:223px;left:255px;width:119px}.inset div{height:105px}.inset figcaption{font-size:9px;margin-top:0;letter-spacing:0}.inset b{font-size:12px;margin-right:4px}
+.intro{top:314px;left:19px;width:352px}
+.kicker{font-size:11px;letter-spacing:.04em;width:222px}
+h1{font-size:41px;margin:14px 0}h1 small{font-size:17px;margin-bottom:7px}
+.lead{font-size:12px;letter-spacing:.02em}
+.facts{margin:18px 0;font-size:9.5px;letter-spacing:-.05em}.facts strong{font-size:13px}
+.actions{width:100%;gap:8px}.actions button{width:172px;height:58px;font-size:12px;letter-spacing:0;padding:0 9px}.actions small{font-size:9px}.actions button:after{width:14px;height:4px}
+.note{text-wrap:pretty;font-size:11.5px;margin-top:11px;line-height:1.65;letter-spacing:0}
+.latest{left:19px;width:352px;top:742px}.latest strong{font-size:14px}.latest a,a{font-size:11px;gap:11px;padding-bottom:2px}.newsline{margin:8px 0 2px;font-size:10px}time{font-size:16px}.latest p{font-size:13px}
+.prices{margin:56px 19px 0;height:auto}.prices .mark{font-size:85px;right:2px;top:-46px}
+h2{font-size:24px;letter-spacing:.035em}.date{font-size:12px;margin:12px 0 6px}.prices>p:not(.note){font-size:11px;letter-spacing:0}
+.prices>a{top:793px;right:0}.filters{margin:17px 0 30px;gap:10px}label{font-size:10px}select,.print{font-size:11px;padding:0 7px;height:34px}
+.markets{flex-wrap:wrap;row-gap:36px}.rate{width:46%}.rate h3{font-size:16px;display:block;line-height:1.3}.rate em{display:block;font-size:11px;margin-top:2px}
+.rate p{font-size:10px;margin-top:8px;letter-spacing:0}.value{font-size:40px}.value small{font-size:11px;margin-left:5px}.rate .diff{font-size:11px;margin-top:3px}.rate svg{margin:5px 0 8px}.prices .note{margin-top:26px}
+section:not(.hero,.prices),footer{display:none}
+}</style>

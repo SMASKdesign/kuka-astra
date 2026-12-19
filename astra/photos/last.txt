@@ -1,0 +1,7 @@
+Completed all 11 images with zero failures. Saved the original PNGs in [images](./images) and verified every entry in [log.txt](./images/log.txt).
+
+- Nine images are 1536 × 1024.
+- Two are 1672 × 941, the tool’s rounded 16:9 output.
+- `assay_loupe` was regenerated once to remove a stamp-like mark.
+
+All prompts were submitted verbatim. No images were post-processed, and `batch.json` remains unchanged. The built-in tool offered no separate quality setting.

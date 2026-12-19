@@ -1,0 +1,1824 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    color: var(--kuka-text);
+    background: var(--kuka-ivory-100);
+    font-family: var(--kuka-font-sans);
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    min-height: 44px;
+    border: 1px solid var(--kuka-navy-900);
+    border-radius: var(--kuka-radius-sm);
+    padding: 0.75rem 1.25rem;
+    color: white;
+    background: var(--kuka-navy-900);
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+code {
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: 0.86em;
+}
+
+:focus-visible {
+    outline: 3px solid var(--kuka-gold-500);
+    outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ 認証画面 */
+
+.admin-auth {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: 2rem 1rem;
+}
+
+.admin-auth__panel {
+    width: min(100%, 34rem);
+    border: 1px solid var(--kuka-border);
+    border-top: 3px solid var(--kuka-gold-500);
+    border-radius: var(--kuka-radius-md);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: white;
+    box-shadow: var(--kuka-shadow-soft);
+}
+
+.admin-auth h1 {
+    font-family: var(--kuka-font-serif);
+    font-weight: 600;
+}
+
+.admin-eyebrow {
+    margin: 0 0 0.5rem;
+    color: var(--kuka-gold-500);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.admin-eyebrow--onDark {
+    color: var(--kuka-gold-300);
+}
+
+.admin-form {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.admin-form label {
+    display: grid;
+    min-width: 0;
+    gap: 0.45rem;
+    font-weight: 700;
+}
+
+.admin-form input:not([type='checkbox']) {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    border: 1px solid #aeb7bf;
+    border-radius: var(--kuka-radius-sm);
+    padding: 0.65rem 0.75rem;
+    color: var(--kuka-text);
+    background: white;
+}
+
+.admin-checkbox {
+    display: flex !important;
+    align-items: center;
+    font-weight: 400 !important;
+}
+
+.admin-checkbox input {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.admin-message {
+    margin: 0;
+    border-left: 3px solid currentColor;
+    padding: 0.75rem 1rem;
+}
+
+.admin-message--error {
+    color: var(--kuka-red-600);
+    background: #fff3f3;
+}
+
+.admin-message--success {
+    color: var(--kuka-green-600);
+    background: #effaf3;
+}
+
+.admin-text-link {
+    display: inline-block;
+    margin-top: 1.25rem;
+    color: var(--kuka-navy-700);
+}
+
+.admin-form--compact {
+    max-width: 30rem;
+}
+
+.admin-loading {
+    padding: 2rem;
+}
+
+/* ------------------------------------------------------------------ 全体レイアウト */
+
+.admin-app {
+    display: grid;
+    grid-template-columns: 16.5rem minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.admin-app__backdrop {
+    display: none;
+}
+
+.admin-column {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+}
+
+/* ------------------------------------------------------------------ サイドバー */
+
+.admin-sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100vh;
+    flex-direction: column;
+    color: rgb(255 255 255 / 82%);
+    background: var(--kuka-navy-950);
+}
+
+.admin-sidebar__brand {
+    padding: 1.35rem 1.25rem 1.15rem;
+    border-bottom: 1px solid rgb(255 255 255 / 10%);
+}
+
+.admin-sidebar__brand strong {
+    display: block;
+    color: white;
+    font-family: var(--kuka-font-serif);
+    font-size: 1.22rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+.admin-sidebar__brand .admin-eyebrow { line-height: 1.5; overflow-wrap: normal; font-size: 0.7rem; letter-spacing: 0.02em; }
+
+.admin-nav {
+    overflow-y: auto;
+    flex: 1;
+    padding: 0.9rem 0.8rem;
+    /* 項目が増えてもスクロールはできるが、細い縦棒は出さない */
+    scrollbar-width: none;
+}
+
+.admin-nav::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+.admin-nav__group + .admin-nav__group {
+    margin-top: 1rem;
+    border-top: 1px solid rgb(255 255 255 / 8%);
+    padding-top: 0.85rem;
+}
+
+.admin-nav__groupLabel {
+    margin: 0 0 0.35rem 0.6rem;
+    color: rgb(255 255 255 / 45%);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+}
+
+.admin-nav__item {
+    position: relative;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 42px;
+    border: 0;
+    border-radius: var(--kuka-radius-sm);
+    padding: 0.4rem 0.6rem;
+    color: inherit;
+    background: transparent;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+.admin-nav__item:hover {
+    color: white;
+    background: rgb(255 255 255 / 7%);
+}
+
+.admin-nav__item.is-active {
+    color: white;
+    background: var(--kuka-navy-900);
+}
+
+.admin-nav__item.is-active::before {
+    content: '';
+    position: absolute;
+    top: 0.45rem;
+    bottom: 0.45rem;
+    left: -0.8rem;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+    background: var(--kuka-gold-500);
+}
+
+.admin-nav__mark {
+    display: grid;
+    width: 1.75rem;
+    height: 1.75rem;
+    flex: none;
+    place-items: center;
+    border-radius: var(--kuka-radius-sm);
+    background: rgb(255 255 255 / 8%);
+    color: var(--kuka-gold-300);
+    font-family: var(--kuka-font-serif);
+    font-size: 0.9rem;
+}
+
+.admin-nav__item.is-active .admin-nav__mark {
+    color: var(--kuka-navy-950);
+    background: var(--kuka-gold-300);
+}
+
+.admin-nav__label {
+    overflow: hidden;
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.admin-nav__pending {
+    flex: none;
+    border: 1px solid rgb(217 177 112 / 45%);
+    border-radius: 999px;
+    padding: 0.08rem 0.4rem;
+    color: var(--kuka-gold-300);
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+}
+
+.admin-sidebar__footer {
+    display: grid;
+    gap: 0.15rem;
+    border-top: 1px solid rgb(255 255 255 / 10%);
+    padding: 0.95rem 1.25rem 1.15rem;
+}
+
+.admin-sidebar__footer strong {
+    color: white;
+    font-size: 0.94rem;
+}
+
+.admin-sidebar__footer span {
+    overflow: hidden;
+    color: rgb(255 255 255 / 55%);
+    font-size: 0.76rem;
+    text-overflow: ellipsis;
+}
+.admin-sidebar__signature { display: grid; justify-items: start; gap: 0.35rem; margin-top: 0.7rem; }
+.admin-sidebar__signature img { display: block; width: 98px; height: auto; max-width: 100%; }
+.admin-sidebar__signature small { color: rgb(255 255 255 / 65%); font-size: 0.68rem; letter-spacing: 0.06em; }
+.admin-diagnostics { display: grid; gap: 16px; }
+.admin-diagnostics__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+.admin-diagnostics__facts dt { color: #58636e; font-size: 12px; }
+.admin-diagnostics__facts dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+.admin-diagnostics details { margin-top: 12px; }
+.admin-diagnostics summary { cursor: pointer; }
+@media (max-width: 600px) { .admin-diagnostics__facts { grid-template-columns: minmax(0, 1fr); } }
+
+.admin-button--ghost {
+    margin-top: 0.7rem;
+    min-height: 40px;
+    border-color: rgb(255 255 255 / 30%);
+    color: white;
+    background: transparent;
+    font-size: 0.88rem;
+}
+
+.admin-button--ghost:hover {
+    background: rgb(255 255 255 / 8%);
+}
+
+/* ------------------------------------------------------------------ 上部バー */
+
+.admin-topbar {
+    position: sticky;
+    z-index: 5;
+    top: 0;
+    border-bottom: 1px solid var(--kuka-border);
+    background: white;
+}
+
+/* 上部バー・注意書き・本文は同じ最大幅で中央に置き、行頭を揃える */
+.admin-topbar__inner,
+.admin-notice__inner,
+.admin-main {
+    width: min(100%, 76rem);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3vw, 2.25rem);
+}
+
+.admin-topbar__inner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 0.75rem;
+}
+
+.admin-topbar__menu {
+    display: none;
+    width: 44px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 0;
+}
+
+.admin-topbar__menu span {
+    display: block;
+    height: 2px;
+    margin-inline: auto;
+    width: 18px;
+    background: currentColor;
+}
+
+.admin-topbar__title {
+    display: grid;
+    flex: 1;
+    gap: 0.1rem;
+}
+
+.admin-topbar__title span {
+    color: var(--kuka-muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+}
+
+.admin-topbar__title h1 {
+    margin: 0;
+    font-family: var(--kuka-font-serif);
+    font-size: 1.45rem;
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+/* 表示言語の切り替え（上部バー右端・ログイン画面右上）。2026-11-10
+   全体の button 指定（紺の塗り・44px）を、2 択の小さな切り替え用に上書きする。 */
+.admin-language {
+    display: inline-flex;
+    flex: none;
+    gap: 2px;
+    border: 1px solid var(--kuka-border);
+    border-radius: var(--kuka-radius-sm);
+    padding: 2px;
+    background: var(--kuka-ivory-100);
+}
+
+.admin-language__option {
+    min-height: 38px;
+    border: 0;
+    border-radius: 2px;
+    padding: 0.3rem 0.8rem;
+    color: var(--kuka-navy-700);
+    background: transparent;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.admin-language__option:hover {
+    background: white;
+}
+
+.admin-language__option.is-active {
+    color: white;
+    background: var(--kuka-navy-900);
+}
+
+.admin-language__short {
+    display: none;
+}
+
+.admin-auth {
+    position: relative;
+}
+
+.admin-auth__language {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+
+/* 狭い画面では画面名の場所を空けるため、JA / EN の短い表記にする。 */
+@media (max-width: 600px) {
+    .admin-topbar .admin-language__full {
+        display: none;
+    }
+
+    .admin-topbar .admin-language__short {
+        display: inline;
+    }
+
+    .admin-topbar .admin-language__option {
+        min-width: 40px;
+        padding-inline: 0.5rem;
+    }
+}
+
+.admin-badge {
+    border: 1px solid var(--kuka-border);
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+    color: var(--kuka-navy-700);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+}
+
+.admin-notice {
+    border-bottom: 1px solid var(--kuka-border);
+    background: var(--kuka-ivory-50);
+}
+
+.admin-notice__inner {
+    /* margin: 0 と書くと共有ルールの margin-inline: auto を打ち消して中央寄せが外れる */
+    margin-block: 0;
+    border-left: 3px solid var(--kuka-gold-500);
+    padding-block: 0.7rem;
+    color: var(--kuka-muted);
+    font-size: 0.82rem;
+}
+
+.admin-main {
+    flex: 1;
+    padding-block: clamp(1.5rem, 3vw, 2.5rem) 4rem;
+}
+
+/* ------------------------------------------------------------------ ページ共通 */
+
+.admin-pageHeader {
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--kuka-border);
+    padding-bottom: 1.25rem;
+}
+
+.admin-pageHeader__intro {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+}
+
+.admin-pageHeader p {
+    margin: 0;
+    color: var(--kuka-muted);
+    font-size: 0.9rem;
+}
+
+.admin-status {
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+}
+
+.admin-status--pending {
+    border: 1px solid var(--kuka-gold-300);
+    color: var(--kuka-gold-700);
+    background: #fdf6ea;
+}
+
+.admin-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.admin-summary__item {
+    border: 1px solid var(--kuka-border);
+    border-top: 3px solid var(--kuka-gold-500);
+    border-radius: var(--kuka-radius-md);
+    padding: 1.15rem 1.25rem;
+    background: white;
+    box-shadow: var(--kuka-shadow-soft);
+}
+
+.admin-summary__item > span {
+    color: var(--kuka-muted);
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+}
+
+.admin-summary__item strong {
+    display: block;
+    margin: 0.3rem 0 0.4rem;
+    color: var(--kuka-navy-950);
+    font-family: var(--kuka-font-serif);
+    font-size: 1.7rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.admin-summary__item strong.is-pending {
+    color: var(--kuka-gold-700);
+}
+
+.admin-summary__item small {
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.admin-summary__item p {
+    margin: 0;
+    color: var(--kuka-muted);
+    font-size: 0.78rem;
+}
+
+.admin-panel {
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--kuka-border);
+    border-radius: var(--kuka-radius-md);
+    padding: clamp(1.25rem, 3vw, 1.85rem);
+    background: white;
+    box-shadow: var(--kuka-shadow-soft);
+}
+
+.admin-panel--pending {
+    border-left: 3px solid var(--kuka-gold-500);
+}
+
+.admin-panel__heading {
+    margin-bottom: 1.25rem;
+}
+
+.admin-panel__heading h2 {
+    margin: 0;
+    font-family: var(--kuka-font-serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.admin-panel__heading p {
+    margin: 0.35rem 0 0;
+    color: var(--kuka-muted);
+    font-size: 0.85rem;
+}
+
+.admin-panel__foot {
+    margin: 1.25rem 0 0;
+    border-top: 1px solid var(--kuka-border);
+    padding-top: 1rem;
+    color: var(--kuka-muted);
+    font-size: 0.82rem;
+}
+
+/* ------------------------------------------------------------------ 部品 */
+
+.admin-quickGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 0.85rem;
+}
+
+.admin-quickGrid button {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    height: 100%;
+    border: 1px solid var(--kuka-border);
+    border-radius: var(--kuka-radius-md);
+    padding: 1rem;
+    color: inherit;
+    background: var(--kuka-ivory-50);
+    text-align: left;
+}
+
+.admin-quickGrid button:hover {
+    border-color: var(--kuka-gold-300);
+    background: white;
+    box-shadow: var(--kuka-shadow-soft);
+}
+
+.admin-quickGrid__mark {
+    display: grid;
+    width: 2.1rem;
+    height: 2.1rem;
+    flex: none;
+    place-items: center;
+    border-radius: var(--kuka-radius-sm);
+    background: var(--kuka-navy-950);
+    color: var(--kuka-gold-300);
+    font-family: var(--kuka-font-serif);
+}
+
+.admin-quickGrid__body {
+    display: grid;
+    gap: 0.3rem;
+}
+
+.admin-quickGrid__body strong {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--kuka-navy-950);
+    font-size: 0.96rem;
+}
+
+.admin-quickGrid__body > span {
+    color: var(--kuka-muted);
+    font-size: 0.8rem;
+    line-height: 1.65;
+}
+
+.admin-definition {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.7rem 1.5rem;
+    margin: 0;
+}
+
+.admin-definition dt {
+    color: var(--kuka-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.admin-definition dd {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.admin-chipList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin-chipList--stack {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.admin-chipList li {
+    border: 1px solid var(--kuka-border);
+    border-radius: var(--kuka-radius-sm);
+    padding: 0.2rem 0.5rem;
+    background: var(--kuka-ivory-50);
+    color: var(--kuka-navy-700);
+}
+
+.admin-pending {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 1.5rem;
+}
+
+.admin-pending h3 {
+    margin: 0 0 0.6rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+}
+
+/* ------------------------------------------------------------------ モバイル */
+
+@media (max-width: 900px) {
+    .admin-app {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-sidebar {
+        position: fixed;
+        z-index: 20;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 16.5rem;
+        transform: translateX(-100%);
+        transition: transform 0.22s ease;
+    }
+
+    .admin-sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    .admin-app__backdrop {
+        display: block;
+        position: fixed;
+        z-index: 15;
+        inset: 0;
+        min-height: 0;
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+        background: rgb(3 29 53 / 45%);
+    }
+
+    .admin-topbar__menu {
+        display: flex;
+    }
+
+    .admin-topbar__title h1 {
+        font-size: 1.3rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-sidebar {
+        transition: none;
+    }
+}
+
+/* ------------------------------------------------------------------ 価格管理 */
+
+.admin-status--ready {
+    border: 1px solid #b9dcc7;
+    color: var(--kuka-green-600);
+    background: #effaf3;
+}
+
+.admin-metalTabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.admin-metalTab {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 0;
+    border: 1px solid var(--kuka-border);
+    border-radius: var(--kuka-radius-md);
+    padding: 0.85rem 1rem;
+    color: inherit;
+    background: white;
+    text-align: left;
+}
+
+.admin-metalTab:hover {
+    border-color: var(--metal-accent, var(--kuka-gold-300));
+}
+
+.admin-metalTab.is-active {
+    border-color: var(--metal-accent, var(--kuka-gold-500));
+    box-shadow: inset 0 -3px 0 var(--metal-accent, var(--kuka-gold-500)), var(--kuka-shadow-soft);
+}
+
+.admin-metalTab__symbol {
+    display: grid;
+    width: 2.2rem;
+    height: 2.2rem;
+    flex: none;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--metal-accent, var(--kuka-gold-500));
+    color: white;
+    font-family: var(--kuka-font-serif);
+    font-size: 0.95rem;
+}
+
+.admin-metalTab__body {
+    display: grid;
+    gap: 0.1rem;
+}
+
+.admin-metalTab__body strong {
+    font-family: var(--kuka-font-serif);
+    font-size: 1.05rem;
+}
+
+.admin-metalTab__body > span {
+    color: var(--kuka-muted);
+    font-size: 0.72rem;
+}
+
+.admin-form--inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0;
+}
+
+.admin-form--inline label {
+    max-width: 18rem;
+}
+
+.admin-tableWrap {
+    position: relative;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+.admin-table th,
+.admin-table td {
+    border-bottom: 1px solid var(--kuka-border);
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.admin-table thead th {
+    border-bottom: 2px solid var(--kuka-border);
+    color: var(--kuka-muted);
+    font-size: 0.76rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+}
+
+.admin-table .is-number {
+    text-align: right;
+}
+
+.admin-table tbody th {
+    color: var(--kuka-navy-700);
+    white-space: nowrap;
+}
+
+.admin-table tr.is-muted td,
+.admin-table tr.is-muted th {
+    opacity: 0.55;
+}
+
+.admin-table input[type='text'] {
+    width: 100%;
+    min-width: 5rem;
+    min-height: 36px;
+    border: 1px solid #c4ccd4;
+    border-radius: var(--kuka-radius-sm);
+    padding: 0.3rem 0.5rem;
+    background: white;
+}
+
+.admin-table input.is-number {
+    max-width: 7rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-table input[type='checkbox'],
+.admin-table input[type='radio'] {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.admin-table__result {
+    color: var(--kuka-navy-950);
+    font-size: 1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.admin-table__result.is-invalid {
+    color: var(--kuka-red-600);
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+
+.admin-table__published {
+    color: var(--kuka-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.admin-table__delta {
+    margin-left: 0.4rem;
+    border-radius: 999px;
+    padding: 0.05rem 0.4rem;
+    color: var(--kuka-gold-700);
+    background: #fdf6ea;
+    font-size: 0.66rem;
+}
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.admin-button--secondary {
+    color: var(--kuka-navy-900);
+    background: white;
+}
+
+.admin-button--secondary:hover {
+    background: var(--kuka-ivory-50);
+}
+
+.admin-button--warning {
+    border-color: #c58a3c;
+    color: #9a5e18;
+    background: white;
+}
+
+.admin-button--warning:hover {
+    background: #faf1e4;
+}
+
+/* 参照元（田中 / 手入力）の選択 */
+.admin-sourcePick {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    gap: 0.85rem;
+}
+
+.admin-sourceCard {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    border: 1px solid var(--kuka-border);
+    border-radius: var(--kuka-radius-md);
+    padding: 0.95rem 1.1rem;
+    background: var(--kuka-ivory-50);
+    cursor: pointer;
+}
+
+.admin-sourceCard.is-active {
+    border-color: var(--kuka-gold-500);
+    background: white;
+    box-shadow: var(--kuka-shadow-soft);
+}
+
+.admin-sourceCard.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.admin-sourceCard input[type='radio'] {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.2rem;
+    flex: none;
+}
+
+.admin-sourceCard__body {
+    display: grid;
+    gap: 0.3rem;
+    min-width: 0;
+}
+
+.admin-sourceCard__body strong {
+    font-size: 0.92rem;
+}
+
+.admin-sourceCard__value {
+    color: var(--kuka-navy-950);
+    font-family: var(--kuka-font-serif);
+    font-size: 1.45rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-sourceCard__body input[type='text'] {
+    max-width: 11rem;
+    min-height: 40px;
+    border: 1px solid #c4ccd4;
+    border-radius: var(--kuka-radius-sm);
+    padding: 0.35rem 0.6rem;
+    background: white;
+    font-size: 1.05rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-sourceCard__note {
+    color: var(--kuka-muted);
+    font-size: 0.74rem;
+    line-height: 1.6;
+}
+
+/* ------------------------------------------------------------------ 一覧・フォーム共通 */
+
+.admin-visuallyHidden {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.admin-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.admin-toolbar__spacer {
+    flex: 1;
+}
+
+.admin-toolbar label {
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.admin-toolbar input,
+.admin-toolbar select,
+.admin-form select,
+.admin-form textarea {
+    min-width: 0;
+    width: 100%;
+    min-height: 42px;
+    border: 1px solid #aeb7bf;
+    border-radius: var(--kuka-radius-sm);
+    padding: 0.5rem 0.65rem;
+    background: white;
+    font: inherit;
+}
+
+.admin-form textarea {
+    min-height: auto;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.admin-form--grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem 1.25rem;
+    align-items: start;
+}
+
+.admin-form--grid .is-wide,
+.admin-form--grid .admin-message,
+.admin-form--grid .admin-actions,
+.admin-form--grid .admin-fieldset {
+    grid-column: 1 / -1;
+}
+
+.admin-settingField {
+    display: grid;
+    min-width: 0;
+    gap: 0.45rem;
+}
+
+.admin-settingField__labelRow,
+.admin-settingField__legend {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+    min-width: 0;
+}
+
+.admin-settingField__labelRow > label:first-child {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.admin-settingField__publication {
+    flex: none;
+    gap: 0.4rem;
+    font-size: 0.76rem;
+    white-space: nowrap;
+}
+
+.admin-settingField__publication input {
+    flex: none;
+}
+
+.admin-field__hint {
+    color: var(--kuka-muted);
+    font-size: 0.74rem;
+    font-weight: 400;
+}
+
+.admin-fieldset {
+    border: 1px solid var(--kuka-border);
+    border-radius: var(--kuka-radius-md);
+    padding: 0.9rem 1.1rem;
+}
+
+.admin-fieldset legend {
+    padding-inline: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.admin-fieldset legend .admin-settingField__legend {
+    width: min(22rem, calc(100vw - 6rem));
+    max-width: 100%;
+}
+
+.admin-checkGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.5rem;
+}
+
+.admin-checkGrid .admin-checkbox {
+    gap: 0.5rem;
+}
+
+.admin-checkGrid code {
+    color: var(--kuka-muted);
+}
+
+.admin-empty {
+    margin: 0;
+    border: 1px dashed var(--kuka-border);
+    border-radius: var(--kuka-radius-md);
+    padding: 2rem 1rem;
+    color: var(--kuka-muted);
+    text-align: center;
+}
+
+.admin-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.25rem;
+    color: var(--kuka-muted);
+    font-size: 0.8rem;
+}
+
+.admin-pagination div {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.admin-pagination button {
+    min-height: 36px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.82rem;
+}
+
+.admin-rowActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.admin-button--link {
+    min-height: 0;
+    border: 0;
+    padding: 0;
+    color: var(--kuka-navy-700);
+    background: none;
+    font-size: 0.82rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.admin-inquiryActions {
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 24px;
+    white-space: nowrap;
+}
+
+.admin-inquiryActions > button {
+    flex-shrink: 0;
+    min-height: 44px;
+}
+
+.admin-inquiryActions__detail {
+    min-width: 88px;
+    border-color: rgba(191, 125, 34, 0.55);
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    color: white;
+    background: linear-gradient(180deg, #123c5b, var(--kuka-navy-900));
+    box-shadow: 0 2px 5px rgba(6, 39, 67, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.admin-inquiryActions__detail:hover {
+    border-color: var(--kuka-gold-500);
+    background: linear-gradient(180deg, #194c6f, var(--kuka-navy-900));
+}
+
+.admin-inquiryActions__detail:active {
+    background: var(--kuka-navy-900);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.admin-inquiryActions > .admin-button--link {
+    min-width: 44px;
+}
+
+.admin-button--link.is-danger {
+    color: var(--kuka-red-600);
+}
+
+.admin-faq-layout { display:grid; grid-template-columns:minmax(260px,.72fr) minmax(0,1.28fr); gap:1.25rem; align-items:start; }
+.admin-faq-list__items { display:grid; gap:.55rem; }
+.admin-faq-list__items>button { width:100%; display:grid; gap:.3rem; padding:.8rem; color:inherit; background:#fff; border:1px solid var(--kuka-border); border-radius:var(--kuka-radius-sm); text-align:left; }
+.admin-faq-list__items>button.is-active { border-color:var(--kuka-gold-500); box-shadow:inset 3px 0 0 var(--kuka-gold-500); }
+.admin-faq-list__items strong { color:var(--kuka-navy-800); }
+.admin-faq-list__items span,.admin-faq-list__items small { color:var(--kuka-muted); }
+.admin-faq-history { margin-top:1.25rem; border-top:1px solid var(--kuka-border); padding-top:1rem; }
+.admin-faq-history summary { cursor:pointer; font-weight:700; }
+@media(max-width:900px){.admin-faq-layout{grid-template-columns:minmax(0,1fr)}}
+
+.admin-button--danger {
+    border-color: var(--kuka-red-600);
+    background: var(--kuka-red-600);
+}
+
+.admin-table__nowrap {
+    white-space: nowrap;
+}
+
+.admin-table__sub {
+    display: block;
+    color: var(--kuka-muted);
+    font-size: 0.74rem;
+    font-weight: 400;
+}
+
+.admin-table tbody th .admin-status {
+    margin-right: 0.4rem;
+}
+
+.admin-table__detailRow td {
+    background: var(--kuka-ivory-50);
+}
+
+.admin-diff {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+}
+
+.admin-diff h3 {
+    margin: 0 0 0.4rem;
+    color: var(--kuka-muted);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+}
+
+.admin-diff pre {
+    overflow-x: auto;
+    max-height: 16rem;
+    margin: 0;
+    border: 1px solid var(--kuka-border);
+    border-radius: var(--kuka-radius-sm);
+    padding: 0.6rem 0.75rem;
+    background: white;
+    font-size: 0.74rem;
+    line-height: 1.6;
+}
+
+.admin-longText {
+    margin: 0;
+    white-space: pre-wrap;
+    line-height: 1.8;
+}
+
+/* ------------------------------------------------------------------ メディア */
+
+.admin-upload {
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.admin-upload input[type='file'] {
+    max-width: 22rem;
+    font-size: 0.82rem;
+}
+
+.admin-mediaGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 1rem;
+}
+
+.admin-mediaCard {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--kuka-border);
+    border-radius: var(--kuka-radius-md);
+    background: white;
+}
+
+.admin-mediaCard__preview {
+    display: grid;
+    height: 8.5rem;
+    place-items: center;
+    border-bottom: 1px solid var(--kuka-border);
+    background: var(--kuka-ivory-100);
+}
+
+.admin-mediaCard__preview img {
+    max-width: 100%;
+    max-height: 8.5rem;
+    object-fit: contain;
+}
+
+.admin-mediaCard__file {
+    color: var(--kuka-muted);
+    font-family: var(--kuka-font-serif);
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+}
+
+.admin-mediaCard__body {
+    display: grid;
+    gap: 0.3rem;
+    padding: 0.75rem 0.85rem 0.85rem;
+}
+
+.admin-mediaCard__body strong {
+    overflow: hidden;
+    font-size: 0.85rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-mediaCard__body > span {
+    color: var(--kuka-muted);
+    font-size: 0.74rem;
+}
+
+/* ------------------------------------------------------------------ 公開書類 */
+.admin-sectionTabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--kuka-border);
+}
+
+.admin-sectionTabs button {
+    min-height: 2.75rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    padding: 0.65rem 1rem;
+    color: var(--kuka-muted);
+    background: transparent;
+    box-shadow: none;
+}
+
+.admin-sectionTabs button:hover {
+    color: var(--kuka-navy-900);
+    background: var(--kuka-ivory-100);
+}
+
+.admin-sectionTabs button.is-active {
+    border-bottom-color: var(--kuka-gold-500);
+    color: var(--kuka-navy-900);
+    background: transparent;
+}
+
+.admin-technicalNotice {
+    border-left: 3px solid var(--kuka-gold-300);
+}
+
+.admin-technicalNotice p {
+    margin: 0.35rem 0 0;
+    color: var(--kuka-muted);
+    font-size: 0.82rem;
+}
+
+.admin-documentNotice {
+    border-left: 3px solid var(--kuka-gold-500);
+    color: var(--kuka-navy-900);
+}
+
+.admin-documentNotice p {
+    margin: 0.4rem 0 0;
+    color: var(--kuka-muted);
+    font-size: 0.86rem;
+}
+
+.admin-documentList {
+    display: grid;
+    gap: 0.9rem;
+}
+
+.admin-documentCard {
+    border: 1px solid var(--kuka-border);
+    border-radius: var(--kuka-radius-sm);
+    padding: 1rem 1.1rem;
+}
+
+.admin-documentCard__heading {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+}
+
+.admin-documentCard h3 {
+    display: inline;
+    margin: 0 0 0 0.6rem;
+    color: var(--kuka-navy-900);
+    font-size: 1rem;
+}
+
+.admin-documentCard__heading p,
+.admin-documentCard__description,
+.admin-documentCard__current,
+.admin-documentReplace p {
+    margin: 0.45rem 0 0;
+    color: var(--kuka-muted);
+    font-size: 0.82rem;
+    line-height: 1.65;
+}
+
+.admin-status--published { color: #17653b; background: #e7f5ed; }
+.admin-status--draft { color: #725017; background: #f7f0df; }
+.admin-status--archived { color: #626975; background: #eceef1; }
+
+.admin-documentReplace {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem 1rem;
+    margin: 1.5rem 0;
+    border-top: 1px solid var(--kuka-border);
+    border-bottom: 1px solid var(--kuka-border);
+    padding: 1.25rem 0;
+}
+
+.admin-documentReplace h3,
+.admin-documentReplace p {
+    flex-basis: 100%;
+    margin-top: 0;
+}
+
+@media (max-width: 680px) {
+    .admin-documentCard__heading {
+        display: grid;
+    }
+
+    .admin-documentCard__heading .admin-rowActions {
+        justify-content: flex-start;
+    }
+}
+
+/* ------------------------------------------------------------------ 確認ダイアログ */
+
+.admin-dialog {
+    position: fixed;
+    z-index: 40;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+}
+
+.admin-dialog__backdrop {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: rgb(3 29 53 / 45%);
+}
+
+.admin-dialog__panel {
+    position: relative;
+    width: min(100%, 30rem);
+    border: 1px solid var(--kuka-border);
+    border-top: 3px solid var(--kuka-red-600);
+    border-radius: var(--kuka-radius-md);
+    padding: 1.5rem;
+    background: white;
+    box-shadow: var(--kuka-shadow-soft);
+}
+
+.admin-dialog__panel h2 {
+    margin: 0 0 0.5rem;
+    font-family: var(--kuka-font-serif);
+    font-size: 1.15rem;
+}
+
+.admin-dialog__panel p {
+    margin: 0 0 1.25rem;
+    color: var(--kuka-muted);
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+/* ------------------------------------------------------------------ 営業カレンダー */
+
+.admin-panel__heading--row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.admin-monthNav {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.admin-monthNav button {
+    min-height: 38px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.84rem;
+}
+
+.admin-weekdayPick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.admin-weekdayPick__item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 4.2rem;
+    border: 1px solid var(--kuka-border);
+    border-radius: var(--kuka-radius-sm);
+    padding: 0.45rem 0.7rem;
+    background: white;
+    cursor: pointer;
+    font-size: 0.88rem;
+}
+
+.admin-weekdayPick__item.is-closed {
+    border-color: var(--kuka-red-600);
+    color: var(--kuka-red-600);
+    background: #fff5f5;
+    font-weight: 700;
+}
+
+.admin-weekdayPick__item input {
+    width: 1rem;
+    height: 1rem;
+}
+
+.admin-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.admin-calendar__head {
+    padding: 0.4rem 0;
+    color: var(--kuka-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.admin-calendar__head.is-sunday {
+    color: var(--kuka-red-600);
+}
+
+.admin-calendar__head.is-saturday {
+    color: var(--kuka-navy-700);
+}
+
+.admin-calendar__blank {
+    min-height: 4.5rem;
+}
+
+.admin-calendar__day {
+    display: flex;
+    min-height: 4.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    border: 1px solid var(--kuka-border);
+    border-radius: var(--kuka-radius-sm);
+    padding: 0.4rem 0.45rem;
+    color: inherit;
+    background: white;
+    text-align: left;
+}
+
+.admin-calendar__day:hover {
+    border-color: var(--kuka-gold-500);
+}
+
+.admin-calendar__day.is-closed {
+    border-color: #f0c9c9;
+    background: #fff5f5;
+}
+
+.admin-calendar__day.is-special {
+    border-color: var(--kuka-gold-300);
+    background: #fdf6ea;
+}
+
+.admin-calendar__day.is-exception {
+    box-shadow: inset 3px 0 0 var(--kuka-navy-700);
+}
+
+.admin-calendar__day.is-today .admin-calendar__number {
+    border-radius: 999px;
+    padding: 0 0.35rem;
+    color: white;
+    background: var(--kuka-navy-900);
+}
+
+.admin-calendar__day.is-selected {
+    border-color: var(--kuka-gold-500);
+    box-shadow: 0 0 0 2px var(--kuka-gold-300);
+}
+
+.admin-calendar__number {
+    font-size: 0.92rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-calendar__mark {
+    border-radius: var(--kuka-radius-sm);
+    padding: 0 0.3rem;
+    color: var(--kuka-red-600);
+    background: #ffe9e9;
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.admin-calendar__mark.is-special {
+    color: var(--kuka-gold-700);
+    background: #f9ecd5;
+}
+
+.admin-calendar__mark.is-open {
+    color: var(--kuka-green-600);
+    background: #e4f6ec;
+}
+
+.admin-calendar__note {
+    overflow: hidden;
+    width: 100%;
+    color: var(--kuka-muted);
+    font-size: 0.66rem;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-right: 1rem;
+}
+
+.admin-legend i {
+    display: inline-block;
+    width: 0.85rem;
+    height: 0.85rem;
+    border: 1px solid var(--kuka-border);
+    border-radius: 3px;
+}
+
+.admin-legend i.is-closed { border-color: #f0c9c9; background: #fff5f5; }
+.admin-legend i.is-special { border-color: var(--kuka-gold-300); background: #fdf6ea; }
+.admin-legend i.is-open { background: #e4f6ec; }
+.admin-legend i.is-today { background: var(--kuka-navy-900); }
+
+.admin-timeRange {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.admin-timeRange label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 700;
+}
+
+.admin-timeRange input {
+    min-height: 42px;
+    border: 1px solid #aeb7bf;
+    border-radius: var(--kuka-radius-sm);
+    padding: 0.45rem 0.6rem;
+    background: white;
+}
+
+/* === 価格管理：公開サイトに出す金属 === */
+.admin-visibility{
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:grid;
+  gap:8px;
+}
+.admin-visibility li{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 14px;
+  background:#fff;
+  border:1px solid #e2e5ea;
+  border-radius:4px;
+}
+/* 非表示にした金属は沈めて、一覧の中で区別できるようにする */
+.admin-visibility li.is-hidden{
+  background:#f6f7f9;
+  color:#8b93a0;
+}
+.admin-visibility label{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0;
+  cursor:pointer;
+}
+.admin-visibility input[type="checkbox"]{
+  width:16px;
+  height:16px;
+  min-height:0;
+  margin:0;
+  flex:0 0 auto;
+  accent-color:#0b203a;
+  cursor:pointer;
+}
+.admin-visibility label span{
+  font-size:.78rem;
+  color:#7c8593;
+}
+.admin-visibility__order{
+  display:flex;
+  gap:4px;
+  flex:0 0 auto;
+}
+.admin-visibility__order button{
+  width:auto;
+  min-width:42px;
+  height:30px;
+  min-height:0;
+  padding:0 7px;
+  display:grid;
+  place-items:center;
+  background:#fff;
+  border:1px solid #d6dae0;
+  border-radius:3px;
+  color:#3b4657;
+  cursor:pointer;
+  line-height:1;
+  white-space:nowrap;
+}
+.admin-visibility__order button:disabled{
+  color:#c3c8cf;
+  cursor:default;
+}
+.admin-panel__foot--warn{
+  color:#a24444;
+}
+/* === /価格管理：公開サイトに出す金属 === */
+.admin-line-qr-preview{display:flex;align-items:center;gap:16px;padding:14px;background:#faf7f0;border:1px solid #ded5c7}.admin-line-qr-preview span{font-size:.8rem;font-weight:700}.admin-line-qr-preview img{width:128px;height:128px;object-fit:contain;background:#fff;border:1px solid #d7ccbb}
